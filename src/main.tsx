@@ -7,7 +7,7 @@ import "./standalone.css";
 function Home() {
   return (
     <main className="standalone-page">
-      <h1>Кораліна</h1>
+      <h1>Голос глибини</h1>
       <p>Сюжетна гра для вивчення Python</p>
       <Link to="/py-game">Увійти в гру</Link>
     </main>
