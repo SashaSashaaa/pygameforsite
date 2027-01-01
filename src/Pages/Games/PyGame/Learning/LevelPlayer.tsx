@@ -22,7 +22,7 @@ type Props = {
 };
 
 export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Props) {
-  const { Scene, gauge, steps } = use(loadLevel(id));
+  const { Scene, Device, gauge, steps } = use(loadLevel(id));
   const meta = levels.find((item) => item.id === id)!;
   const { game, ui, say, setPosition, solveExercise, completeLevel } = useGame();
   const calm = useCalm();
@@ -36,6 +36,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
   const unsolved = exercises.find((item) => !game.solved[id]?.includes(item.id));
   const summary = current === null;
   const travel = steps.findIndex((item) => item.kind === "travel");
+  const search = steps.findIndex((item) => item.kind === "explore" && item.explore.dark);
   const arrived = summary || (travel >= 0 && step >= travel);
   const counted = game.completed.includes(id) || !unsolved;
 
@@ -65,7 +66,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
   }
 
   return (
-    <main className={`screen level level-${current?.kind ?? "summary"}`}>
+    <main className={`screen level level-${current?.kind ?? "summary"}${step < search ? " level-dark" : ""}`}>
       <Scene solved={signal} done={step > exercises[exercises.length - 1].index} arrived={arrived} />
       <header className="level-bar">
         <button type="button" className="button button-quiet" onClick={summary ? () => finish(onExit) : onExit}>
@@ -103,6 +104,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
         <LessonView
           key={step}
           part={current.part}
+          Device={Device}
           toPractice={steps[step + 1]?.kind === "exercise"}
           onBack={step > 0 ? () => go(step - 1) : undefined}
           onNext={onNext}
@@ -113,6 +115,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
         <ExerciseView
           key={step}
           exercise={current.exercise}
+          Device={Device}
           guide={levels.filter((item) => item.id <= id)}
           nextLabel={current.action ? say(current.action) : ui("next")}
           onSolved={() => {

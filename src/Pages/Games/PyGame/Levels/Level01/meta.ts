@@ -17,8 +17,8 @@ export const level01: LevelMeta = {
       { code: { ua: "print(\"текст\")", en: "print(\"text\")" }, meaning: { ua: "показує текст на екрані", en: "shows text on the screen" } },
     ],
     change: {
-      ua: "Над шлюзом горить перша лампа. Термінал знає, що зовні хтось є.",
-      en: "The first lamp is on above the airlock. The terminal knows that someone is outside.",
+      ua: "Лампи на стіні станції горять. Їх видно навіть із рубки «Світляка».",
+      en: "The lamps on the station wall are on. You can even see them from the Svitliak cabin.",
     },
     next: {
       ua: "Щоб відчинити шлюз, одного слова замало. Потрібно кілька команд, і їхній порядок вирішує, чи не затопить станцію.",

@@ -1,32 +1,24 @@
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
-import RichText from "../UI/RichText";
 import CodeView from "./CodeView";
-import { explainError } from "./explainError";
+import { useDevice } from "./DeviceFrame";
+import ProblemNote from "./ProblemNote";
 import type { PythonResult } from "./pythonRunner";
-import { runPython, startPython, usePythonStatus } from "./pythonRunner";
+import RunButton from "./RunButton";
+import { linesOf, useProgram } from "./useProgram";
 
 const symbols = ["(", ")", "\"", "'", ",", "=", ":", "#", "\\"];
 
 type Props = { starter: string; onResult?: (result: PythonResult, code: string) => void; onEdit?: () => void; children?: ReactNode };
 
 export default function CodeConsole({ starter, onResult, onEdit, children }: Props) {
-  const { ui, say } = useGame();
-  const status = usePythonStatus();
+  const { ui } = useGame();
+  const device = useDevice();
+  const { status, running, run } = useProgram();
   const [code, setCode] = useState(starter);
-  const [running, setRunning] = useState(false);
   const [result, setResult] = useState<PythonResult | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const alive = useRef(true);
-
-  useEffect(() => {
-    alive.current = true;
-    startPython();
-    return () => {
-      alive.current = false;
-    };
-  }, []);
 
   function edit(next: string) {
     setCode(next);
@@ -34,15 +26,11 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
     onEdit?.();
   }
 
-  async function run() {
-    if (running || status !== "ready") return;
-    setRunning(true);
-    const next = await runPython(code);
-    if (!alive.current) return;
-    setRunning(false);
-    setResult(next);
-    onResult?.(next, code);
-  }
+  const start = () =>
+    void run(code, (next) => {
+      setResult(next);
+      onResult?.(next, code);
+    });
 
   function insert(symbol: string) {
     const area = field.current;
@@ -73,7 +61,7 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
           onKeyDown={(event) => {
             if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
               event.preventDefault();
-              void run();
+              start();
             }
           }}
         />
@@ -91,46 +79,29 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
         ))}
       </div>
       <div className="row console-actions">
-        {status === "failed" ? (
-          <button type="button" className="button button-main" onClick={startPython}>
-            {ui("retry")}
-          </button>
-        ) : (
-          <button type="button" className="button button-main" disabled={status !== "ready" || running} onClick={run}>
-            {running ? ui("running") : status === "ready" ? ui("run") : ui("loadingPython")}
-          </button>
-        )}
+        <RunButton running={running} onRun={start} />
         {code !== starter && starter && (
           <button type="button" className="button button-quiet" onClick={() => edit(starter)}>
             {ui("restoreCode")}
           </button>
         )}
       </div>
-      <div className="console-output" role="status" aria-label={ui("terminal")}>
-        {status === "failed" && <p>{ui("pythonFailed")}</p>}
-        {!result && status !== "failed" && <p className="console-empty">{ui("terminalEmpty")}</p>}
-        {result?.output && (
-          <pre className="console-lines">
-            {result.output
-              .replace(/\n$/, "")
-              .split("\n")
-              .map((line, index) => (
+      {(!device || status === "failed" || result?.error || result?.timedOut) && (
+        <div className="console-output" role="status" aria-label={ui("terminal")}>
+          {status === "failed" && <p>{ui("pythonFailed")}</p>}
+          {!result && status !== "failed" && <p className="console-empty">{ui("terminalEmpty")}</p>}
+          {!device && result?.output && (
+            <pre className="console-lines">
+              {linesOf(result.output).map((line, index) => (
                 <span key={index} style={{ animationDelay: `${Math.min(index, 8) * 160}ms` }}>
                   {line || "\u00a0"}
                 </span>
               ))}
-          </pre>
-        )}
-        {result?.timedOut && <p>{ui("timedOut")}</p>}
-        {result?.error && (
-          <>
-            <p className="console-explain">
-              <RichText value={say(explainError(result.error))} />
-            </p>
-            <pre className="console-error">{result.error}</pre>
-          </>
-        )}
-      </div>
+            </pre>
+          )}
+          {result && <ProblemNote result={result} />}
+        </div>
+      )}
       {children}
     </div>
   );

@@ -121,3 +121,7 @@
   .map-sectors > li { grid-template-columns: 1fr; margin-left: 0; }
   .map-sectors > li > div { padding-left: 18px; }
 }
+
+.station-lights { position: absolute; inset: 0; width: 100%; height: 100%; }
+.station-lights g { animation: station-far 900ms var(--ease-out) backwards; }
+@keyframes station-far { from { opacity: 0; } }

@@ -3,21 +3,29 @@ import type { SceneProps } from "../../types";
 import Backdrop from "../../UI/Backdrop";
 import LiveLayer from "../../UI/Live/LiveLayer";
 import { useSceneSounds } from "../../UI/useSceneSounds";
-import "./airlock.css";
+import AirlockWall from "./AirlockWall";
+
+const LAMP_START = 900;
+const LAMP_GAP = 380;
+const LAMPS = 6;
 
 const load = () => import("./live");
 
 export default function AirlockScene({ solved, done }: SceneProps) {
-  useSceneSounds({ loop: "sea", often: "bubbles", solved, onSolved: [{ sound: "current", after: 350 }], done });
+  useSceneSounds({
+    loop: "sea",
+    often: "bubbles",
+    solved,
+    onSolved: [{ sound: "current", after: 350 }],
+    done,
+    onDone: [{ sound: "signal", after: 0 }, ...Array.from({ length: LAMPS }, (_, index) => ({ sound: "fit" as const, after: LAMP_START + index * LAMP_GAP }))],
+  });
 
   return (
-    <Backdrop image={airlock}>
+    <Backdrop image={airlock} focus={68}>
       <LiveLayer image={airlock} load={load} solved={solved} done={done} />
       {solved > 0 && <i key={solved} className="airlock-pulse" />}
-      <i className="airlock-cursor" />
-      <i className={done ? "airlock-wall airlock-on" : "airlock-wall"} />
-      <i className={done ? "airlock-lamp airlock-on" : solved > 3 ? "airlock-lamp airlock-waking" : "airlock-lamp"} />
-      <i className={done ? "airlock-window airlock-on" : solved > 2 ? "airlock-window airlock-half" : "airlock-window"} />
+      <AirlockWall solved={solved} done={done} />
     </Backdrop>
   );
 }

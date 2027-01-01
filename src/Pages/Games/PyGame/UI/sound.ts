@@ -1,18 +1,21 @@
 import airlock from "../assets/sounds/airlock.m4a";
 import bubbles from "../assets/sounds/bubbles.m4a";
+import call from "../assets/sounds/call.m4a";
 import current from "../assets/sounds/current.m4a";
 import drain from "../assets/sounds/drain.m4a";
 import drop from "../assets/sounds/drop.m4a";
 import finish from "../assets/sounds/finish.m4a";
+import fit from "../assets/sounds/fit.m4a";
 import next from "../assets/sounds/next.m4a";
 import press from "../assets/sounds/press.m4a";
 import right from "../assets/sounds/right.m4a";
 import sea from "../assets/sounds/sea.m4a";
+import signal from "../assets/sounds/signal.m4a";
 import station from "../assets/sounds/station.m4a";
 import steam from "../assets/sounds/steam.m4a";
 import wrong from "../assets/sounds/wrong.m4a";
 
-const files = { airlock, bubbles, current, drain, drop, finish, next, press, right, sea, station, steam, wrong };
+const files = { airlock, bubbles, call, current, drain, drop, finish, fit, next, press, right, sea, signal, station, steam, wrong };
 const LOUDNESS = 1.6;
 const SEAM = 0.8;
 const LOOP_FADE = 1.2;

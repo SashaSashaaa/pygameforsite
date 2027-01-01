@@ -4,11 +4,14 @@ import type { ChoiceTask } from "../../types";
 import RichText from "../../UI/RichText";
 import { playSound } from "../../UI/sound";
 import CodeView from "../CodeView";
+import { useDevice } from "../DeviceFrame";
+import { linesOf } from "../useProgram";
 
 type Props = { task: ChoiceTask; onSolved: () => void };
 
 export default function Choice({ task, onSolved }: Props) {
   const { say } = useGame();
+  const show = useDevice();
   const [picked, setPicked] = useState<number | null>(null);
   const solved = picked !== null && Boolean(task.options[picked].correct);
 
@@ -19,7 +22,7 @@ export default function Choice({ task, onSolved }: Props) {
           <CodeView code={say(task.code)} />
         </pre>
       )}
-      <ul className="options">
+      <ul className={task.screens ? "options options-screens" : "options"}>
         {task.options.map((option, index) => (
           <li key={option.text.en}>
             <button
@@ -29,7 +32,10 @@ export default function Choice({ task, onSolved }: Props) {
               disabled={solved && picked !== index}
               onClick={() => {
                 setPicked(index);
-                if (option.correct) onSolved();
+                if (option.correct) {
+                  if (task.screens) show?.({ lines: linesOf(say(option.text)), failed: false });
+                  onSolved();
+                }
                 else playSound("wrong");
               }}
             >

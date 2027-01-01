@@ -5,36 +5,37 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "Міє, це Захар. Я нагорі, на судні «[[Чайка]]». Чуєш мене?",
-        en: "Mia, this is Zakhar. I am up top, on the ship [[Chaika]]. Can you hear me?",
+        ua: "Міє, це Захар із судна «[[Чайка]]». Ти вже на дні?",
+        en: "Mia, this is Zakhar on the ship [[Chaika]]. Are you at the bottom yet?",
       },
     },
     {
       speaker: "mia",
+      sound: "call",
       text: {
-        ua: "Чую, капітане! Я внизу, у батискафі «[[Світляк]]», просто біля дверей станції. Тут темно.",
-        en: "I hear you, captain! I am down here in the bathyscaphe [[Svitliak]], right by the station door. It is dark.",
+        ua: "Так, капітане! Мій батискаф «[[Світляк]]» стоїть біля самої станції. Темно… Ой! Знизу щось !!загуло!!.",
+        en: "Yes, captain! My bathyscaphe [[Svitliak]] is right next to the station. It is dark… Oh! Something !!hummed!! down below.",
       },
     },
     {
       speaker: "zakhar",
       text: {
-        ua: "18 днів тому там спрацювала **система безпеки**. Відтоді станція на резервному живленні: повітря й термінали працюють, решта спить.",
-        en: "The **safety system** went off 18 days ago. Since then the station runs on backup power: air and terminals work, the rest is asleep.",
-      },
-    },
-    {
-      speaker: "zakhar",
-      text: {
-        ua: "І ось що дивно. Вона мала зачинити !!один!! пошкоджений відсік, а зачинила !!всі шість!!. Якщо в новинах кажуть правду, її програму змінив !!вірус!!.",
-        en: "And here is the odd part. It should have closed !!one!! damaged section, but it closed !!all six!!. If the news is right, a !!virus!! has changed its program.",
+        ua: "Труби, мабуть.",
+        en: "Pipes, I guess.",
       },
     },
     {
       speaker: "mia",
       text: {
-        ua: "Там моя сестра Марина, і вона !!мовчить усі 18 днів!!. Чекати рятувальників я не буду. Гляну на двері.",
-        en: "My sister Maryna is in there, and she has been !!silent for all 18 days!!. I am not waiting for the rescuers. Let me look at the door.",
+        ua: "Труби так не гудуть. Але спершу сестра. Марина там, усередині, і !!мовчить уже 18 днів!!.",
+        en: "Pipes do not hum like that. But my sister comes first. Maryna is in there, and she has been !!silent for 18 days!!.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Тоді вмикай **ліхтар**. Шукай, як сказати станції, що ти тут.",
+        en: "Then turn on your **torch**. Look for a way to tell the station you are here.",
       },
     },
   ],
@@ -42,15 +43,29 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Термінал чекає на повідомлення. А я гайки кручу, а не з машинами балакаю. 🔧 Що йому сказати?",
-        en: "The terminal is waiting for a message. But I turn bolts, I do not chat with machines. 🔧 What do I tell it?",
+        ua: "Термінал живий! Пише, що 18 днів тому спрацювала **система безпеки** й зачинила !!всі шість!! частин станції.",
+        en: "The terminal is alive! It says the **safety system** went off 18 days ago and closed !!all six!! parts of the station.",
       },
     },
     {
       speaker: "zakhar",
       text: {
-        ua: "Одну команду мовою Python: **print**. Спершу спробуй її на пульті «[[Світляка]]».",
-        en: "One command in Python: **print**. Try it on the [[Svitliak]] console first.",
+        ua: "Дивно. Вона мала зачинити лише одну, пошкоджену. Мабуть, у новинах кажуть правду: її програму змінив !!вірус!!.",
+        en: "Odd. It should have closed only the damaged one. Maybe the news is right, and a !!virus!! has changed its program.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "То як мені з нею говорити? Я гайки кручу, а не з машинами балакаю. 🔧",
+        en: "So how do I talk to it? I turn bolts, I do not chat with machines. 🔧",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Машини розуміють мову **Python**. Склади команду на пульті «[[Світляка]]», як гайки: деталь до деталі. Зразок я дам.",
+        en: "Machines understand **Python**. Put a command together on the [[Svitliak]] console like bolts, part by part. I will give you an example.",
       },
     },
   ],
@@ -58,31 +73,38 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Ясно, як із вентилем: кожна деталь на своєму місці.",
-        en: "Got it. It is like a valve: every part has its place.",
+        ua: "Полетіло! І мої слова з'явилися в них на екрані!",
+        en: "Off it went! And my words showed up on their screen!",
       },
     },
     {
       speaker: "zakhar",
       text: {
-        ua: "Тоді збери команду сама. Спитай, чи є хтось на станції.",
-        en: "Then put a command together yourself. Ask if anyone is on the station.",
+        ua: "Ти щойно написала першу програму. Команда **print** каже машині: «Покажи». Глянь, що робить кожна деталь.",
+        en: "You have just written your first program. The **print** command tells a machine: “Show this”. See what each part does.",
       },
     },
   ],
   error: [
     {
+      speaker: "terminal",
+      text: {
+        ua: "Отримано. Відповіді зсередини немає.",
+        en: "Received. No answer from inside.",
+      },
+    },
+    {
       speaker: "mia",
       text: {
-        ua: "Ніхто не відповідає. Прошу про допомогу ще раз… Ой, термінал показує !!помилку!!!",
-        en: "No answer. I am asking for help again… Oh no, the terminal shows an !!error!!!",
+        ua: "Надішлю більше повідомлень… Ой! Перше пройшло, а на другому все !!зупинилося!!.",
+        en: "I will send more messages… Oh! The first one went through, but everything !!stopped!! at the second.",
       },
     },
     {
       speaker: "zakhar",
       text: {
-        ua: "Не лякайся. Помилка каже, що саме полагодити. Глянь, як її читати.",
-        en: "Do not panic. An error tells you what to repair. Let me show you how to read it.",
+        ua: "Не лякайся. Це **помилка**: машина каже, що саме полагодити. Найчастіше винні лапки.",
+        en: "Do not panic. It is an **error**: the machine tells you what to repair. Most often it is the quotes.",
       },
     },
   ],
@@ -90,8 +112,15 @@ export const talks = {
     {
       speaker: "terminal",
       text: {
-        ua: "Команду прочитано. Перевірка зв'язку: надішліть будь-який текст.",
-        en: "Command understood. Radio check: send any text.",
+        ua: "Три повідомлення прочитано. Перевірка зв'язку: надішліть будь-який текст.",
+        en: "Three messages read. Radio check: send any text.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Будь-який? О, це я вмію!",
+        en: "Any text? Now that I can do!",
       },
     },
   ],
@@ -99,8 +128,8 @@ export const talks = {
     {
       speaker: "terminal",
       text: {
-        ua: "Зв'язок є. Чекаю на перше повідомлення для станції.",
-        en: "Radio works. Waiting for the first message to the station.",
+        ua: "Зв'язок є. Назвіть себе першим повідомленням.",
+        en: "Radio works. Introduce yourself with a first message.",
       },
     },
     {
@@ -122,42 +151,52 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Захаре, лампа! Вона загорілася. Він мене почув!",
-        en: "Zakhar, the lamp! It came on. It heard me!",
+        ua: "Захаре, лампи! Одна за одною! Станція мене почула!",
+        en: "Zakhar, the lamps! One after another! The station heard me!",
+      },
+    },
+    {
+      speaker: "mia",
+      sound: "call",
+      text: {
+        ua: "Стривай… Знову той звук. І він уже !!ближче!!.",
+        en: "Wait… That sound again. And it is !!closer!! now.",
       },
     },
     {
       speaker: "terminal",
       text: {
-        ua: "Систему безпеки ввімкнено. Щоб відчинити шлюз, надішліть команди по порядку.",
-        en: "The safety system is on. To open the airlock, send the commands in order.",
+        ua: "Шлюз можна відчинити. Надішліть команди по порядку.",
+        en: "The airlock can be opened. Send the commands in order.",
       },
     },
   ],
 } satisfies Record<string, DialogueLine[]>;
 
 export const explore: Explore = {
+  focus: 68,
+  dark: true,
   spots: [
     {
-      x: 53.5,
-      y: 42,
+      x: 57,
+      y: 46,
       icon: "🔒",
       name: { ua: "Двері", en: "Door" },
-      text: { ua: "Двері станції «[[Актинія]]». Вентиль не крутиться: резервного живлення на замок не вистачає.", en: "The door of [[Aktyniia]]. The wheel will not turn: backup power does not reach the lock." },
+      text: { ua: "Двері станції «[[Актинія]]». Вентиль не крутиться. Станція на запасному живленні: світла й сили на замок бракує.", en: "The door of the station [[Aktyniia]]. The wheel will not turn. The station runs on backup power: not enough for lights or the lock." },
     },
     {
       x: 77,
       y: 41,
       icon: "📟",
       name: { ua: "Термінал", en: "Terminal" },
-      text: { ua: "На екрані напис: «Очікую повідомлення. 18 днів». І блимає риска.", en: "The screen says: “Waiting for a message. 18 days.” And a little line is blinking." },
+      text: { ua: "Екран світиться! «Аварія 18 днів тому. Зачинено частин: 6 із 6. Чекаю повідомлення».", en: "The screen is on! “Alarm 18 days ago. Parts closed: 6 of 6. Waiting for a message.”" },
     },
     {
       x: 71.5,
-      y: 23,
+      y: 28,
       icon: "💡",
       name: { ua: "Лампа", en: "Lamp" },
-      text: { ua: "Не горить. Станція ніби спить і !!не знає, що ви тут!!.", en: "It is off. The station seems asleep and !!does not know you are here!!." },
+      text: { ua: "Не горить. Станція спить і !!не знає, що ви тут!!.", en: "It is off. The station is asleep and !!does not know you are here!!." },
     },
   ],
 };

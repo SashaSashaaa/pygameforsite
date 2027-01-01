@@ -1,12 +1,14 @@
+import type { ComponentType } from "react";
 import { useEffect, useRef } from "react";
 import { useGame } from "../State/GameContext";
-import type { LessonPart } from "../types";
+import type { DeviceState, LessonPart } from "../types";
 import RichText from "../UI/RichText";
 import CodeConsole from "./CodeConsole";
+import DeviceFrame from "./DeviceFrame";
 
-type Props = { part: LessonPart; toPractice: boolean; onBack?: () => void; onNext: () => void };
+type Props = { part: LessonPart; Device?: ComponentType<DeviceState>; toPractice: boolean; onBack?: () => void; onNext: () => void };
 
-export default function LessonView({ part, toPractice, onBack, onNext }: Props) {
+export default function LessonView({ part, Device, toPractice, onBack, onNext }: Props) {
   const { game, ui, say } = useGame();
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -40,7 +42,9 @@ export default function LessonView({ part, toPractice, onBack, onNext }: Props) 
         )}
       </section>
       <section className="workspace-work">
-        <CodeConsole key={game.settings.language} starter={say(part.code)} />
+        <DeviceFrame key={game.settings.language} Device={Device}>
+          <CodeConsole starter={say(part.code)} />
+        </DeviceFrame>
         <div className="row workspace-next">
           {onBack && (
             <button type="button" className="button button-quiet" onClick={onBack}>

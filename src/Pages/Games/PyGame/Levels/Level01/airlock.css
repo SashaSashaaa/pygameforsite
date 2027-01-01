@@ -14,6 +14,12 @@
   animation: airlock-wait 2.4s steps(1) infinite;
 }
 
+.airlock-screen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.airlock-screen rect { fill: #5c2f07; }
+.airlock-screen text { fill: #ffd08a; font: 600 17px var(--code); text-anchor: middle; }
+.airlock-screen g { animation: airlock-words 700ms ease 700ms backwards; }
+@keyframes airlock-words { from { opacity: 0; } }
+
 .airlock-wall,
 .airlock-lamp,
 .airlock-window { opacity: 0; mix-blend-mode: screen; transition: opacity 1400ms cubic-bezier(0.77, 0, 0.175, 1); }
@@ -23,7 +29,7 @@
   width: 60%;
   height: 84%;
   background: radial-gradient(closest-side, rgb(255 179 92 / 0.5), rgb(255 140 70 / 0.16) 55%, transparent);
-  transition-delay: 500ms;
+  transition-delay: 1600ms;
 }
 .airlock-lamp {
   left: 67.4%;
@@ -31,7 +37,7 @@
   width: 8.2%;
   height: 12.4%;
   background: radial-gradient(closest-side, #fff6dd 12%, #ffc978 30%, rgb(255 179 92 / 0.45) 55%, transparent);
-  transition-delay: 300ms;
+  transition-delay: 2400ms;
 }
 .airlock-window {
   left: 75%;
@@ -39,7 +45,7 @@
   width: 7.1%;
   height: 11.2%;
   background: radial-gradient(closest-side, #ffcf87, #d9853d 78%, transparent);
-  transition-delay: 1100ms;
+  transition-delay: 2800ms;
 }
 .airlock-half { opacity: 0.45; }
 .airlock-waking { animation: airlock-waking 3.4s steps(1) infinite; }

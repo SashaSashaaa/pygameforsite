@@ -3,6 +3,7 @@ import { characters } from "../Data/characters";
 import { useGame } from "../State/GameContext";
 import type { DialogueLine } from "../types";
 import RichText, { plainLength, plainText } from "./RichText";
+import { playSound } from "./sound";
 import { useCalm } from "./useCalm";
 
 type Props = { lines: DialogueLine[]; onDone: () => void; doneLabel: string };
@@ -21,6 +22,9 @@ export default function Dialogue({ lines, onDone, doneLabel }: Props) {
   const faces = [...new Set(lines.map((item) => characters[item.speaker].portrait))];
 
   useEffect(() => setShown(0), [value]);
+  useEffect(() => {
+    if (line.sound) playSound(line.sound);
+  }, [line]);
 
   useEffect(() => {
     if (!typing) return;

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { SoundName } from "./UI/sound";
 
 export type Language = "ua" | "en";
 export type Localized = { ua: string; en: string };
@@ -7,7 +8,7 @@ export type Speaker = "mia" | "zakhar" | "terminal" | "sign" | "console";
 
 export type CastId = "mia" | "maryna" | "zakhar";
 
-export type DialogueLine = { speaker: Speaker; text: Localized };
+export type DialogueLine = { speaker: Speaker; text: Localized; sound?: SoundName };
 
 export type LessonPart = {
   title: Localized;
@@ -25,6 +26,7 @@ type TaskBase = {
 export type ChoiceTask = TaskBase & {
   kind: "choice";
   code?: Localized;
+  screens?: boolean;
   options: { text: Localized; correct?: boolean; reply: Localized }[];
 };
 
@@ -69,7 +71,24 @@ export type BugTask = TaskBase & {
   wrong: number;
 };
 
-export type Task = ChoiceTask | FillTask | CodeTask | OrderTask | BuildTask | MatchTask | BugTask;
+export type MountTask = TaskBase & {
+  kind: "mount";
+  pattern: Localized;
+  pieces: Localized[];
+  sockets: Localized[];
+  extra: Localized[];
+  start: number[];
+};
+
+export type RepairTask = TaskBase & {
+  kind: "repair";
+  lines: { code: Localized; reply: Localized }[];
+  wrong: number;
+  fixed: Localized;
+  expected: Localized;
+};
+
+export type Task = ChoiceTask | FillTask | CodeTask | OrderTask | BuildTask | MatchTask | BugTask | MountTask | RepairTask;
 
 export type Exercise = {
   id: string;
@@ -86,9 +105,11 @@ export type LevelMeta = {
   summary: { skills: Localized[]; commands: { code: Localized; meaning: Localized }[]; change: Localized; next: Localized };
 };
 
-export type SceneProps = { solved: number; done: boolean; arrived: boolean };
+export type SceneProps = { solved: number; done: boolean; arrived: boolean; };
 
-export type Explore = { focus?: number; spots: { x: number; y: number; icon: string; name: Localized; text: Localized }[] };
+export type DeviceState = { power: number; lines: string[]; failed: boolean; turn: number };
+
+export type Explore = { focus?: number; dark?: boolean; spots: { x: number; y: number; icon: string; name: Localized; text: Localized }[] };
 
 export type LevelStep =
   | { kind: "talk"; lines: DialogueLine[]; message?: Localized }
@@ -99,6 +120,7 @@ export type LevelStep =
 
 export type LevelContent = {
   Scene: ComponentType<SceneProps>;
+  Device?: ComponentType<DeviceState>;
   gauge: Localized;
   steps: LevelStep[];
 };

@@ -4,6 +4,7 @@ import { levels } from "../Levels";
 import { useGame } from "../State/GameContext";
 import type { Screen } from "../types";
 import Backdrop from "./Backdrop";
+import StationLights from "./StationLights";
 import TopControls from "./TopControls";
 
 type Props = { onOpen: (screen: Screen) => void; onPlay: (level: number) => void };
@@ -16,7 +17,9 @@ export default function ControlCenter({ onOpen, onPlay }: Props) {
 
   return (
     <main className="screen center">
-      <Backdrop image={cockpit} water={false} />
+      <Backdrop image={cockpit} water={false}>
+        <StationLights count={game.completed.length} />
+      </Backdrop>
       <header className="corner-bar">
         <Link to="/">{ui("leaveGame")}</Link>
         <TopControls />

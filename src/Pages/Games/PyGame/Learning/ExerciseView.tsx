@@ -1,26 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
-import type { Exercise, LevelMeta, Localized, Task } from "../types";
+import type { ComponentType } from "react";
+import type { DeviceState, Exercise, LevelMeta, Localized, Task } from "../types";
 import CommandList from "../UI/CommandList";
 import RichText from "../UI/RichText";
 import { playSound } from "../UI/sound";
 import CodeView from "./CodeView";
+import DeviceFrame from "./DeviceFrame";
 import TaskView from "./TaskView";
 
 function solutionOf(task: Task, say: (value: Localized) => string) {
   if (task.kind === "code") return say(task.solution);
   if (task.kind === "fill") return `${say(task.before)}${task.answer}${say(task.after)}`;
   if (task.kind === "order") return task.items.map((item) => say(item.code)).join("\n");
-  if (task.kind === "build") return task.pieces.map(say).join("");
+  if (task.kind === "repair") return say(task.fixed);
+  if (task.kind === "build" || task.kind === "mount") return task.pieces.map(say).join("");
   if (task.kind === "match") return task.pairs.map((pair) => `${say(pair.left)}  →  ${say(pair.right)}`).join("\n");
   if (task.kind === "bug") return say(task.lines[task.wrong].code);
   const right = task.options.find((option) => option.correct);
   return right ? say(right.text) : "";
 }
 
-type Props = { exercise: Exercise; guide: LevelMeta[]; nextLabel: string; onSolved: () => void; onNext: () => void };
+type Props = { exercise: Exercise; Device?: ComponentType<DeviceState>; guide: LevelMeta[]; nextLabel: string; onSolved: () => void; onNext: () => void };
 
-export default function ExerciseView({ exercise, guide, nextLabel, onSolved, onNext }: Props) {
+export default function ExerciseView({ exercise, Device, guide, nextLabel, onSolved, onNext }: Props) {
   const { game, ui, say, changeSettings } = useGame();
   const [hintCount, setHintCount] = useState(0);
   const [solutionShown, setSolutionShown] = useState(false);
@@ -95,7 +98,9 @@ export default function ExerciseView({ exercise, guide, nextLabel, onSolved, onN
       </section>
       <section className="workspace-work">
         {(!solutionShown || similar) && (
-          <TaskView key={`${similar}-${language}`} task={task} onSolved={solve} />
+          <DeviceFrame key={`${similar}-${language}`} Device={Device} asleep={task.kind === "mount"}>
+            <TaskView task={task} onSolved={solve} />
+          </DeviceFrame>
         )}
         {solved && (
           <div className="solved" role="status">

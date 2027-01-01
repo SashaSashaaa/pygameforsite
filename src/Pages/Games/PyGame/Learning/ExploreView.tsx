@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
 import type { Explore } from "../types";
 import RichText from "../UI/RichText";
+import Torch from "./Torch";
 
 type Props = { explore: Explore; onNext: () => void };
 
@@ -10,6 +11,7 @@ export default function ExploreView({ explore, onNext }: Props) {
   const { ui, say } = useGame();
   const [picked, setPicked] = useState<number | null>(null);
   const [seen, setSeen] = useState<number[]>([]);
+  const plate = useRef<HTMLDivElement>(null);
   const all = seen.length === explore.spots.length;
 
   function look(index: number) {
@@ -19,8 +21,9 @@ export default function ExploreView({ explore, onNext }: Props) {
 
   return (
     <>
-      <div className="spots" aria-hidden="true" style={{ "--focus": `-${explore.focus ?? 50}%` } as CSSProperties}>
-        <div className="backdrop-plate">
+      <div className={explore.dark ? "spots spots-dark" : "spots"} aria-hidden="true" style={{ "--focus": `-${explore.focus ?? 50}%` } as CSSProperties}>
+        {explore.dark && <Torch plate={plate} picked={picked} off={all} />}
+        <div ref={plate} className="backdrop-plate">
           {explore.spots.map((spot, index) => (
             <button
               key={spot.name.en}
@@ -39,7 +42,7 @@ export default function ExploreView({ explore, onNext }: Props) {
         <section className="explore">
           <h1>{ui("explore")}</h1>
           <p className="explore-text" aria-live="polite">
-            {picked === null ? ui("exploreHint") : <RichText key={picked} value={say(explore.spots[picked].text)} />}
+            {picked === null ? ui(explore.dark ? "torchHint" : "exploreHint") : <RichText key={picked} value={say(explore.spots[picked].text)} />}
           </p>
           <div className="explore-list">
             {explore.spots.map((spot, index) => (

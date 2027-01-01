@@ -14,7 +14,7 @@ export default function GameSounds() {
     const press = (event: MouseEvent) => {
       wakeSound();
       const button = event.target instanceof Element && event.target.closest<HTMLElement>("button:not(:disabled), summary");
-      if (button) playSound(button.dataset.sound === "next" ? "next" : "press");
+      if (button && button.dataset.sound !== "none") playSound(button.dataset.sound === "next" ? "next" : "press");
     };
     window.addEventListener("pointerdown", wakeSound);
     window.addEventListener("keydown", wakeSound);
