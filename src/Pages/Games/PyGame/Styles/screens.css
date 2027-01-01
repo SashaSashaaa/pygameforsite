@@ -1,0 +1,97 @@
+.corner-bar { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 48px); }
+.corner-bar a { padding: 10px 16px; border-radius: 10px; background: rgb(3 20 25 / 0.62); font-weight: 650; text-decoration: none; }
+
+.access { display: grid; align-items: center; padding: 96px clamp(16px, 7vw, 112px) 40px; }
+.access .backdrop::after { background: linear-gradient(90deg, rgb(3 20 25 / 0.93) 12%, rgb(3 20 25 / 0.5) 45%, transparent 70%); }
+.access-form { display: grid; justify-items: start; width: min(100%, 440px); }
+.access-form h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); line-height: 1.02; letter-spacing: -0.01em; }
+.access-prompt { margin-top: 28px !important; }
+.access-prompt b { display: block; margin-top: 4px; color: var(--amber); font: 600 1.35rem var(--code); }
+.access-form input {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 2px solid var(--brass);
+  border-radius: 10px;
+  background: rgb(3 20 25 / 0.8);
+  color: var(--amber);
+  font: 600 1.75rem var(--code);
+  letter-spacing: 0.16em;
+}
+.access-form input::placeholder { color: rgb(169 203 200 / 0.45); }
+.access-form input[aria-invalid="true"] { border-color: var(--coral); }
+.form-message { min-height: 3em; padding-top: 8px; color: #ffb3a5; }
+
+.prologue { display: flex; align-items: flex-end; padding: 96px clamp(16px, 7vw, 112px) clamp(32px, 8vh, 80px); }
+.prologue .backdrop::after { background: linear-gradient(0deg, rgb(3 20 25 / 0.95) 8%, rgb(3 20 25 / 0.55) 38%, transparent 62%); }
+.backdrop-drift { transform: translate(-50%, -47%) scale(1.12); transition: transform 2200ms var(--ease-in-out); }
+.prologue-1 .backdrop-drift { transform: translate(-50%, -52%) scale(1.2); }
+.prologue-2 .backdrop-drift { transform: translate(-56%, -58%) scale(1.34); }
+.prologue-text { display: grid; gap: 28px; max-width: 760px; }
+.prologue-text p { min-height: 6.2em; font: 500 clamp(1.3rem, 2.5vw, 1.75rem)/1.38 var(--body); animation: appear 500ms var(--ease-out); }
+.steps { display: flex; gap: 8px; }
+.steps i { width: 12px; height: 12px; border: 2px solid var(--brass); border-radius: 50%; }
+.steps .on { background: var(--amber); border-color: var(--amber); }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+
+.center { display: flex; flex-direction: column; justify-content: flex-end; gap: 32px; padding: 104px clamp(16px, 5vw, 72px) clamp(20px, 4vh, 44px); }
+.center .backdrop::after { background: linear-gradient(0deg, rgb(3 20 25 / 0.92), rgb(3 20 25 / 0.2) 62%); }
+.center-mission { max-width: 620px; }
+.center-mission h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); }
+.center-place { color: var(--mist); }
+.plate { position: relative; display: grid; justify-items: start; gap: 16px; margin-top: 24px; padding: 28px 32px; border: 2px solid var(--brass); border-radius: 14px; background: rgb(8 39 46 / 0.94); }
+.plate::before,
+.plate::after { content: ""; position: absolute; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); box-shadow: inset -1px -1px 2px #4c3515; }
+.plate::before { left: 10px; }
+.plate::after { right: 10px; }
+.plate h2 { font-size: 1.7rem; }
+.center-nav { display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; border-radius: 14px; background: rgb(8 39 46 / 0.94); }
+.center-nav button { min-height: 68px; padding: 12px; border: 0; background: none; color: var(--foam); font: 500 1.15rem var(--display); cursor: pointer; transition: background-color 160ms ease; }
+.center-nav button + button { border-left: 1px solid rgb(181 138 76 / 0.45); }
+.center-nav button:focus-visible { outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .center-nav button:hover { background: var(--enamel); } }
+
+.page { background: linear-gradient(#0d4a52, var(--hull) 40%, var(--abyss)); }
+.page-bar { display: flex; justify-content: space-between; padding: 20px clamp(16px, 4vw, 48px); }
+.page-body { width: min(100% - 32px, 920px); margin-inline: auto; padding: 16px 0 72px; }
+.page-body h1 { font-size: clamp(2.5rem, 5.4vw, 4rem); }
+.page-lead { max-width: 60ch; margin-top: 12px !important; color: var(--mist); }
+
+.map { background: linear-gradient(#1a7480 0, #0e525c 20%, #083640 42%, #052229 68%, #010a0d); }
+.map-sectors { margin-top: 40px !important; }
+.map-sectors > li { display: grid; grid-template-columns: 110px 1fr; margin-left: calc(var(--sector) * 2.2%); }
+.map-sectors > li > div { padding: 0 0 44px 32px; border-left: 3px solid var(--brass); }
+.map-sectors > li:last-child > div { padding-bottom: 0; }
+.map-depth { font: 600 1.05rem/1.9 var(--code); color: var(--amber); }
+.map-sectors h2 { font-size: 1.6rem; }
+.portholes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px !important; }
+.porthole { width: 48px; height: 48px; border: 3px solid rgb(181 138 76 / 0.5); border-radius: 50%; background: rgb(1 10 13 / 0.55); color: rgb(169 203 200 / 0.75); font: 600 1rem var(--display); }
+.porthole-open,
+.porthole-done { border-color: var(--brass); cursor: pointer; transition: transform 140ms var(--ease-out); }
+.porthole-open { background: var(--foam); color: var(--abyss); }
+.porthole-done { background: radial-gradient(#ffe2b3, var(--amber)); color: #261300; box-shadow: 0 0 22px rgb(255 179 92 / 0.55); }
+.porthole-open:active,
+.porthole-done:active { transform: scale(0.95); }
+
+.journal-entry { margin-top: 32px; padding-left: 24px; border-left: 3px solid var(--brass); }
+.journal-entry h2 { font-size: 1.6rem; }
+.journal-entry h3 { margin-top: 20px; font-size: 1.15rem; }
+.journal-entry p { margin-top: 8px; }
+.journal-entry li { margin-top: 6px; }
+
+.setting { display: flex; gap: 18px; max-width: 560px; padding: 22px 0; border-bottom: 1px solid rgb(181 138 76 / 0.4); cursor: pointer; }
+.setting input { flex: none; width: 26px; height: 26px; margin: 2px 0 0; accent-color: var(--amber); }
+.setting span { color: var(--mist); }
+.setting b { display: block; color: var(--foam); }
+.setting-reset { display: grid; justify-items: start; gap: 16px; margin-top: 32px; }
+
+@media (max-width: 640px) {
+  .access .backdrop::after { background: rgb(3 20 25 / 0.66); }
+  .prologue-text p { min-height: 8.2em; }
+  .center-nav { grid-template-columns: 1fr 1fr; }
+  .center-nav button:nth-child(3) { border-left: 0; }
+  .center-nav button:nth-child(n + 3) { border-top: 1px solid rgb(181 138 76 / 0.45); }
+  .plate { padding: 28px 22px 22px; }
+  .map-sectors > li { grid-template-columns: 1fr; margin-left: 0; }
+  .map-sectors > li > div { padding-left: 18px; }
+}

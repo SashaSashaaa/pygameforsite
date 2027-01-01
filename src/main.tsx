@@ -1,8 +1,9 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router";
-import PyGame from "@/Pages/Games/PyGame";
 import "./standalone.css";
+
+const PyGame = lazy(() => import("@/Pages/Games/PyGame"));
 
 function Home() {
   return (
@@ -19,7 +20,7 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/py-game" element={<PyGame />} />
+        <Route path="/py-game" element={<Suspense fallback={null}><PyGame /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

@@ -1,0 +1,20 @@
+import type { text } from "../Data/interface";
+
+type Verdict = { correct: boolean; message?: keyof typeof text };
+
+const tidy = (value: string) =>
+  value
+    .split("\n")
+    .map((line) => line.trimEnd())
+    .join("\n")
+    .trim();
+const lettersOnly = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+export function checkOutput(output: string, expected?: string): Verdict {
+  const actual = tidy(output);
+  if (!actual) return { correct: false, message: "nothingPrinted" };
+  if (expected === undefined || actual === tidy(expected)) return { correct: true };
+  if (actual.toLowerCase() === tidy(expected).toLowerCase()) return { correct: false, message: "wrongCase" };
+  if (lettersOnly(actual) === lettersOnly(expected)) return { correct: false, message: "wrongMarks" };
+  return { correct: false, message: "wrongOutput" };
+}

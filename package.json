@@ -10,6 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/commissioner": "6.0.3",
+    "@fontsource-variable/jetbrains-mono": "6.0.3",
+    "@fontsource-variable/oswald": "6.0.2",
+    "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "7.18.8"

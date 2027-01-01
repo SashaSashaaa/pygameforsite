@@ -1,0 +1,18 @@
+import type { LevelContent, LevelMeta } from "../types";
+import { level01 } from "./Level01/meta";
+
+export const levels: LevelMeta[] = [level01];
+
+const loaders: Record<number, () => Promise<{ default: LevelContent }>> = {
+  1: () => import("./Level01"),
+};
+
+const cache = new Map<number, Promise<LevelContent>>();
+
+export function loadLevel(id: number) {
+  const cached = cache.get(id);
+  if (cached) return cached;
+  const loading = loaders[id]().then((module) => module.default);
+  cache.set(id, loading);
+  return loading;
+}
