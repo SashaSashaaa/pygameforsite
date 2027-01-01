@@ -30,6 +30,28 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
           {ui("calmAbout")}
         </span>
       </label>
+      <label className="setting">
+        <input
+          type="checkbox"
+          checked={game.settings.music}
+          onChange={(event) => changeSettings({ music: event.target.checked })}
+        />
+        <span>
+          <b>{ui("music")}</b>
+          {ui("musicAbout")}
+        </span>
+      </label>
+      <label className="setting">
+        <input
+          type="checkbox"
+          checked={game.settings.sounds}
+          onChange={(event) => changeSettings({ sounds: event.target.checked })}
+        />
+        <span>
+          <b>{ui("soundsSetting")}</b>
+          {ui("soundsAbout")}
+        </span>
+      </label>
       <label className="setting setting-volume">
         <b>{ui("volume")}</b>
         <input
@@ -37,11 +59,8 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
           min="0"
           max="100"
           step="5"
-          value={game.settings.music ? game.settings.volume : 0}
-          onChange={(event) => {
-            const volume = Number(event.target.value);
-            changeSettings(volume ? { music: true, volume } : { music: false });
-          }}
+          value={game.settings.volume}
+          onChange={(event) => changeSettings({ volume: Number(event.target.value) })}
         />
       </label>
       <div className="setting-reset">

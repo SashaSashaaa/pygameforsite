@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { text } from "../Data/interface";
-import type { LevelPosition, Localized, SavedGame, Settings } from "../types";
-import { emptyGame, loadGame, saveGame } from "./savedGame";
+import type { Localized, SavedGame, Settings } from "../types";
+import { emptyGame, loadGame, SAVE_KEY, saveGame } from "./savedGame";
 
 type GameValue = {
   game: SavedGame;
@@ -10,7 +10,8 @@ type GameValue = {
   say: (value: Localized) => string;
   changeSettings: (settings: Partial<Settings>) => void;
   finishIntro: () => void;
-  setPosition: (level: number, position: LevelPosition) => void;
+  setPosition: (level: number, step: number) => void;
+  solveExercise: (level: number, exercise: string) => void;
   completeLevel: (level: number) => void;
   resetProgress: () => void;
 };
@@ -22,6 +23,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const { language } = game.settings;
 
   useEffect(() => saveGame(game), [game]);
+
+  useEffect(() => {
+    const follow = (event: StorageEvent) => {
+      if (event.key === SAVE_KEY && event.newValue) setGame(loadGame());
+    };
+    window.addEventListener("storage", follow);
+    return () => window.removeEventListener("storage", follow);
+  }, []);
 
   useEffect(() => {
     const previous = document.documentElement.lang;
@@ -37,8 +46,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setGame((current) => ({ ...current, settings: { ...current.settings, ...settings } }));
   }, []);
   const finishIntro = useCallback(() => setGame((current) => ({ ...current, introSeen: true })), []);
-  const setPosition = useCallback((level: number, position: LevelPosition) => {
-    setGame((current) => ({ ...current, positions: { ...current.positions, [level]: position } }));
+  const setPosition = useCallback((level: number, step: number) => {
+    setGame((current) => ({ ...current, positions: { ...current.positions, [level]: step } }));
+  }, []);
+  const solveExercise = useCallback((level: number, exercise: string) => {
+    setGame((current) => {
+      const ids = current.solved[level] ?? [];
+      return ids.includes(exercise) ? current : { ...current, solved: { ...current.solved, [level]: [...ids, exercise] } };
+    });
   }, []);
   const completeLevel = useCallback((level: number) => {
     setGame((current) =>
@@ -50,8 +65,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ game, ui, say, changeSettings, finishIntro, setPosition, completeLevel, resetProgress }),
-    [game, ui, say, changeSettings, finishIntro, setPosition, completeLevel, resetProgress],
+    () => ({ game, ui, say, changeSettings, finishIntro, setPosition, solveExercise, completeLevel, resetProgress }),
+    [game, ui, say, changeSettings, finishIntro, setPosition, solveExercise, completeLevel, resetProgress],
   );
 
   return <GameContext value={value}>{children}</GameContext>;

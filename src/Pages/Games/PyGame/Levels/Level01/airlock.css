@@ -41,7 +41,15 @@
   background: radial-gradient(closest-side, #ffcf87, #d9853d 78%, transparent);
   transition-delay: 1100ms;
 }
+.airlock-half { opacity: 0.45; }
+.airlock-waking { animation: airlock-waking 3.4s steps(1) infinite; }
 .airlock-on { opacity: 1; }
+@keyframes airlock-waking {
+  0%, 100% { opacity: 0.12; }
+  46% { opacity: 0.5; }
+  52% { opacity: 0.16; }
+  58% { opacity: 0.42; }
+}
 
 .airlock-pulse {
   position: absolute;

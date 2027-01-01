@@ -1,94 +1,172 @@
-import type { DialogueLine, LevelContent } from "../../types";
+import type { DialogueLine, Explore } from "../../types";
 
-export const dialogue: DialogueLine[] = [
-  {
-    speaker: "terminal",
-    text: {
-      ua: "Зовнішній люк відчинено. Камера шлюзу повна води. Чекаю на команди.",
-      en: "Outer hatch open. The airlock chamber is full of water. Waiting for commands.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "Я вже в камері. Навпроти внутрішні двері, за ними сухий коридор. Відчиняю?",
-      en: "I am inside the chamber. The inner door is ahead, with a dry corridor behind it. Shall I open it?",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Стій! Відчиниш зараз, і вся ця вода піде на станцію. Разом із тобою.",
-      en: "Stop! Open it now and all that water goes into the station. And you with it.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "Тобто спершу люк, потім насос, потім тиск і аж тоді двері?",
-      en: "So first the hatch, then the pump, then the pressure, and only then the door?",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Саме так. Python виконує рядки **згори вниз** і не питає, чи ти не переплутала.",
-      en: "Exactly. Python runs lines **from top to bottom** and never asks if you mixed them up.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "У майстерні я чіпляю на деталі папірці з нотатками. У коді так можна?",
-      en: "In the workshop I stick paper notes on parts. Can I do that in code?",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Можна. Постав знак **#**, і Python цей рядок не чіпатиме. Він для людей.",
-      en: "You can. Put a **#** sign and Python will leave that line alone. It is for people.",
-    },
-  },
-];
-
-export const cards: LevelContent["cards"] = {
-  happened: {
-    ua: "Мія в камері шлюзу. Навколо вода, а за внутрішніми дверима суха станція.",
-    en: "Mia is in the airlock chamber. There is water all around, and a dry station behind the inner door.",
-  },
-  todo: {
-    ua: "Скласти чотири команди по порядку й залишити нотатки через `#`.",
-    en: "Put four commands in order and leave notes with `#`.",
-  },
-  why: {
-    ua: "Програма йде згори вниз. Переставте два рядки, і двері відчиняться раніше, ніж спрацює насос.",
-    en: "A program runs from top to bottom. Swap two lines and the door opens before the pump has done its work.",
-  },
-};
-
-export const result: LevelContent["result"] = {
-  action: { ua: "Запустити шлюз", en: "Run the airlock" },
-  dialogue: [
+export const talks = {
+  rule: [
     {
       speaker: "terminal",
-      text: { ua: "Люк зачинено. Відкачую воду.", en: "Hatch closed. Pumping out the water." },
+      text: {
+        ua: "Систему безпеки ввімкнено. Двері відчиняться, якщо надіслати команди по порядку.",
+        en: "The safety system is on. The doors will open if the commands come in order.",
+      },
     },
     {
       speaker: "mia",
-      text: { ua: "Вода йде вниз! Бачу підлогу. І вентиль на дверях крутиться сам.", en: "The water is going down! I can see the floor. And the wheel on the door is turning by itself." },
-    },
-    {
-      speaker: "terminal",
-      text: { ua: "Тиск вирівняно. Внутрішні двері відчинено.", en: "Pressure balanced. Inner door open." },
+      text: {
+        ua: "По порядку? Хіба це так важливо?",
+        en: "In order? Does that matter so much?",
+      },
     },
     {
       speaker: "zakhar",
-      text: { ua: "Є! Ти перша людина на станції за вісімнадцять днів. Що бачиш?", en: "Yes! You are the first person to enter the station in eighteen days. What do you see?" },
+      text: {
+        ua: "Дуже. Python виконує рядки **згори вниз**, по одному. Спершу спробуй на простому прикладі, а тоді заходь у шлюз.",
+        en: "A lot. Python runs lines **from top to bottom**, one at a time. Try a simple example first, then go into the airlock.",
+      },
+    },
+  ],
+  chamber: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Захаре, я в шлюзі! Це кімната між морем і станцією. Вона !!повна води!!.",
+        en: "Zakhar, I am in the airlock! It is a room between the sea and the station. It is !!full of water!!.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Так і має бути. Роздивися, що там є.",
+        en: "That is how it should be. See what is in there.",
+      },
+    },
+  ],
+  plan: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "За внутрішніми дверима суха станція. Відчиняю?",
+        en: "The dry station is behind the inner door. Shall I open it?",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "!!Стій!!! Вода піде на станцію. Спершу **люк**, щоб море не текло. Тоді **насос**, за ним **тиск**, і аж тоді **двері**.",
+        en: "!!Stop!!! The water will run into the station. First the **hatch**, to keep the sea out. Then the **pump**, after it the **pressure**, and only then the **door**.",
+      },
+    },
+  ],
+  oldProgram: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "План прийнято. Люк зачинено. У пам'яті є стара програма шлюзу.",
+        en: "Plan accepted. Hatch closed. There is an old airlock program in the memory.",
+      },
     },
     {
       speaker: "mia",
-      text: { ua: "Коридор. Табло над дверима світяться, але замість назв якесь сміття.", en: "A corridor. The signs above the doors are lit, but they show garbage instead of names." },
+      text: {
+        ua: "Запускаю стару, так швидше! Чи… спершу перевірити, що в ній?",
+        en: "Let me run the old one, it is faster! Or… should I check it first?",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Молодець, що спитала. Якщо тут побував !!вірус!!, рядки могли помінятися місцями.",
+        en: "Good thing you asked. If a !!virus!! has been here, the lines may have been swapped around.",
+      },
+    },
+  ],
+  notes: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Насос працює, вода йде вниз! 💧 Але хто прийде після мене, той не знатиме, навіщо ці команди.",
+        en: "The pump is running and the water is going down! 💧 But whoever comes after me will not know what these commands are for.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "То залиш нотатку. Знак `#` годиться й для цього.",
+        en: "Then leave a note. The `#` sign works for that too.",
+      },
+    },
+  ],
+  last: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Води майже немає. Двері відчиняться після повної програми.",
+        en: "The water is almost gone. The door will open after the full program.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Вона в мене майже готова. Лишилося дописати кілька місць.",
+        en: "Mine is almost ready. I just have a few spots to finish.",
+      },
+    },
+  ],
+  outcome: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Тиск вирівняно. Відмикаю внутрішні двері.",
+        en: "Pressure balanced. Unlocking the inner door.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Вентиль крутиться сам! Я заходжу.",
+        en: "The wheel is turning by itself! I am going in.",
+      },
+    },
+  ],
+  corridor: [
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Є! Ти перша, хто зайшов сюди після тривоги. Що бачиш?",
+        en: "Yes! You are the first to enter since the alarm. What do you see?",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Довгий коридор. Табло над дверима світяться, але замість назв якесь сміття.",
+        en: "A long corridor. The signs above the doors are lit, but they show garbage instead of names.",
+      },
+    },
+  ],
+} satisfies Record<string, DialogueLine[]>;
+
+export const explore: Explore = {
+  spots: [
+    {
+      x: 50,
+      y: 44,
+      icon: "🚪",
+      name: { ua: "Внутрішні двері", en: "Inner door" },
+      text: { ua: "За ними сухий коридор станції. !!Поки в камері вода, відчиняти їх не можна!!.", en: "A dry station corridor is behind it. !!While there is water in the chamber, it must stay shut!!." },
+    },
+    {
+      x: 24,
+      y: 58,
+      icon: "⚙️",
+      name: { ua: "Насос", en: "Pump" },
+      text: { ua: "Відкачує воду. Але якщо люк відчинений, море заливає камеру знову.", en: "It pumps the water out. But if the hatch is open, the sea fills the chamber again." },
+    },
+    {
+      x: 89,
+      y: 38,
+      icon: "📟",
+      name: { ua: "Пульт", en: "Console" },
+      text: { ua: "Виконує команди Python **по одній, згори вниз**.", en: "It runs Python commands **one at a time, from top to bottom**." },
     },
   ],
 };

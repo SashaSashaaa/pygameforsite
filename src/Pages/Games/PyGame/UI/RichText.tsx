@@ -1,12 +1,14 @@
-type Piece = { text: string; kind: "plain" | "strong" | "code" };
+type Piece = { text: string; kind: "plain" | "strong" | "code" | "place" | "alert" };
 
 function parse(value: string): Piece[] {
   return value
-    .split(/(\*\*[^*]+\*\*|`[^`]+`)/)
+    .split(/(\*\*[^*]+\*\*|`[^`]+`|\[\[[^\]]+\]\]|!![^!]+!!)/)
     .filter(Boolean)
     .map((part) => {
       if (part.startsWith("**")) return { text: part.slice(2, -2), kind: "strong" };
       if (part.startsWith("`")) return { text: part.slice(1, -1), kind: "code" };
+      if (part.startsWith("[[")) return { text: part.slice(2, -2), kind: "place" };
+      if (part.startsWith("!!")) return { text: part.slice(2, -2), kind: "alert" };
       return { text: part, kind: "plain" };
     });
 }
@@ -29,6 +31,10 @@ export default function RichText({ value, limit = Infinity }: { value: string; l
     if (!visible) return null;
     if (piece.kind === "strong") return <strong key={index}>{visible}</strong>;
     if (piece.kind === "code") return <code key={index}>{visible}</code>;
-    return <span key={index}>{visible}</span>;
+    return (
+      <span key={index} className={piece.kind === "plain" ? undefined : `mark-${piece.kind}`}>
+        {visible}
+      </span>
+    );
   });
 }

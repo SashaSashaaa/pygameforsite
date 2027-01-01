@@ -13,6 +13,11 @@ export const level03: LevelMeta = {
       { ua: "Брати текст із лапками всередині в одинарні", en: "Put text that contains quotes in single quotes" },
       { ua: "Починати новий рядок знаком `\\n`", en: "Start a new line with `\\n`" },
     ],
+    commands: [
+      { code: { ua: "print(\"п'ять\")", en: "print(\"it's\")" }, meaning: { ua: "апостроф усередині, зовні подвійні лапки", en: "an apostrophe inside, double quotes outside" } },
+      { code: { ua: "print('\"Чайка\"')", en: "print('\"Chaika\"')" }, meaning: { ua: "лапки всередині, зовні одинарні", en: "quotes inside, single quotes outside" } },
+      { code: { ua: "print(\"раз\\nдва\")", en: "print(\"one\\ntwo\")" }, meaning: { ua: "`\\n` починає новий рядок", en: "`\\n` starts a new line" } },
+    ],
     change: {
       ua: "Табло в коридорі знову читаються. Мія знайшла насосну.",
       en: "The corridor signs can be read again. Mia has found the pump room.",

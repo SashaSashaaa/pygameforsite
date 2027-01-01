@@ -65,6 +65,37 @@ export const exercises: Exercise[] = [
     },
   },
   {
+    id: "broken",
+    title: { ua: "Яке табло зламане?", en: "Which sign is broken?" },
+    task: {
+      kind: "bug",
+      prompt: { ua: "Одна з команд зупинить усю програму. Натисніть на рядок із помилкою.", en: "One of these commands stops the whole program. Tap the line with the mistake." },
+      lines: [
+        { code: { ua: "print(\"Склад\")", en: "print(\"Store\")" }, reply: { ua: "Дві подвійні лапки, усе парне. Цей рядок працює.", en: "Two double quotes, a proper pair. This line works." } },
+        { code: { ua: "print('Пральня')", en: "print('Laundry')" }, reply: { ua: "Одинарні лапки теж годяться, якщо вони з обох боків.", en: "Single quotes are fine too, if they are on both sides." } },
+        { code: { ua: "print(\"Їдальня')", en: "print(\"Canteen')" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(\"П'ята палуба\")", en: "print(\"Diver's locker\")" }, reply: { ua: "Апостроф усередині подвійних лапок не заважає.", en: "An apostrophe inside double quotes does no harm." } },
+      ],
+      wrong: 2,
+      explanation: { ua: "Текст почався з подвійної лапки, а закінчився одинарною. Python шукає пару й не знаходить.", en: "The text starts with a double quote and ends with a single one. Python looks for the pair and does not find it." },
+    },
+    hints: [
+      { ua: "Дивіться лише на першу й останню лапку кожного рядка.", en: "Look only at the first and the last quote of every line." },
+      { ua: "Лапки на краях мають бути однакові.", en: "The quotes on the edges must be the same." },
+    ],
+    similar: {
+      kind: "bug",
+      prompt: { ua: "Ще одна програма для табло. Де помилка?", en: "One more program for the signs. Where is the mistake?" },
+      lines: [
+        { code: { ua: "print('Кухня')", en: "print('Kitchen')" }, reply: { ua: "Лапки парні, рядок працює.", en: "The quotes match, this line works." } },
+        { code: { ua: "print('М'яке світло')", en: "print('Cook's table')" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(\"Вихід\")", en: "print(\"Exit\")" }, reply: { ua: "Лапки парні, рядок працює.", en: "The quotes match, this line works." } },
+      ],
+      wrong: 1,
+      explanation: { ua: "Апостроф закрив текст завчасно, бо зовні такі самі лапки.", en: "The apostrophe ended the text too early, because the outer quotes are the same sign." },
+    },
+  },
+  {
     id: "apostrophe",
     title: { ua: "Полагодьте напис", en: "Repair the sign" },
     task: {
@@ -132,18 +163,18 @@ export const exercises: Exercise[] = [
     task: {
       kind: "choice",
       prompt: { ua: "Прочитайте команду й виберіть, що буде на табло.", en: "Read the command and choose what appears on the sign." },
-      code: { ua: 'print("Склад\\nНе курити")', en: 'print("Store\\nNo smoking")' },
+      code: { ua: 'print("Склад\\nНе шуміти")', en: 'print("Store\\nNo noise")' },
       options: [
         {
-          text: { ua: "Склад\\nНе курити", en: "Store\\nNo smoking" },
+          text: { ua: "Склад\\nНе шуміти", en: "Store\\nNo noise" },
           reply: { ua: "Знак `\\n` на екран не потрапляє. Він переводить текст на новий рядок.", en: "The `\\n` sign does not reach the screen. It moves the text to a new line." },
         },
         {
-          text: { ua: "Склад Не курити", en: "Store No smoking" },
+          text: { ua: "Склад Не шуміти", en: "Store No noise" },
           reply: { ua: "Це не пробіл, а перехід на новий рядок.", en: "It is not a space, it is a line break." },
         },
         {
-          text: { ua: "Склад\nНе курити", en: "Store\nNo smoking" },
+          text: { ua: "Склад\nНе шуміти", en: "Store\nNo noise" },
           correct: true,
           reply: { ua: "Так.", en: "Yes." },
         },
@@ -155,21 +186,19 @@ export const exercises: Exercise[] = [
       { ua: "Порахуйте: один `\\n` дає два рядки.", en: "Count: one `\\n` gives two lines." },
     ],
     similar: {
-      kind: "choice",
-      prompt: { ua: "Скільки рядків буде на цьому табло?", en: "How many lines will this sign have?" },
-      code: { ua: 'print("Увага\\nСлизько\\nТримайтеся")', en: 'print("Careful\\nSlippery\\nHold on")' },
-      options: [
-        {
-          text: { ua: "Один", en: "One" },
-          reply: { ua: "Команда одна, але в тексті є `\\n`.", en: "There is one command, but the text has `\\n` in it." },
-        },
-        {
-          text: { ua: "Два", en: "Two" },
-          reply: { ua: "Знаків `\\n` два, а рядків на один більше.", en: "There are two `\\n` signs and one more line than that." },
-        },
-        { text: { ua: "Три", en: "Three" }, correct: true, reply: { ua: "Так.", en: "Yes." } },
-      ],
-      explanation: { ua: "Два переходи ділять текст на три рядки.", en: "Two breaks split the text into three lines." },
+      kind: "fill",
+      prompt: {
+        ua: "Табло має показати два рядки: `Увага` і `Слизько`. Впишіть знак нового рядка.",
+        en: "The sign should show two lines: `Careful` and `Slippery`. Type the sign that starts a new line.",
+      },
+      before: { ua: 'print("Увага', en: 'print("Careful' },
+      after: { ua: 'Слизько")', en: 'Slippery")' },
+      answer: "\\n",
+      wrong: {
+        ua: "Потрібні два знаки: скісна риска `\\` і мала літера `n`.",
+        en: "You need two characters: the backslash `\\` and a small letter `n`.",
+      },
+      explanation: { ua: "`\\n` стоїть просто між словами, без пробілів.", en: "`\\n` goes right between the words, without spaces." },
     },
   },
   {
@@ -178,10 +207,10 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Виведіть три назви, кожну з нового рядка, однією командою `print`: `Насосна`, `Склад`, `Кімната зв'язку`.",
-        en: "Show three names, each on its own line, with one `print` command: `Pump room`, `Store`, `Operator's room`.",
+        ua: "Команда майже готова. Потрібні три рядки: `Насосна`, `Склад`, `Кімната зв'язку`. Виправте зовнішні лапки й замініть пробіл після слова «Склад» на `\\n`.",
+        en: "The command is almost ready. Three lines are needed: `Pump room`, `Store`, `Operator's room`. Fix the outer quotes and change the space after “Store” to `\\n`.",
       },
-      starter: { ua: "", en: "" },
+      starter: { ua: "print('Насосна\\nСклад Кімната зв'язку')", en: "print('Pump room\\nStore Operator's room')" },
       expected: { ua: "Насосна\nСклад\nКімната зв'язку", en: "Pump room\nStore\nOperator's room" },
       solution: {
         ua: 'print("Насосна\\nСклад\\nКімната зв\'язку")',
@@ -198,10 +227,10 @@ export const exercises: Exercise[] = [
     similar: {
       kind: "code",
       prompt: {
-        ua: "Мале табло: виведіть `Вихід` і `П'ять кроків` двома рядками, однією командою `print`.",
-        en: "A small sign: show `Exit` and `Captain's cabin` on two lines with one `print` command.",
+        ua: "Мале табло: `Вихід` і `П'ять кроків` мають бути двома рядками. Виправте лапки й додайте `\\n`.",
+        en: "A small sign: `Exit` and `Captain's cabin` should be on two lines. Fix the quotes and add `\\n`.",
       },
-      starter: { ua: "", en: "" },
+      starter: { ua: "print('Вихід П'ять кроків')", en: "print('Exit Captain's cabin')" },
       expected: { ua: "Вихід\nП'ять кроків", en: "Exit\nCaptain's cabin" },
       solution: { ua: 'print("Вихід\\nП\'ять кроків")', en: 'print("Exit\\nCaptain\'s cabin")' },
       needs: "newline",

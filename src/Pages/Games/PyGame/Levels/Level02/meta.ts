@@ -14,6 +14,10 @@ export const level02: LevelMeta = {
       { ua: "Залишати нотатки після знака `#`", en: "Leave notes after the `#` sign" },
       { ua: "Тимчасово вимикати команду знаком `#`", en: "Switch a command off for a while with `#`" },
     ],
+    commands: [
+      { code: { ua: "# нотатка", en: "# a note" }, meaning: { ua: "коментар для людей, Python його пропускає", en: "a comment for people, Python skips it" } },
+      { code: { ua: "# print(\"Стоп\")", en: "# print(\"Stop\")" }, meaning: { ua: "вимкнена команда", en: "a command that is switched off" } },
+    ],
     change: {
       ua: "Шлюз сухий, внутрішні двері відчинені. Мія стоїть усередині станції.",
       en: "The airlock is dry and the inner door is open. Mia is standing inside the station.",

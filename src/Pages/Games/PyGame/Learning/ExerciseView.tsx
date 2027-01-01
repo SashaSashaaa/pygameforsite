@@ -1,21 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
-import type { Exercise, Localized, Task } from "../types";
+import type { Exercise, LevelMeta, Localized, Task } from "../types";
+import CommandList from "../UI/CommandList";
 import RichText from "../UI/RichText";
+import { playSound } from "../UI/sound";
 import CodeView from "./CodeView";
 import TaskView from "./TaskView";
 
 function solutionOf(task: Task, say: (value: Localized) => string) {
   if (task.kind === "code") return say(task.solution);
-  if (task.kind === "fill") return `${task.before}${task.answer}${say(task.after)}`;
+  if (task.kind === "fill") return `${say(task.before)}${task.answer}${say(task.after)}`;
   if (task.kind === "order") return task.items.map((item) => say(item.code)).join("\n");
+  if (task.kind === "build") return task.pieces.map(say).join("");
+  if (task.kind === "match") return task.pairs.map((pair) => `${say(pair.left)}  →  ${say(pair.right)}`).join("\n");
+  if (task.kind === "bug") return say(task.lines[task.wrong].code);
   const right = task.options.find((option) => option.correct);
   return right ? say(right.text) : "";
 }
 
-type Props = { exercise: Exercise; nextLabel: string; onSolved: () => void; onNext: () => void };
+type Props = { exercise: Exercise; guide: LevelMeta[]; nextLabel: string; onSolved: () => void; onNext: () => void };
 
-export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: Props) {
+export default function ExerciseView({ exercise, guide, nextLabel, onSolved, onNext }: Props) {
   const { game, ui, say, changeSettings } = useGame();
   const [hintCount, setHintCount] = useState(0);
   const [solutionShown, setSolutionShown] = useState(false);
@@ -29,6 +34,7 @@ export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: 
 
   function solve() {
     setSolved(true);
+    playSound("right");
     onSolved();
   }
 
@@ -51,12 +57,12 @@ export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: 
             )}
             {!game.settings.hints && (
               <button type="button" className="button button-quiet" onClick={() => changeSettings({ hints: true })}>
-                {ui("enableHints")}
+                💡 {ui("enableHints")}
               </button>
             )}
             {game.settings.hints && hintCount < exercise.hints.length && (
               <button type="button" className="button button-quiet" onClick={() => setHintCount(hintCount + 1)}>
-                {ui("showHint")}
+                💡 {ui("showHint")}
               </button>
             )}
             {game.settings.hints && hintCount === exercise.hints.length && !solutionShown && (
@@ -66,6 +72,10 @@ export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: 
             )}
           </div>
         )}
+        <details className="guide">
+          <summary>📖 {ui("guide")}</summary>
+          <CommandList levels={guide} />
+        </details>
         {solutionShown && (
           <div className="solution">
             <h2>{ui("solution")}</h2>
@@ -90,7 +100,7 @@ export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: 
         {solved && (
           <div className="solved" role="status">
             <p>
-              <b>{ui("correct")}</b> <RichText value={say(task.explanation)} />
+              <b>✅ {ui("correct")}</b> <RichText value={say(task.explanation)} />
             </p>
             <button type="button" className="button button-main" onClick={onNext}>
               {nextLabel}

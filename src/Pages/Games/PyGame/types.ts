@@ -3,7 +3,9 @@ import type { ComponentType } from "react";
 export type Language = "ua" | "en";
 export type Localized = { ua: string; en: string };
 export type Screen = "access" | "intro" | "center" | "map" | "journal" | "settings" | "level";
-export type Speaker = "mia" | "zakhar" | "terminal" | "sign";
+export type Speaker = "mia" | "zakhar" | "terminal" | "sign" | "console";
+
+export type CastId = "mia" | "maryna" | "zakhar";
 
 export type DialogueLine = { speaker: Speaker; text: Localized };
 
@@ -28,9 +30,10 @@ export type ChoiceTask = TaskBase & {
 
 export type FillTask = TaskBase & {
   kind: "fill";
-  before: string;
+  before: Localized;
   after: Localized;
   answer: string;
+  wrong?: Localized;
 };
 
 export type CodeTask = TaskBase & {
@@ -38,16 +41,35 @@ export type CodeTask = TaskBase & {
   starter: Localized;
   expected?: Localized;
   solution: Localized;
-  needs?: "comment" | "newline";
+  needs?: "comment" | "newline" | "variable";
 };
 
 export type OrderTask = TaskBase & {
   kind: "order";
-  items: { code: Localized; early: Localized }[];
+  items: { code: Localized; early: Localized; after?: number[] }[];
   start: number[];
 };
 
-export type Task = ChoiceTask | FillTask | CodeTask | OrderTask;
+export type BuildTask = TaskBase & {
+  kind: "build";
+  pieces: Localized[];
+  extra: Localized[];
+  start: number[];
+};
+
+export type MatchTask = TaskBase & {
+  kind: "match";
+  pairs: { left: Localized; right: Localized }[];
+  start: number[];
+};
+
+export type BugTask = TaskBase & {
+  kind: "bug";
+  lines: { code: Localized; reply: Localized }[];
+  wrong: number;
+};
+
+export type Task = ChoiceTask | FillTask | CodeTask | OrderTask | BuildTask | MatchTask | BugTask;
 
 export type Exercise = {
   id: string;
@@ -61,30 +83,32 @@ export type LevelMeta = {
   id: number;
   title: Localized;
   goal: Localized;
-  summary: { skills: Localized[]; change: Localized; next: Localized };
+  summary: { skills: Localized[]; commands: { code: Localized; meaning: Localized }[]; change: Localized; next: Localized };
 };
 
-export type SceneProps = { stage: LevelStage; progress: number };
+export type SceneProps = { solved: number; done: boolean; arrived: boolean };
+
+export type Explore = { focus?: number; spots: { x: number; y: number; icon: string; name: Localized; text: Localized }[] };
+
+export type LevelStep =
+  | { kind: "talk"; lines: DialogueLine[]; message?: Localized }
+  | { kind: "explore"; explore: Explore }
+  | { kind: "travel"; seconds: number }
+  | { kind: "lesson"; part: LessonPart }
+  | { kind: "exercise"; exercise: Exercise; action?: Localized };
 
 export type LevelContent = {
   Scene: ComponentType<SceneProps>;
-  dialogue: DialogueLine[];
-  cards: { happened: Localized; todo: Localized; why: Localized };
-  lesson: LessonPart[];
-  exercises: Exercise[];
   gauge: Localized;
-  result: { action: Localized; message?: Localized; dialogue: DialogueLine[] };
+  steps: LevelStep[];
 };
 
-export type LevelStage = "scene" | "brief" | "lesson" | "practice" | "result" | "summary";
-
-export type LevelPosition = { stage: LevelStage; step: number };
-
-export type Settings = { language: Language; hints: boolean; calm: boolean; music: boolean; volume: number };
+export type Settings = { language: Language; hints: boolean; calm: boolean; music: boolean; sounds: boolean; volume: number };
 
 export type SavedGame = {
   settings: Settings;
   introSeen: boolean;
   completed: number[];
-  positions: Record<number, LevelPosition>;
+  positions: Record<number, number>;
+  solved: Record<number, string[]>;
 };

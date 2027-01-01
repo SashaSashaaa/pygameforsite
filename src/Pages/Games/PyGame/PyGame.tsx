@@ -9,9 +9,10 @@ import "./Styles/motion.css";
 import { GameProvider, useGame } from "./State/GameContext";
 import { hasAccess } from "./State/savedGame";
 import { testerEnabled } from "./State/tester";
-import type { LevelPosition, Screen } from "./types";
+import type { Screen } from "./types";
 import AccessScreen from "./UI/AccessScreen";
 import GameMusic from "./UI/GameMusic";
+import GameSounds from "./UI/GameSounds";
 import ControlCenter from "./UI/ControlCenter";
 import LoadBoundary from "./UI/LoadBoundary";
 import { type Move, moveTo } from "./UI/moveTo";
@@ -29,7 +30,6 @@ const Journal = lazy(parts.journal);
 const SettingsScreen = lazy(parts.settings);
 const LevelPlayer = lazy(parts.level);
 const TesterBar = lazy(() => import("./UI/TesterBar"));
-const start: LevelPosition = { stage: "scene", step: 0 };
 
 function Game() {
   const { game, ui, finishIntro } = useGame();
@@ -38,10 +38,10 @@ function Game() {
     return game.introSeen ? "center" : "intro";
   });
   const [level, setLevel] = useState(1);
-  const [test, setTest] = useState<LevelPosition | null>(null);
+  const [test, setTest] = useState<number | null>(null);
   const calm = useCalm();
 
-  function show(next: Screen, move: Move = "open", nextLevel = level, nextTest: LevelPosition | null = null) {
+  function show(next: Screen, move: Move = "open", nextLevel = level, nextTest: number | null = null) {
     moveTo(move, calm, () => {
       setScreen(next);
       setLevel(nextLevel);
@@ -64,12 +64,13 @@ function Game() {
   return (
     <div className={game.settings.calm ? "py-game calm" : "py-game"}>
       {screen !== "access" && <GameMusic />}
+      <GameSounds />
       {testerEnabled && screen !== "access" && (
         <Suspense fallback={null}>
           <TesterBar
-            current={screen === "level" ? { level, position: test ?? game.positions[level] ?? start } : null}
+            current={screen === "level" ? { level, step: test ?? game.positions[level] ?? 0 } : null}
             testing={test !== null}
-            onJump={(target) => show("level", "forward", target.level, target.position)}
+            onJump={(target) => show("level", "forward", target.level, target.step)}
             onStop={toCenter}
           />
         </Suspense>
@@ -96,7 +97,7 @@ function Game() {
               test={test}
               onTestMove={setTest}
               onExit={toCenter}
-              onPlay={(id) => show("level", "open", id, test && start)}
+              onPlay={(id) => show("level", "open", id, test === null ? null : 0)}
             />
           )}
         </Suspense>

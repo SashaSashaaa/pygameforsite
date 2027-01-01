@@ -1,41 +1,26 @@
 import { use } from "react";
 import { levels, loadLevel } from "../Levels";
 import { useGame } from "../State/GameContext";
-import type { LevelPosition, LevelStage } from "../types";
 
-type Target = { level: number; position: LevelPosition };
+type Target = { level: number; step: number };
 type Props = { current: Target | null; testing: boolean; onJump: (target: Target) => void; onStop: () => void };
-
-const stageName = { scene: "testScene", brief: "testBrief", result: "testResult", summary: "testSummary" } as const;
 
 export default function TesterBar({ current, testing, onJump, onStop }: Props) {
   const { ui, say } = useGame();
   const level = current?.level ?? levels[0].id;
   const content = use(loadLevel(level));
-
-  const single = (stage: keyof typeof stageName) => ({ stage: stage as LevelStage, step: 0, name: ui(stageName[stage]) });
   const steps = [
-    single("scene"),
-    single("brief"),
-    ...content.lesson.map((part, step) => ({
-      stage: "lesson" as LevelStage,
-      step,
-      name: `${ui("testLesson")} ${step + 1}: ${say(part.title)}`,
-    })),
-    ...content.exercises.map((exercise, step) => ({
-      stage: "practice" as LevelStage,
-      step,
-      name: `${ui("exercise")} ${step + 1}: ${say(exercise.title)}`,
-    })),
-    single("result"),
-    single("summary"),
+    ...content.steps.map((step) => {
+      if (step.kind === "lesson") return `${ui("testLesson")}: ${say(step.part.title)}`;
+      if (step.kind === "exercise") return `${ui("exercise")}: ${say(step.exercise.title)}`;
+      if (step.kind === "travel") return ui("testTravel");
+      return ui(step.kind === "talk" ? "testScene" : "explore");
+    }),
+    ui("testSummary"),
   ];
-  const index = current
-    ? steps.findIndex((item) => item.stage === current.position.stage && item.step === current.position.step)
-    : -1;
-  const openLevel = (id: number) => onJump({ level: id, position: { stage: "scene", step: 0 } });
-  const openStep = (next: number) =>
-    onJump({ level, position: { stage: steps[next].stage, step: steps[next].step } });
+  const index = current ? current.step : -1;
+  const openLevel = (id: number) => onJump({ level: id, step: 0 });
+  const openStep = (step: number) => onJump({ level, step });
   const levelIndex = levels.findIndex((item) => item.id === level);
 
   return (
@@ -63,9 +48,9 @@ export default function TesterBar({ current, testing, onJump, onStop }: Props) {
             ◀
           </button>
           <select aria-label={ui("testStep")} value={index} onChange={(event) => openStep(Number(event.target.value))}>
-            {steps.map((item, itemIndex) => (
-              <option key={`${item.stage}-${item.step}`} value={itemIndex}>
-                {itemIndex + 1}. {item.name}
+            {steps.map((name, itemIndex) => (
+              <option key={itemIndex} value={itemIndex}>
+                {itemIndex + 1}. {name}
               </option>
             ))}
           </select>

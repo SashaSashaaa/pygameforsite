@@ -22,7 +22,11 @@ export function checkOutput(output: string, expected?: string): Verdict {
   return { correct: false, message: "wrongOutput" };
 }
 
-export function meetsNeed(code: string, need: "comment" | "newline") {
+export function meetsNeed(code: string, need: "comment" | "newline" | "variable") {
   if (need === "newline") return /\\n/.test(code);
-  return /#[ \t]*\S/.test(code.replace(/"[^"\n]*"|'[^'\n]*'/g, ""));
+  const bare = code.replace(/"[^"\n]*"|'[^'\n]*'/g, "");
+  if (need === "comment") return /#[ \t]*\S/.test(bare);
+  const names = [...bare.matchAll(/^([\p{L}_][\p{L}\p{N}_]*)[ \t]*=(?!=)/gmu)].map((match) => match[1]);
+  const shown = [...bare.matchAll(/^print[ \t]*\(([^#\n]*)\)/gm)].flatMap((match) => match[1].match(/[\p{L}_][\p{L}\p{N}_]*/gu) ?? []);
+  return names.some((name) => shown.includes(name));
 }

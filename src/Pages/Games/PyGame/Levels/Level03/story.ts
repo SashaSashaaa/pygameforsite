@@ -1,88 +1,150 @@
-import type { DialogueLine, LevelContent } from "../../types";
+import type { DialogueLine, Explore } from "../../types";
 
-export const dialogue: DialogueLine[] = [
-  {
-    speaker: "mia",
-    text: {
-      ua: "Коридор довгий, дверей багато. Табло над ними блимають, а прочитати нічого не можна.",
-      en: "A long corridor and a lot of doors. The signs above them flicker, but I cannot read a thing.",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Шукай насосну. Без неї на станції не буде ні тепла, ні світла.",
-      en: "Look for the pump room. Without it the station gets no heat and no light.",
-    },
-  },
-  {
-    speaker: "sign",
-    text: { ua: "Помилка напису. Нас#?%&", en: "Sign error. Pum#?%&" },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "Бачу код табло. Лапки стоять абияк: десь зайві, десь бракує.",
-      en: "I can see the code of the sign. The quotes are all over the place: too many here, missing there.",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "**Лапки** — це межі напису. Переплутаєш їх, і машина не знає, де він скінчився.",
-      en: "**Quotes** are the edges of the words. Mix them up and the machine cannot tell where they end.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "А якщо апостроф є в самій назві? «Кімната зв'язку», наприклад.",
-      en: "And what if the name itself has an apostrophe? “Operator's room”, say.",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Отут люди й помиляються. Потренуйся на простому, тоді берися за головне табло.",
-      en: "That is where people slip up. Practise on the easy ones, then take on the main sign.",
-    },
-  },
-];
-
-export const cards: LevelContent["cards"] = {
-  happened: {
-    ua: "Код табло пошкоджено. Лапки переплутані, тому замість назв на екранах сміття.",
-    en: "The code of the signs is damaged. The quotes are mixed up, so the screens show garbage.",
-  },
-  todo: {
-    ua: "Полагодити написи й вивести три назви на головне табло однією командою.",
-    en: "Repair the words and show three names on the main sign with one command.",
-  },
-  why: {
-    ua: "Python знаходить текст за лапками. Апостроф для нього теж лапка, тому межі треба вибирати з розумом.",
-    en: "Python finds text by its quotes. To Python an apostrophe is a quote too, so the edges must be chosen with care.",
-  },
-};
-
-export const result: LevelContent["result"] = {
-  action: { ua: "Увімкнути табло", en: "Turn on the signs" },
-  message: { ua: "Насосна", en: "Pump room" },
-  dialogue: [
-    {
-      speaker: "sign",
-      text: { ua: "Написи відновлено.", en: "Signs restored." },
-    },
+export const talks = {
+  corridor: [
     {
       speaker: "mia",
-      text: { ua: "Читається! Насосна просто переді мною, а склад трохи далі.", en: "I can read them! The pump room is right in front of me, and the store is a bit further on." },
+      text: {
+        ua: "Я на станції! Переді мною довгий коридор і багато дверей. Марини не видно й не чути.",
+        en: "I am in the station! There is a long corridor with a lot of doors. No sign of Maryna.",
+      },
     },
     {
       speaker: "zakhar",
-      text: { ua: "Чудово. Заходь і глянь на пульт: який там тиск?", en: "Well done. Go in and look at the console: what is the pressure?" },
+      text: {
+        ua: "Станція на резерві: повітря є, а світла й тепла обмаль. Повернемо їх, і шукати буде легше. Знайди **насосну**.",
+        en: "The station is on backup: there is air, but little light or heat. Let us bring them back, then it will be easier to search. Find the **pump room**.",
+      },
     },
     {
       speaker: "mia",
-      text: { ua: "Не встигаю прочитати. Число блимне й одразу зникає, ніби пульт нічого не пам'ятає.", en: "I cannot read it in time. The number flashes and is gone, as if the console remembers nothing." },
+      text: {
+        ua: "Знайти б… Табло над дверима блимають, а прочитати нічого не можна.",
+        en: "If only I could… The signs above the doors flicker, but I cannot read a thing.",
+      },
+    },
+  ],
+  code: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Бачу код табло. Його ніби хтось навмисне зіпсував: лапки десь зайві, десь бракує.",
+        en: "I can see the code of the sign. It looks as if someone broke it on purpose: too many quotes here, missing ones there.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "**Лапки** — це межі напису. Переплутаєш їх, і машина не знає, де він скінчився.",
+        en: "**Quotes** are the edges of the words. Mix them up and the machine cannot tell where they end.",
+      },
+    },
+  ],
+  firstSign: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Є, «П'ята палуба» світиться! А ось програма одразу на кілька табло. Але вона не запускається.",
+        en: "Yes, “Diver’s locker” is lit! And here is a program for several signs at once. But it will not run.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Одна помилка зупиняє всю програму. Знайди її.",
+        en: "One mistake stops the whole program. Find it.",
+      },
+    },
+  ],
+  dock: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Склад підписано! А на цьому табло лапки мають бути в самій назві: батискаф \"Світляк\".",
+        en: "The store has its sign back! But this sign needs quotes in the name itself: bathyscaphe \"Svitliak\".",
+      },
+    },
+  ],
+  mainSign: [
+    {
+      speaker: "sign",
+      text: {
+        ua: "Головне табло. Потрібні три назви, кожна з нового рядка.",
+        en: "Main sign. Three names needed, each on a new line.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Три рядки однією командою? Хіба так можна?",
+        en: "Three lines with one command? Is that possible?",
+      },
+    },
+  ],
+  ready: [
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Тепер ти знаєш усе, що треба. Берися за головне табло.",
+        en: "Now you know all you need. Take on the main sign.",
+      },
+    },
+  ],
+  outcome: [
+    {
+      speaker: "sign",
+      text: {
+        ua: "Написи відновлено.",
+        en: "Signs restored.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Читається! Насосна просто переді мною, а склад трохи далі.",
+        en: "I can read them! The pump room is right in front of me, and the store is a bit further on.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Чудово. Заходь і глянь на пульт: який там тиск?",
+        en: "Well done. Go in and look at the console: what is the pressure?",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Не встигаю прочитати. Число блимне й одразу зникає, ніби пульт нічого не пам'ятає.",
+        en: "I cannot read it in time. The number flashes and is gone, as if the console remembers nothing.",
+      },
+    },
+  ],
+} satisfies Record<string, DialogueLine[]>;
+
+export const explore: Explore = {
+  focus: 80,
+  spots: [
+    {
+      x: 85.5,
+      y: 22,
+      icon: "📺",
+      name: { ua: "Табло", en: "Sign" },
+      text: { ua: "Світиться, але показує !!Нас#?%&!! замість назви. Зламаний код, а не лампа.", en: "It is lit, but it shows !!Pum#?%&!! instead of a name. The code is broken, not the lamp." },
+    },
+    {
+      x: 85,
+      y: 46,
+      icon: "🚪",
+      name: { ua: "Двері", en: "Doors" },
+      text: { ua: "Усі двері однакові. Без назви не вгадати, де **насосна**, а де склад.", en: "All the doors look the same. Without names you cannot tell the **pump room** from the store." },
+    },
+    {
+      x: 8,
+      y: 26,
+      icon: "🌊",
+      name: { ua: "Ілюмінатор", en: "Porthole" },
+      text: { ua: "За склом риби й темна глибина. Станція спускається далеко вниз.", en: "Fish and dark water behind the glass. The station goes a long way down." },
     },
   ],
 };

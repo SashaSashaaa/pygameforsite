@@ -2,6 +2,55 @@ import type { Exercise } from "../../types";
 
 export const exercises: Exercise[] = [
   {
+    id: "read",
+    title: { ua: "Що буде останнім?", en: "What comes last?" },
+    task: {
+      kind: "choice",
+      prompt: { ua: "Прочитайте програму згори вниз. Що термінал покаже **останнім**?", en: "Read the program from top to bottom. What will the terminal show **last**?" },
+      code: {
+        ua: 'print("Надягнути маску")\nprint("Увімкнути ліхтар")\nprint("Зайти в шлюз")',
+        en: 'print("Put on the mask")\nprint("Turn on the torch")\nprint("Enter the airlock")',
+      },
+      options: [
+        {
+          text: { ua: "Надягнути маску", en: "Put on the mask" },
+          reply: { ua: "Це перший рядок, тому він з'явиться першим.", en: "This is the first line, so it appears first." },
+        },
+        {
+          text: { ua: "Зайти в шлюз", en: "Enter the airlock" },
+          correct: true,
+          reply: { ua: "Так.", en: "Yes." },
+        },
+        {
+          text: { ua: "Усе з'явиться одночасно", en: "Everything appears at once" },
+          reply: { ua: "Python не виконує все одразу. Він бере рядок за рядком.", en: "Python does not run everything at once. It takes one line after another." },
+        },
+      ],
+      explanation: { ua: "Нижній рядок виконується останнім.", en: "The bottom line runs last." },
+    },
+    hints: [
+      { ua: "Ведіть пальцем по рядках згори вниз.", en: "Move your finger down the lines from the top." },
+      { ua: "Останнім виконується рядок, під яким уже нічого немає.", en: "The last line to run is the one with nothing below it." },
+    ],
+    similar: {
+      kind: "choice",
+      prompt: { ua: "А що ця програма покаже **першим**?", en: "And what will this program show **first**?" },
+      code: { ua: 'print("Два")\nprint("Один")', en: 'print("Two")\nprint("One")' },
+      options: [
+        {
+          text: { ua: "Один", en: "One" },
+          reply: { ua: "Python не рахує за нас. Він дивиться лише на порядок рядків.", en: "Python does not count for us. It only looks at the order of the lines." },
+        },
+        {
+          text: { ua: "Два", en: "Two" },
+          correct: true,
+          reply: { ua: "Так.", en: "Yes." },
+        },
+      ],
+      explanation: { ua: "Верхній рядок завжди перший, що б у ньому не було.", en: "The top line is always first, whatever it says." },
+    },
+  },
+  {
     id: "order",
     title: { ua: "Складіть порядок", en: "Put it in order" },
     task: {
@@ -39,8 +88,8 @@ export const exercises: Exercise[] = [
         },
       ],
       explanation: {
-        ua: "Python виконає рядки саме так: згори вниз, по одному.",
-        en: "Python will run the lines just like this: from top to bottom, one at a time.",
+        ua: "Кожен крок готує наступний: зачинили люк — море не тече, відкачали воду — можна вирівняти тиск, аж тоді двері.",
+        en: "Each step prepares the next: with the hatch closed the sea stays out, with the water gone the pressure can be balanced, and only then the door.",
       },
     },
     hints: [
@@ -50,81 +99,62 @@ export const exercises: Exercise[] = [
     similar: {
       kind: "order",
       prompt: {
-        ua: "Мія готує ліхтар. Поставте команди по порядку.",
-        en: "Mia is getting her lamp ready. Put the commands in order.",
+        ua: "Мія збирається. Поставте команди так, щоб нічого не забути. Правильних варіантів кілька.",
+        en: "Mia is getting ready. Put the commands in order so nothing is left behind. There is more than one right answer.",
       },
       start: [2, 0, 1],
       items: [
         {
-          code: { ua: 'print("Вставити батарею")', en: 'print("Insert the battery")' },
-          early: { ua: "Ця команда має стояти раніше.", en: "This command should come earlier." },
+          code: { ua: 'print("Взяти ключ")', en: 'print("Take the key")' },
+          early: { ua: "Цю команду можна виконати будь-коли до виходу.", en: "This command can run any time before leaving." },
+          after: [],
         },
         {
-          code: { ua: 'print("Закрити кришку")', en: 'print("Close the cover")' },
-          early: { ua: "Кришку закрито, а батареї всередині ще немає.", en: "The cover is closed, but there is no battery inside yet." },
+          code: { ua: 'print("Взяти ліхтар")', en: 'print("Take the torch")' },
+          early: { ua: "Цю команду можна виконати будь-коли до виходу.", en: "This command can run any time before leaving." },
+          after: [],
         },
         {
-          code: { ua: 'print("Увімкнути світло")', en: 'print("Turn on the light")' },
-          early: { ua: "Ліхтар ще не зібраний, світла не буде.", en: "The lamp is not put together yet, so there is no light." },
+          code: { ua: 'print("Вийти з батискафа")', en: 'print("Leave the bathyscaphe")' },
+          early: { ua: "Мія вийшла зарано: ключ або ліхтар лишився всередині.", en: "Mia left too early: the key or the torch is still inside." },
+          after: [0, 1],
         },
       ],
-      explanation: { ua: "Кожен крок спирається на попередній.", en: "Each step relies on the one before it." },
+      explanation: {
+        ua: "Ключ і ліхтар можна взяти в будь-якому порядку. Важливо лише, щоб обидва були до виходу.",
+        en: "The key and the torch can go in either order. They just both have to come before leaving.",
+      },
     },
   },
   {
-    id: "read",
-    title: { ua: "Що покаже термінал?", en: "What will the terminal show?" },
+    id: "danger",
+    title: { ua: "Знайдіть небезпечний рядок", en: "Find the dangerous line" },
     task: {
-      kind: "choice",
-      prompt: { ua: "Прочитайте програму згори вниз і виберіть результат.", en: "Read the program from top to bottom and choose the result." },
-      code: {
-        ua: '# Перевірка насоса\nprint("Насос готовий")\nprint("Люк зачинено")',
-        en: '# Pump check\nprint("Pump ready")\nprint("Hatch closed")',
-      },
-      options: [
-        {
-          text: { ua: "Перевірка насоса\nНасос готовий\nЛюк зачинено", en: "Pump check\nPump ready\nHatch closed" },
-          reply: { ua: "Перший рядок починається з `#`. Python його пропускає.", en: "The first line starts with `#`. Python skips it." },
-        },
-        {
-          text: { ua: "Люк зачинено\nНасос готовий", en: "Hatch closed\nPump ready" },
-          reply: { ua: "Python іде згори вниз. Яка команда `print` стоїть вище?", en: "Python goes from top to bottom. Which `print` is higher?" },
-        },
-        {
-          text: { ua: "Насос готовий\nЛюк зачинено", en: "Pump ready\nHatch closed" },
-          correct: true,
-          reply: { ua: "Так.", en: "Yes." },
-        },
+      kind: "bug",
+      prompt: { ua: "Хтось переплутав порядок, і станцію затопить. Натисніть на рядок, який стоїть зарано.", en: "Someone mixed up the order and the station will flood. Tap the line that comes too early." },
+      lines: [
+        { code: { ua: "print(\"Зачинити люк\")", en: "print(\"Close the hatch\")" }, reply: { ua: "Люк справді зачиняють першим. Тут усе гаразд.", en: "The hatch does close first. This line is fine." } },
+        { code: { ua: "print(\"Відчинити двері\")", en: "print(\"Open the door\")" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(\"Відкачати воду\")", en: "print(\"Pump out the water\")" }, reply: { ua: "Насос потрібен. А що сталося ще до нього?", en: "The pump is needed. But what happened before it?" } },
+        { code: { ua: "print(\"Вирівняти тиск\")", en: "print(\"Balance the pressure\")" }, reply: { ua: "Тиск вирівнюють після насоса, тож цей рядок на місці.", en: "The pressure is balanced after the pump, so this line is in place." } },
       ],
-      explanation: { ua: "Коментар на екран не потрапляє, а команди йдуть згори вниз.", en: "The comment is not shown, and the commands run from top to bottom." },
+      wrong: 1,
+      explanation: { ua: "Двері відчиняться, коли в камері ще вода. Python не знає, що це небезпечно: він просто виконує другий рядок другим.", en: "The door opens while there is still water in the chamber. Python does not know this is dangerous: it just runs the second line second." },
     },
     hints: [
-      { ua: "Знайдіть рядок зі знаком `#`. Що Python із ним робить?", en: "Find the line with a `#` sign. What does Python do with it?" },
-      { ua: "На екрані буде стільки рядків, скільки в коді команд `print`.", en: "The screen shows as many lines as there are `print` commands." },
+      { ua: "Читайте згори вниз і уявляйте, що діється в камері після кожного рядка.", en: "Read from top to bottom and picture the chamber after every line." },
+      { ua: "Після якого рядка вода потече на станцію?", en: "After which line does the water run into the station?" },
     ],
     similar: {
-      kind: "choice",
-      prompt: { ua: "А що покаже ця програма?", en: "And what will this program show?" },
-      code: {
-        ua: 'print("Світло є")\n# print("Тривога")\nprint("Йду далі")',
-        en: 'print("Light is on")\n# print("Alarm")\nprint("Moving on")',
-      },
-      options: [
-        {
-          text: { ua: "Світло є\nЙду далі", en: "Light is on\nMoving on" },
-          correct: true,
-          reply: { ua: "Так.", en: "Yes." },
-        },
-        {
-          text: { ua: "Світло є\nТривога\nЙду далі", en: "Light is on\nAlarm\nMoving on" },
-          reply: { ua: "Перед другою командою стоїть `#`, тому вона вимкнена.", en: "There is a `#` before the second command, so it is off." },
-        },
-        {
-          text: { ua: "Тривога", en: "Alarm" },
-          reply: { ua: "Усе навпаки: вимкнено саме цей рядок.", en: "It is the other way round: this is the line that is off." },
-        },
+      kind: "bug",
+      prompt: { ua: "Ліхтар не засвітився. Який рядок стоїть зарано?", en: "The lamp did not light up. Which line comes too early?" },
+      lines: [
+        { code: { ua: "print(\"Увімкнути світло\")", en: "print(\"Turn on the light\")" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(\"Вставити батарею\")", en: "print(\"Insert the battery\")" }, reply: { ua: "Батарея потрібна. Але чи не запізно її вставили?", en: "The battery is needed. But did it come too late?" } },
+        { code: { ua: "print(\"Закрити кришку\")", en: "print(\"Close the cover\")" }, reply: { ua: "Кришку закривають після батареї. Тут усе гаразд.", en: "The cover closes after the battery. This line is fine." } },
       ],
-      explanation: { ua: "Команда після `#` не виконується.", en: "A command after `#` does not run." },
+      wrong: 0,
+      explanation: { ua: "Світло вмикають останнім, коли батарея вже на місці.", en: "The light comes last, when the battery is already in." },
     },
   },
   {
@@ -133,8 +163,8 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Двері відчиняються, коли в камері ще вода. Вимкніть цю команду знаком `#`, але не стирайте: вона ще знадобиться.",
-        en: "The door opens while there is still water in the chamber. Switch that command off with `#`, but do not delete it: you will need it later.",
+        ua: "Двері відчиняються, коли в камері ще вода. Поставте перед цією командою знак `#`. Більше нічого писати не треба.",
+        en: "The door opens while there is still water in the chamber. Put a `#` sign before that command. You do not need to write anything else.",
       },
       starter: {
         ua: 'print("Зачинити люк")\nprint("Відчинити двері")\nprint("Відкачати воду")',
@@ -175,10 +205,10 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Додайте над командою коментар: поясніть своїми словами, навіщо вона. Сам результат не має змінитися.",
-        en: "Add a comment above the command: explain in your own words what it is for. The result itself should not change.",
+        ua: "Допишіть після `#` кілька слів: навіщо ця команда. Сам результат не зміниться.",
+        en: "After the `#`, add a few words: what is this command for? The result will not change.",
       },
-      starter: { ua: 'print("Відкачати воду")', en: 'print("Pump out the water")' },
+      starter: { ua: '# \nprint("Відкачати воду")', en: '# \nprint("Pump out the water")' },
       expected: { ua: "Відкачати воду", en: "Pump out the water" },
       solution: {
         ua: '# Без цього станцію затопить\nprint("Відкачати воду")',
@@ -188,13 +218,13 @@ export const exercises: Exercise[] = [
       explanation: { ua: "Тепер той, хто читатиме код після вас, зрозуміє, навіщо ця команда.", en: "Now whoever reads the code after you will know what the command is for." },
     },
     hints: [
-      { ua: "Поставте курсор на початок і натисніть Enter, щоб зробити новий рядок.", en: "Put the cursor at the start and press Enter to make a new line." },
-      { ua: "Нотатка починається зі знака `#`, лапки їй не потрібні.", en: "A note starts with `#` and does not need quotes." },
+      { ua: "Поставте курсор у першому рядку, одразу після `# `.", en: "Put the cursor on the first line, right after `# `." },
+      { ua: "Наприклад: «щоб не затопило станцію». Лапки тут не потрібні.", en: "For example: so the station stays dry. No quotes needed here." },
     ],
     similar: {
       kind: "code",
       prompt: { ua: "Поясніть коментарем і цю команду.", en: "Explain this command with a comment too." },
-      starter: { ua: 'print("Увімкнути лампу")', en: 'print("Turn on the lamp")' },
+      starter: { ua: '# \nprint("Увімкнути лампу")', en: '# \nprint("Turn on the lamp")' },
       expected: { ua: "Увімкнути лампу", en: "Turn on the lamp" },
       solution: {
         ua: '# У камері темно\nprint("Увімкнути лампу")',
@@ -210,45 +240,43 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Мія записала план коментарями. Під кожним напишіть команду `print` з тим самим текстом, без номера.",
-        en: "Mia wrote the plan as comments. Under each one write a `print` command with the same text, without the number.",
+        ua: "Програма майже готова. Допишіть текст у другій і третій командах, як у коментарях над ними. Потім увімкніть останню: приберіть перед нею `#`.",
+        en: "The program is almost ready. Fill in the second and third commands using the comments above them. Then switch on the last one: remove the `#` before it.",
       },
       starter: {
-        ua: "# 1. Зачинити люк\n\n# 2. Відкачати воду\n\n# 3. Вирівняти тиск\n\n# 4. Відчинити двері\n",
-        en: "# 1. Close the hatch\n\n# 2. Pump out the water\n\n# 3. Balance the pressure\n\n# 4. Open the door\n",
+        ua: '# Зачинити люк\nprint("Зачинити люк")\n# Відкачати воду\nprint("")\n# Вирівняти тиск\nprint("")\n# Відчинити двері\n# print("Відчинити двері")',
+        en: '# Close the hatch\nprint("Close the hatch")\n# Pump out the water\nprint("")\n# Balance the pressure\nprint("")\n# Open the door\n# print("Open the door")',
       },
       expected: {
         ua: "Зачинити люк\nВідкачати воду\nВирівняти тиск\nВідчинити двері",
         en: "Close the hatch\nPump out the water\nBalance the pressure\nOpen the door",
       },
       solution: {
-        ua: '# 1. Зачинити люк\nprint("Зачинити люк")\n# 2. Відкачати воду\nprint("Відкачати воду")\n# 3. Вирівняти тиск\nprint("Вирівняти тиск")\n# 4. Відчинити двері\nprint("Відчинити двері")',
-        en: '# 1. Close the hatch\nprint("Close the hatch")\n# 2. Pump out the water\nprint("Pump out the water")\n# 3. Balance the pressure\nprint("Balance the pressure")\n# 4. Open the door\nprint("Open the door")',
+        ua: '# Зачинити люк\nprint("Зачинити люк")\n# Відкачати воду\nprint("Відкачати воду")\n# Вирівняти тиск\nprint("Вирівняти тиск")\n# Відчинити двері\nprint("Відчинити двері")',
+        en: '# Close the hatch\nprint("Close the hatch")\n# Pump out the water\nprint("Pump out the water")\n# Balance the pressure\nprint("Balance the pressure")\n# Open the door\nprint("Open the door")',
       },
-      needs: "comment",
       explanation: { ua: "Чотири команди по порядку, і кожна підписана. Можна запускати шлюз.", en: "Four commands in order, each with a note. The airlock is ready to run." },
     },
     hints: [
-      { ua: "Почніть із порожнього рядка під першим коментарем.", en: "Start with the empty line under the first comment." },
-      { ua: "Форма та сама, що на рівні 1: `print(\"текст\")`.", en: "The shape is the same as on level 1: `print(\"text\")`." },
-      { ua: "Перша команда: `print(\"Зачинити люк\")`. Ще три такі самі.", en: "The first command is `print(\"Close the hatch\")`. Three more like it." },
+      { ua: "Текст для кожної команди стоїть у коментарі просто над нею.", en: "The text for each command is in the comment right above it." },
+      { ua: "Друга команда: `print(\"Відкачати воду\")`. Третя така сама, лише текст інший.", en: "The second command is `print(\"Pump out the water\")`. The third is the same with different text." },
+      { ua: "В останньому рядку приберіть `#` і пробіл після нього.", en: "On the last line remove the `#` and the space after it." },
     ],
     similar: {
       kind: "code",
       prompt: {
-        ua: "Складіть за планом коротку програму для ліхтаря. Текст команд той самий, що в коментарях.",
-        en: "Follow the plan and write a short program for the lamp. Use the same text as in the comments.",
+        ua: "Програма для ліхтаря. Допишіть першу команду й увімкніть другу.",
+        en: "A program for the torch. Fill in the first command and switch on the second.",
       },
       starter: {
-        ua: "# 1. Вставити батарею\n\n# 2. Увімкнути світло\n",
-        en: "# 1. Insert the battery\n\n# 2. Turn on the light\n",
+        ua: '# Вставити батарею\nprint("")\n# Увімкнути світло\n# print("Увімкнути світло")',
+        en: '# Insert the battery\nprint("")\n# Turn on the light\n# print("Turn on the light")',
       },
       expected: { ua: "Вставити батарею\nУвімкнути світло", en: "Insert the battery\nTurn on the light" },
       solution: {
-        ua: '# 1. Вставити батарею\nprint("Вставити батарею")\n# 2. Увімкнути світло\nprint("Увімкнути світло")',
-        en: '# 1. Insert the battery\nprint("Insert the battery")\n# 2. Turn on the light\nprint("Turn on the light")',
+        ua: '# Вставити батарею\nprint("Вставити батарею")\n# Увімкнути світло\nprint("Увімкнути світло")',
+        en: '# Insert the battery\nprint("Insert the battery")\n# Turn on the light\nprint("Turn on the light")',
       },
-      needs: "comment",
       explanation: { ua: "Працює. Так само готова й програма шлюзу.", en: "It works. The airlock program is ready in the same way." },
     },
   },

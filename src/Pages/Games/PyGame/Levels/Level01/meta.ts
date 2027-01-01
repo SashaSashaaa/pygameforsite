@@ -4,14 +4,17 @@ export const level01: LevelMeta = {
   id: 1,
   title: { ua: "Перше слово", en: "The First Word" },
   goal: {
-    ua: "Надіслати на станцію перше повідомлення, щоб вона дізналася: біля шлюзу є людина.",
-    en: "Send the station its first message, so it knows that someone is at the airlock.",
+    ua: "Надіслати станції перше повідомлення. Вона має дізнатися, що біля дверей хтось є.",
+    en: "Send the station its first message. It needs to know that someone is at the door.",
   },
   summary: {
     skills: [
       { ua: "Виводити будь-який текст командою `print()`", en: "Show any text with the `print()` command" },
       { ua: "Брати текст у лапки", en: "Put text in quotes" },
       { ua: "Читати повідомлення про помилку й виправляти код", en: "Read an error message and fix the code" },
+    ],
+    commands: [
+      { code: { ua: "print(\"текст\")", en: "print(\"text\")" }, meaning: { ua: "показує текст на екрані", en: "shows text on the screen" } },
     ],
     change: {
       ua: "Над шлюзом горить перша лампа. Термінал знає, що зовні хтось є.",

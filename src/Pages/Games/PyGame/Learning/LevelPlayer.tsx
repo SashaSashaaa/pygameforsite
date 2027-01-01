@@ -1,138 +1,140 @@
 import { use, useEffect, useState } from "react";
 import { levels, loadLevel } from "../Levels";
 import { useGame } from "../State/GameContext";
-import type { LevelPosition, LevelStage } from "../types";
 import Dialogue from "../UI/Dialogue";
 import TopControls from "../UI/TopControls";
 import RichText from "../UI/RichText";
+import ExploreView from "./ExploreView";
 import ExerciseView from "./ExerciseView";
 import LessonView from "./LessonView";
+import TravelView from "./TravelView";
 import { moveTo } from "../UI/moveTo";
+import { playSound } from "../UI/sound";
 import { useCalm } from "../UI/useCalm";
 import { startPython } from "./pythonRunner";
 
-const start: LevelPosition = { stage: "scene", step: 0 };
-
-const stageOrder: LevelStage[] = ["scene", "brief", "lesson", "practice", "result", "summary"];
-
 type Props = {
   id: number;
-  test: LevelPosition | null;
-  onTestMove: (position: LevelPosition) => void;
+  test: number | null;
+  onTestMove: (step: number) => void;
   onExit: () => void;
   onPlay: (level: number) => void;
 };
 
 export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Props) {
-  const level = use(loadLevel(id));
+  const { Scene, gauge, steps } = use(loadLevel(id));
   const meta = levels.find((item) => item.id === id)!;
-  const { game, ui, say, setPosition, completeLevel } = useGame();
+  const { game, ui, say, setPosition, solveExercise, completeLevel } = useGame();
   const calm = useCalm();
   const following = levels.find((item) => item.id === id + 1);
-  const saved = test ?? game.positions[id] ?? start;
-  const limit = { scene: 1, brief: 1, lesson: level.lesson.length, practice: level.exercises.length, result: 1, summary: 1 };
-  const { stage, step } = saved.step < limit[saved.stage] ? saved : start;
+  const saved = test ?? game.positions[id] ?? 0;
+  const step = saved <= steps.length ? saved : 0;
+  const current = step < steps.length ? steps[step] : null;
   const [solvedStep, setSolvedStep] = useState(-1);
-  const finished = stage === "result" || stage === "summary";
-  const signal = finished ? level.exercises.length : stage === "practice" ? solvedStep === step ? step + 1 : step : 0;
+  const exercises = steps.flatMap((item, index) => (item.kind === "exercise" ? [{ id: item.exercise.id, index }] : []));
+  const signal = exercises.filter(({ index }) => index < step || (index === step && solvedStep === step)).length;
+  const unsolved = exercises.find((item) => !game.solved[id]?.includes(item.id));
+  const summary = current === null;
+  const travel = steps.findIndex((item) => item.kind === "travel");
+  const arrived = summary || (travel >= 0 && step >= travel);
+  const counted = game.completed.includes(id) || !unsolved;
 
   useEffect(startPython, []);
   useEffect(() => {
+    if (summary && counted) playSound("finish");
+  }, [summary, counted]);
+  useEffect(() => {
     window.scrollTo(0, 0);
-  }, [stage, step]);
+  }, [step]);
+  useEffect(() => {
+    if (summary && counted) completeLevel(id);
+  }, [summary, counted, completeLevel, id]);
 
-  function go(nextStage: LevelStage, nextStep = 0) {
-    const position = { stage: nextStage, step: nextStep };
-    const forward = stageOrder.indexOf(nextStage) * 100 + nextStep > stageOrder.indexOf(stage) * 100 + step;
-    moveTo(forward ? "forward" : "backward", calm, () => {
-      if (test) onTestMove(position);
-      else setPosition(id, position);
+  function go(next: number) {
+    moveTo(next > step ? "forward" : "backward", calm, () => {
+      if (test === null) setPosition(id, next);
+      else onTestMove(next);
     });
   }
 
+  const onNext = () => go(step + 1);
+
   function finish(leave: () => void) {
-    if (!test) {
-      completeLevel(id);
-      setPosition(id, start);
-    }
+    if (test === null) setPosition(id, 0);
     leave();
   }
 
   return (
-    <main className={`screen level level-${stage}`}>
-      <level.Scene stage={stage} progress={signal / level.exercises.length} />
+    <main className={`screen level level-${current?.kind ?? "summary"}`}>
+      <Scene solved={signal} done={step > exercises[exercises.length - 1].index} arrived={arrived} />
       <header className="level-bar">
-        <button type="button" className="button button-quiet" onClick={onExit}>
+        <button type="button" className="button button-quiet" onClick={summary ? () => finish(onExit) : onExit}>
           {ui("back")}
         </button>
         <span className="level-name">
           {ui("level")} {id}. {say(meta.title)}
         </span>
-        <span className="signal" role="img" aria-label={`${say(level.gauge)}: ${signal} / ${level.exercises.length}`}>
-          <span>{say(level.gauge)}</span>
-          {level.exercises.map((exercise, index) => (
+        <span className="signal" role="img" aria-label={`${say(gauge)}: ${signal} / ${exercises.length}`}>
+          <span>{say(gauge)}</span>
+          {exercises.map((exercise, index) => (
             <i key={exercise.id} className={index < signal ? "on" : ""} />
           ))}
         </span>
         <TopControls />
       </header>
 
-      {stage === "scene" && (
+      {current?.kind === "talk" && (
         <div className="level-bottom level-panel">
-          <p className="level-goal">
-            <b>{ui("goal")}:</b> {say(meta.goal)}
-          </p>
-          <Dialogue lines={level.dialogue} doneLabel={ui("next")} onDone={() => go("brief")} />
+          {step === 0 && (
+            <p className="level-goal">
+              <b>🎯 {ui("goal")}:</b> <RichText value={say(meta.goal)} />
+            </p>
+          )}
+          {current.message && <p className="sent-message">{say(current.message)}</p>}
+          <Dialogue key={step} lines={current.lines} doneLabel={ui("next")} onDone={onNext} />
         </div>
       )}
 
-      {stage === "brief" && (
-        <div className="brief level-panel">
-          {(["happened", "todo", "why"] as const).map((card) => (
-            <section key={card}>
-              <h2>{ui(card)}</h2>
-              <p>
-                <RichText value={say(level.cards[card])} />
-              </p>
-            </section>
-          ))}
-          <button type="button" className="button button-main" onClick={() => go("lesson")}>
-            {ui("toLesson")}
-          </button>
-        </div>
-      )}
+      {current?.kind === "explore" && <ExploreView key={step} explore={current.explore} onNext={onNext} />}
 
-      {stage === "lesson" && (
+      {current?.kind === "travel" && <TravelView key={step} seconds={calm ? 0 : current.seconds} onNext={onNext} />}
+
+      {current?.kind === "lesson" && (
         <LessonView
           key={step}
-          part={level.lesson[step]}
-          last={step === level.lesson.length - 1}
-          onBack={step > 0 ? () => go("lesson", step - 1) : undefined}
-          onNext={() => (step < level.lesson.length - 1 ? go("lesson", step + 1) : go("practice"))}
+          part={current.part}
+          toPractice={steps[step + 1]?.kind === "exercise"}
+          onBack={step > 0 ? () => go(step - 1) : undefined}
+          onNext={onNext}
         />
       )}
 
-      {stage === "practice" && (
+      {current?.kind === "exercise" && (
         <ExerciseView
           key={step}
-          exercise={level.exercises[step]}
-          nextLabel={step === level.exercises.length - 1 ? say(level.result.action) : ui("nextExercise")}
-          onSolved={() => setSolvedStep(step)}
-          onNext={() => (step < level.exercises.length - 1 ? go("practice", step + 1) : go("result"))}
+          exercise={current.exercise}
+          guide={levels.filter((item) => item.id <= id)}
+          nextLabel={current.action ? say(current.action) : ui("next")}
+          onSolved={() => {
+            setSolvedStep(step);
+            solveExercise(id, current.exercise.id);
+          }}
+          onNext={onNext}
         />
       )}
 
-      {stage === "result" && (
-        <div className="level-bottom level-panel">
-          {level.result.message && <p className="sent-message">{say(level.result.message)}</p>}
-          <Dialogue lines={level.result.dialogue} doneLabel={ui("next")} onDone={() => go("summary")} />
-        </div>
-      )}
-
-      {stage === "summary" && (
+      {summary && (
         <div className="brief summary level-panel">
+          {!counted && unsolved && (
+            <p className="not-counted" role="status">
+              <span>{ui("notCounted")}</span>
+              <button type="button" className="button button-main" onClick={() => go(unsolved.index)}>
+                {ui("toUnsolved")}
+              </button>
+            </p>
+          )}
           <section>
-            <h2>{ui("summary")}</h2>
+            <h2>🏅 {ui("summary")}</h2>
             <ul>
               {meta.summary.skills.map((skill) => (
                 <li key={skill.en}>
@@ -142,12 +144,16 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
             </ul>
           </section>
           <section>
-            <h2>{ui("changed")}</h2>
-            <p>{say(meta.summary.change)}</p>
+            <h2>🔧 {ui("changed")}</h2>
+            <p>
+              <RichText value={say(meta.summary.change)} />
+            </p>
           </section>
           <section>
-            <h2>{ui("ahead")}</h2>
-            <p>{say(meta.summary.next)}</p>
+            <h2>🧭 {ui("ahead")}</h2>
+            <p>
+              <RichText value={say(meta.summary.next)} />
+            </p>
           </section>
           <div className="row brief-actions">
             {following && (

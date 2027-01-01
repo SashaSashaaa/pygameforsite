@@ -27,6 +27,8 @@
 .py-game pre { margin: 0; font-family: var(--code); }
 .py-game code { padding: 0.1em 0.35em; border-radius: 5px; background: rgb(255 179 92 / 0.14); color: #ffd199; font: 500 0.9em var(--code); }
 .py-game strong { color: var(--amber); }
+.mark-place { color: #7fe0dc; font-weight: 600; }
+.mark-alert { color: #ffa394; font-weight: 600; }
 .py-game a { color: inherit; }
 .py-game h1:focus { outline: none; }
 .py-game :is(button, a, input, textarea):focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
@@ -80,7 +82,7 @@
 .backdrop-layer,
 .bubbles { position: absolute; inset: 0; }
 .backdrop-plate img { display: block; width: 100%; height: 100%; }
-@media (max-aspect-ratio: 1) { .backdrop-plate:not(.backdrop-drift) { transform: translate(var(--focus), -50%); transition: transform 1400ms var(--ease-in-out); } }
+@media (max-aspect-ratio: 1) { .backdrop-plate { transform: translate(var(--focus), -50%); transition: transform 1400ms var(--ease-in-out); } }
 .backdrop::after { content: ""; position: absolute; inset: 0; }
 
 .bubbles i {

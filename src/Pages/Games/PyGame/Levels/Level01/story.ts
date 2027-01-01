@@ -1,94 +1,163 @@
-import type { DialogueLine, LevelContent } from "../../types";
+import type { DialogueLine, Explore } from "../../types";
 
-export const dialogue: DialogueLine[] = [
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "«Світляк», це «Чайка». Бачу вас біля причалу. Міє, як там?",
-      en: "Svitliak, this is Chaika. I see you at the dock. Mia, how does it look?",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "Темно. Шлюз зачинений, вентиль не крутиться. Повітря в мене на двадцять хвилин.",
-      en: "Dark. The airlock is shut and the wheel will not turn. I have air for twenty minutes.",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Вентиль не чіпай, зламаєш. Шлюзом керує **термінал** праворуч.",
-      en: "Leave the wheel alone, you will break it. The **terminal** on the right runs the airlock.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "На ньому напис: «Очікую повідомлення. 18 днів». І риска блимає.",
-      en: "It says: “Waiting for a message. 18 days.” And a little line is blinking.",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Він не знає, що зовні хтось є. Поки не отримає повідомлення, живлення шлюзу не ввімкне.",
-      en: "It does not know anyone is out there. It will not power the airlock until it gets a message.",
-    },
-  },
-  {
-    speaker: "mia",
-    text: {
-      ua: "Я гайки кручу, а не з терміналами балакаю. Що йому сказати?",
-      en: "I turn bolts, I do not chat with terminals. What do I tell it?",
-    },
-  },
-  {
-    speaker: "zakhar",
-    text: {
-      ua: "Одну команду мовою Python: **print**. Спершу потренуйся на пульті «Світляка», а тоді надішлеш.",
-      en: "One command in Python: **print**. Practise on Svitliak’s console first, then send it.",
-    },
-  },
-];
-
-export const cards: LevelContent["cards"] = {
-  happened: {
-    ua: "Термінал шлюзу 18 днів чекає на повідомлення. Без нього він не вмикає живлення.",
-    en: "The airlock terminal has waited 18 days for a message. Without one it keeps the power off.",
-  },
-  todo: {
-    ua: "Навчитися виводити текст, а потім надіслати на станцію `Hello, world`.",
-    en: "Learn to show text, then send `Hello, world` to the station.",
-  },
-  why: {
-    ua: "Термінал не чує голосу. Він розуміє тільки Python, а `print` — це команда, яка показує текст.",
-    en: "The terminal cannot hear a voice. It only understands Python, and `print` is the command that shows text.",
-  },
-};
-
-export const result: LevelContent["result"] = {
-  action: { ua: "Надіслати на станцію", en: "Send to the station" },
-  message: { ua: "Hello, world", en: "Hello, world" },
-  dialogue: [
+export const talks = {
+  arrival: [
     {
-      speaker: "terminal",
-      text: { ua: "Повідомлення отримано. Біля шлюзу є людина.", en: "Message received. There is a person at the airlock." },
+      speaker: "zakhar",
+      text: {
+        ua: "Міє, це Захар. Я нагорі, на судні «[[Чайка]]». Чуєш мене?",
+        en: "Mia, this is Zakhar. I am up top, on the ship [[Chaika]]. Can you hear me?",
+      },
     },
     {
       speaker: "mia",
-      text: { ua: "Захаре, лампа! Вона загорілася. Він мене почув!", en: "Zakhar, the lamp! It came on. It heard me!" },
+      text: {
+        ua: "Чую, капітане! Я внизу, у батискафі «[[Світляк]]», просто біля дверей станції. Тут темно.",
+        en: "I hear you, captain! I am down here in the bathyscaphe [[Svitliak]], right by the station door. It is dark.",
+      },
     },
     {
       speaker: "zakhar",
       text: {
-        ua: "Із «Hello, world» починають майже всі програмісти. Тепер і ти. Але двері ще зачинені.",
-        en: "Almost every programmer starts with “Hello, world”. Now you have too. But the door is still shut.",
+        ua: "18 днів тому там спрацювала **система безпеки**. Відтоді станція на резервному живленні: повітря й термінали працюють, решта спить.",
+        en: "The **safety system** went off 18 days ago. Since then the station runs on backup power: air and terminals work, the rest is asleep.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "І ось що дивно. Вона мала зачинити !!один!! пошкоджений відсік, а зачинила !!всі шість!!. Якщо в новинах кажуть правду, її програму змінив !!вірус!!.",
+        en: "And here is the odd part. It should have closed !!one!! damaged section, but it closed !!all six!!. If the news is right, a !!virus!! has changed its program.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Там моя сестра Марина, і вона !!мовчить усі 18 днів!!. Чекати рятувальників я не буду. Гляну на двері.",
+        en: "My sister Maryna is in there, and she has been !!silent for all 18 days!!. I am not waiting for the rescuers. Let me look at the door.",
+      },
+    },
+  ],
+  command: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Термінал чекає на повідомлення. А я гайки кручу, а не з машинами балакаю. 🔧 Що йому сказати?",
+        en: "The terminal is waiting for a message. But I turn bolts, I do not chat with machines. 🔧 What do I tell it?",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Одну команду мовою Python: **print**. Спершу спробуй її на пульті «[[Світляка]]».",
+        en: "One command in Python: **print**. Try it on the [[Svitliak]] console first.",
+      },
+    },
+  ],
+  valve: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Ясно, як із вентилем: кожна деталь на своєму місці.",
+        en: "Got it. It is like a valve: every part has its place.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Тоді збери команду сама. Спитай, чи є хтось на станції.",
+        en: "Then put a command together yourself. Ask if anyone is on the station.",
+      },
+    },
+  ],
+  error: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Ніхто не відповідає. Прошу про допомогу ще раз… Ой, термінал показує !!помилку!!!",
+        en: "No answer. I am asking for help again… Oh no, the terminal shows an !!error!!!",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Не лякайся. Помилка каже, що саме полагодити. Глянь, як її читати.",
+        en: "Do not panic. An error tells you what to repair. Let me show you how to read it.",
+      },
+    },
+  ],
+  check: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Команду прочитано. Перевірка зв'язку: надішліть будь-який текст.",
+        en: "Command understood. Radio check: send any text.",
+      },
+    },
+  ],
+  greeting: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Зв'язок є. Чекаю на перше повідомлення для станції.",
+        en: "Radio works. Waiting for the first message to the station.",
+      },
+    },
+    {
+      speaker: "zakhar",
+      text: {
+        ua: "Перше повідомлення у програмістів завжди однакове: **Hello, world**. Це «Привіт, світе».",
+        en: "A programmer’s first message is always the same: **Hello, world**.",
+      },
+    },
+  ],
+  outcome: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Повідомлення отримано. Біля шлюзу є людина.",
+        en: "Message received. There is a person at the airlock.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Захаре, лампа! Вона загорілася. Він мене почув!",
+        en: "Zakhar, the lamp! It came on. It heard me!",
       },
     },
     {
       speaker: "terminal",
-      text: { ua: "Щоб відчинити шлюз, надішліть команди по порядку.", en: "To open the airlock, send the commands in order." },
+      text: {
+        ua: "Систему безпеки ввімкнено. Щоб відчинити шлюз, надішліть команди по порядку.",
+        en: "The safety system is on. To open the airlock, send the commands in order.",
+      },
+    },
+  ],
+} satisfies Record<string, DialogueLine[]>;
+
+export const explore: Explore = {
+  spots: [
+    {
+      x: 53.5,
+      y: 42,
+      icon: "🔒",
+      name: { ua: "Двері", en: "Door" },
+      text: { ua: "Двері станції «[[Актинія]]». Вентиль не крутиться: резервного живлення на замок не вистачає.", en: "The door of [[Aktyniia]]. The wheel will not turn: backup power does not reach the lock." },
+    },
+    {
+      x: 77,
+      y: 41,
+      icon: "📟",
+      name: { ua: "Термінал", en: "Terminal" },
+      text: { ua: "На екрані напис: «Очікую повідомлення. 18 днів». І блимає риска.", en: "The screen says: “Waiting for a message. 18 days.” And a little line is blinking." },
+    },
+    {
+      x: 71.5,
+      y: 23,
+      icon: "💡",
+      name: { ua: "Лампа", en: "Lamp" },
+      text: { ua: "Не горить. Станція ніби спить і !!не знає, що ви тут!!.", en: "It is off. The station seems asleep and !!does not know you are here!!." },
     },
   ],
 };

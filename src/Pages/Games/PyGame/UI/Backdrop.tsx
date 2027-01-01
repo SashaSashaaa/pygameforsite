@@ -8,9 +8,9 @@ const bubbles = [
 ];
 const SWAY = 14;
 
-type Props = { image: string; drift?: boolean; water?: boolean; focus?: number; children?: ReactNode };
+type Props = { image: string; water?: boolean; focus?: number; children?: ReactNode };
 
-export default function Backdrop({ image, drift = false, water = true, focus = 50, children }: Props) {
+export default function Backdrop({ image, water = true, focus = 50, children }: Props) {
   const calm = useCalm();
   const far = useRef<HTMLDivElement>(null);
   const near = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export default function Backdrop({ image, drift = false, water = true, focus = 5
     <div className="backdrop" aria-hidden="true">
       <div ref={far} className="backdrop-layer">
         <div
-          className={drift ? "backdrop-plate backdrop-drift" : "backdrop-plate"}
+          className="backdrop-plate"
           style={{ "--focus": `-${focus}%` } as CSSProperties}
         >
           <img src={image} alt="" />

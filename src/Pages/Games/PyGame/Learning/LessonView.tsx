@@ -4,9 +4,9 @@ import type { LessonPart } from "../types";
 import RichText from "../UI/RichText";
 import CodeConsole from "./CodeConsole";
 
-type Props = { part: LessonPart; last: boolean; onBack?: () => void; onNext: () => void };
+type Props = { part: LessonPart; toPractice: boolean; onBack?: () => void; onNext: () => void };
 
-export default function LessonView({ part, last, onBack, onNext }: Props) {
+export default function LessonView({ part, toPractice, onBack, onNext }: Props) {
   const { game, ui, say } = useGame();
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -48,7 +48,7 @@ export default function LessonView({ part, last, onBack, onNext }: Props) {
             </button>
           )}
           <button type="button" className="button button-next" onClick={onNext}>
-            {last ? ui("toPractice") : ui("next")}
+            {toPractice ? ui("toPractice") : ui("next")}
           </button>
         </div>
       </section>

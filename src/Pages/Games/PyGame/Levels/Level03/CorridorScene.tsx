@@ -3,18 +3,23 @@ import pumpRoom from "../../assets/pump-room.webp";
 import { useGame } from "../../State/GameContext";
 import type { SceneProps } from "../../types";
 import Backdrop from "../../UI/Backdrop";
+import LiveLayer from "../../UI/Live/LiveLayer";
+import { useSceneSounds } from "../../UI/useSceneSounds";
 import "./corridor.css";
 
 const near = { ua: "НАСОСНА", en: "PUMPS" };
 const far = { ua: "СКЛАД", en: "STORE" };
 
-export default function CorridorScene({ stage, progress }: SceneProps) {
+const load = () => import("./live");
+
+export default function CorridorScene({ solved, done: finished, arrived }: SceneProps) {
   const { say } = useGame();
-  const finished = stage === "result" || stage === "summary";
-  const farFixed = progress >= 0.4;
+  useSceneSounds({ loop: "station", solved, done: finished });
+  const farFixed = solved > 2;
 
   return (
-    <Backdrop image={corridor} water={false} focus={stage === "summary" ? 50 : 80}>
+    <Backdrop image={corridor} water={false} focus={arrived ? 50 : 80}>
+      <LiveLayer image={corridor} load={load} solved={solved} done={finished} />
       <i className={finished ? "corridor-door corridor-on" : "corridor-door"} />
       <svg className="corridor-signs" viewBox="0 0 1536 1024">
         <g transform="matrix(1 -0.41 0 1 1238 100)">
@@ -36,7 +41,7 @@ export default function CorridorScene({ stage, progress }: SceneProps) {
           </text>
         </g>
       </svg>
-      <img src={pumpRoom} alt="" className={stage === "summary" ? "corridor-next corridor-on" : "corridor-next"} />
+      <img src={pumpRoom} alt="" className={arrived ? "corridor-next corridor-on" : "corridor-next"} />
     </Backdrop>
   );
 }

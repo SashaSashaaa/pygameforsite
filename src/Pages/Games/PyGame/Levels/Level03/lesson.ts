@@ -2,7 +2,7 @@ import type { LessonPart } from "../../types";
 
 export const lesson: LessonPart[] = [
   {
-    title: { ua: "Апостроф усередині", en: "An apostrophe inside" },
+    title: { ua: "✂️ Апостроф усередині", en: "✂️ An apostrophe inside" },
     body: [
       {
         ua: "Текст можна взяти в одинарні лапки `'` або в подвійні `\"`. Але апостроф у слові — це той самий знак, що й одинарна лапка. Python вирішує, що текст уже закінчився.",
@@ -16,7 +16,7 @@ export const lesson: LessonPart[] = [
     code: { ua: "print('Кімната зв'язку')", en: "print('Operator's room')" },
   },
   {
-    title: { ua: "Лапки всередині", en: "Quotes inside" },
+    title: { ua: "💬 Лапки всередині", en: "💬 Quotes inside" },
     body: [
       {
         ua: "Буває навпаки: подвійні лапки потрібні в самому написі. Тоді зовні ставимо одинарні.",
@@ -30,7 +30,7 @@ export const lesson: LessonPart[] = [
     code: { ua: "print('Батискаф \"Світляк\"')", en: "print('Bathyscaphe \"Svitliak\"')" },
   },
   {
-    title: { ua: "Новий рядок", en: "A new line" },
+    title: { ua: "↩️ Новий рядок", en: "↩️ A new line" },
     body: [
       {
         ua: "Знак `\\n` у тексті каже: «далі з нового рядка». На екрані самого `\\n` не видно, видно лише перехід.",

@@ -18,6 +18,7 @@ export default function Dialogue({ lines, onDone, doneLabel }: Props) {
   const last = index === lines.length - 1;
   const typing = !calm && shown < length;
   const character = characters[line.speaker];
+  const faces = [...new Set(lines.map((item) => characters[item.speaker].portrait))];
 
   useEffect(() => setShown(0), [value]);
 
@@ -38,13 +39,20 @@ export default function Dialogue({ lines, onDone, doneLabel }: Props) {
 
   return (
     <section className={`dialogue dialogue-${line.speaker}`}>
-      {character.portrait ? (
-        <img key={line.speaker} className="dialogue-portrait" src={character.portrait} alt="" />
-      ) : (
-        <span className="dialogue-portrait dialogue-screen" aria-hidden="true">_</span>
-      )}
+      <div className="dialogue-faces" aria-hidden="true">
+        {faces.map((face) => {
+          const shownClass = face === character.portrait ? " dialogue-shown" : "";
+          return face ? (
+            <img key={face} className={`dialogue-portrait${shownClass}`} src={face} alt="" />
+          ) : (
+            <span key="screen" className={`dialogue-portrait dialogue-screen${shownClass}`}>_</span>
+          );
+        })}
+      </div>
       <div className="dialogue-body">
-        <h2>{say(character.name)}</h2>
+        <h2>
+          {say(character.name)} <small>{say(character.role)}</small>
+        </h2>
         <p className="dialogue-text">
           <span className="sr-only" aria-live="polite">{plainText(value)}</span>
           <span aria-hidden="true">
@@ -52,7 +60,7 @@ export default function Dialogue({ lines, onDone, doneLabel }: Props) {
           </span>
         </p>
         <div className="row">
-          <button type="button" className="button button-main" onClick={advance}>
+          <button type="button" className="button button-main" data-sound="next" onClick={advance}>
             {last && !typing ? doneLabel : ui("next")}
           </button>
           {!last && (

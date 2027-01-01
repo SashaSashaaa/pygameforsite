@@ -9,6 +9,20 @@ const explanations: { pattern: RegExp; text: (match: RegExpMatchArray) => Locali
     }),
   },
   {
+    pattern: /NameError: name '([a-z_][a-z0-9_]*)' is not defined/,
+    text: ([, name]) => ({
+      ua: `Python ще не знає назви \`${name}\`. Якщо це змінна, спершу покладіть у неї значення й перевірте кожну літеру. Якщо це текст, візьміть його в лапки.`,
+      en: `Python does not know the name \`${name}\` yet. If it is a variable, give it a value first and check every letter. If it is text, put it in quotes.`,
+    }),
+  },
+  {
+    pattern: /cannot assign to (literal|expression)/,
+    text: () => ({
+      ua: "Ліворуч від `=` має стояти назва змінної, без лапок. Значення пишуть праворуч.",
+      en: "The left side of `=` must be the name of a variable, without quotes. The value goes on the right.",
+    }),
+  },
+  {
     pattern: /NameError: name '([^']+)' is not defined/,
     text: ([, name]) => ({
       ua: `Python шукав річ з іменем \`${name}\` і не знайшов. Якщо це текст, візьміть його в лапки.`,

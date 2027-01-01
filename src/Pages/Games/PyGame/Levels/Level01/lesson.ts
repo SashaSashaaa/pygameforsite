@@ -2,7 +2,7 @@ import type { LessonPart } from "../../types";
 
 export const lesson: LessonPart[] = [
   {
-    title: { ua: "Команда «покажи»", en: "The “show it” command" },
+    title: { ua: "💬 Команда «покажи»", en: "💬 The “show it” command" },
     body: [
       {
         ua: "Програма — це список команд для машини. Команда `print` каже: «Покажи цей текст на екрані».",
@@ -16,7 +16,7 @@ export const lesson: LessonPart[] = [
     code: { ua: 'print("Привіт")', en: 'print("Hello")' },
   },
   {
-    title: { ua: "З чого складається команда", en: "The parts of the command" },
+    title: { ua: "🧩 З чого складається команда", en: "🧩 The parts of the command" },
     body: [
       {
         ua: "Команда, як вентиль, складається з деталей. Забрати одну — і нічого не крутиться.",
@@ -31,7 +31,7 @@ export const lesson: LessonPart[] = [
     code: { ua: 'print("Тут Мія")', en: 'print("Mia is here")' },
   },
   {
-    title: { ua: "Навіщо лапки", en: "Why quotes matter" },
+    title: { ua: "🔤 Навіщо лапки", en: "🔤 Why quotes matter" },
     body: [
       {
         ua: "Без лапок Python думає, що слово — це назва якоїсь речі, і шукає її. Не знаходить і зупиняється з помилкою.",
