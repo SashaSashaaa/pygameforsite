@@ -1,8 +1,8 @@
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import airlock from "../assets/airlock.webp";
-import { accessCode, isAccessCode } from "../State/accessCode";
+import { isAccessCode } from "../State/accessCode";
 import { useGame } from "../State/GameContext";
 import { grantAccess } from "../State/savedGame";
 import Backdrop from "./Backdrop";
@@ -12,12 +12,6 @@ export default function AccessScreen({ onEnter }: { onEnter: () => void }) {
   const { ui } = useGame();
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
-  const [example, setExample] = useState(() => accessCode());
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setExample(accessCode()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -40,7 +34,6 @@ export default function AccessScreen({ onEnter }: { onEnter: () => void }) {
         <h1>{ui("gameTitle")}</h1>
         <p id="access-prompt" className="access-prompt">
           {ui("accessPrompt")}
-          <b>→ {example}</b>
         </p>
         <input
           aria-label={ui("accessLabel")}

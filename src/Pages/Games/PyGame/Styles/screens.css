@@ -6,7 +6,6 @@
 .access-form { display: grid; justify-items: start; width: min(100%, 440px); }
 .access-form h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); line-height: 1.02; letter-spacing: -0.01em; }
 .access-prompt { margin-top: 28px !important; }
-.access-prompt b { display: block; margin-top: 4px; color: var(--amber); font: 600 1.35rem var(--code); }
 .access-form input {
   width: 100%;
   margin-top: 20px;

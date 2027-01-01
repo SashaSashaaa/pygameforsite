@@ -1,6 +1,6 @@
 const SUFFIX = "2222";
 
-export function accessCode(date = new Date()) {
+function accessCode(date = new Date()) {
   const hours = String(date.getHours()).padStart(2, "0");
   const minutes = String(date.getMinutes()).padStart(2, "0");
   return `${hours}${minutes}${SUFFIX}`;
