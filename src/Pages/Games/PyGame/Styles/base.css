@@ -80,6 +80,7 @@
 .backdrop-layer,
 .bubbles { position: absolute; inset: 0; }
 .backdrop-plate img { display: block; width: 100%; height: 100%; }
+@media (max-aspect-ratio: 1) { .backdrop-plate:not(.backdrop-drift) { transform: translate(var(--focus), -50%); transition: transform 1400ms var(--ease-in-out); } }
 .backdrop::after { content: ""; position: absolute; inset: 0; }
 
 .bubbles i {

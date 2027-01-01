@@ -4,11 +4,13 @@ import { useGame } from "../State/GameContext";
 import type { ChoiceTask, CodeTask, FillTask, OrderTask, Task } from "../types";
 import RichText from "../UI/RichText";
 import { useCalm } from "../UI/useCalm";
-import { checkOutput, hasComment } from "./checkOutput";
+import { checkOutput, meetsNeed } from "./checkOutput";
 import CodeConsole from "./CodeConsole";
 import CodeView from "./CodeView";
 
 type Props<T> = { task: T; onSolved: () => void };
+
+const needMessage = { comment: "needsComment", newline: "needsNewline" } as const;
 
 function Choice({ task, onSolved }: Props<ChoiceTask>) {
   const { say } = useGame();
@@ -17,9 +19,11 @@ function Choice({ task, onSolved }: Props<ChoiceTask>) {
 
   return (
     <>
-      <pre className="code-block">
-        <CodeView code={say(task.code)} />
-      </pre>
+      {task.code && (
+        <pre className="code-block">
+          <CodeView code={say(task.code)} />
+        </pre>
+      )}
       <ul className="options">
         {task.options.map((option, index) => (
           <li key={option.text.en}>
@@ -95,7 +99,7 @@ function Fill({ task, onSolved }: Props<FillTask>) {
 
 function Code({ task, onSolved }: Props<CodeTask>) {
   const { ui, say } = useGame();
-  const [message, setMessage] = useState<ReturnType<typeof checkOutput>["message"] | "needsComment">();
+  const [message, setMessage] = useState<ReturnType<typeof checkOutput>["message"]>();
   const expected = task.expected && say(task.expected);
 
   return (
@@ -105,9 +109,9 @@ function Code({ task, onSolved }: Props<CodeTask>) {
       onResult={(result, code) => {
         if (result.error || result.timedOut) return;
         const verdict = checkOutput(result.output, expected);
-        const unsigned = verdict.correct && task.needsComment && !hasComment(code);
-        setMessage(unsigned ? "needsComment" : verdict.message);
-        if (verdict.correct && !unsigned) onSolved();
+        const missing = verdict.correct && task.needs && !meetsNeed(code, task.needs) ? task.needs : undefined;
+        setMessage(missing ? needMessage[missing] : verdict.message);
+        if (verdict.correct && !missing) onSolved();
       }}
     >
       <p className="feedback" role="status">

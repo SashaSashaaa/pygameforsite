@@ -124,7 +124,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
 
       {stage === "result" && (
         <div className="level-bottom level-panel">
-          {level.result.message && <p className="sent-message">{level.result.message}</p>}
+          {level.result.message && <p className="sent-message">{say(level.result.message)}</p>}
           <Dialogue lines={level.result.dialogue} doneLabel={ui("next")} onDone={() => go("summary")} />
         </div>
       )}

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { useCalm } from "./useCalm";
 
@@ -8,9 +8,9 @@ const bubbles = [
 ];
 const SWAY = 14;
 
-type Props = { image: string; drift?: boolean; water?: boolean; children?: ReactNode };
+type Props = { image: string; drift?: boolean; water?: boolean; focus?: number; children?: ReactNode };
 
-export default function Backdrop({ image, drift = false, water = true, children }: Props) {
+export default function Backdrop({ image, drift = false, water = true, focus = 50, children }: Props) {
   const calm = useCalm();
   const far = useRef<HTMLDivElement>(null);
   const near = useRef<HTMLDivElement>(null);
@@ -47,7 +47,10 @@ export default function Backdrop({ image, drift = false, water = true, children 
   return (
     <div className="backdrop" aria-hidden="true">
       <div ref={far} className="backdrop-layer">
-        <div className={drift ? "backdrop-plate backdrop-drift" : "backdrop-plate"}>
+        <div
+          className={drift ? "backdrop-plate backdrop-drift" : "backdrop-plate"}
+          style={{ "--focus": `-${focus}%` } as CSSProperties}
+        >
           <img src={image} alt="" />
           {children}
         </div>

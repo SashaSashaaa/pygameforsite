@@ -1,4 +1,4 @@
-import type { ReactNode, UIEvent } from "react";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
 import RichText from "../UI/RichText";
@@ -7,7 +7,7 @@ import { explainError } from "./explainError";
 import type { PythonResult } from "./pythonRunner";
 import { runPython, startPython, usePythonStatus } from "./pythonRunner";
 
-const symbols = ["(", ")", '"', "'", ",", "=", ":", "#"];
+const symbols = ["(", ")", "\"", "'", ",", "=", ":", "#", "\\"];
 
 type Props = { starter: string; onResult?: (result: PythonResult, code: string) => void; onEdit?: () => void; children?: ReactNode };
 
@@ -18,7 +18,6 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<PythonResult | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const mirror = useRef<HTMLPreElement>(null);
   const alive = useRef(true);
 
   useEffect(() => {
@@ -56,30 +55,21 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
     });
   }
 
-  function follow(event: UIEvent<HTMLTextAreaElement>) {
-    if (!mirror.current) return;
-    mirror.current.scrollTop = event.currentTarget.scrollTop;
-    mirror.current.scrollLeft = event.currentTarget.scrollLeft;
-  }
-
   return (
     <div className="console">
       <div className="console-editor">
-        <pre ref={mirror} aria-hidden="true">
+        <pre aria-hidden="true">
           <CodeView code={`${code}\n`} />
         </pre>
         <textarea
           ref={field}
           aria-label={ui("editor")}
           value={code}
-          rows={Math.max(3, code.split("\n").length)}
-          wrap="off"
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
           autoComplete="off"
           onChange={(event) => edit(event.target.value.replace(/[“”„]/g, '"').replace(/[‘’]/g, "'"))}
-          onScroll={follow}
           onKeyDown={(event) => {
             if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
               event.preventDefault();

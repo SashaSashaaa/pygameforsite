@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 export type Language = "ua" | "en";
 export type Localized = { ua: string; en: string };
 export type Screen = "access" | "intro" | "center" | "map" | "journal" | "settings" | "level";
-export type Speaker = "mia" | "zakhar" | "terminal";
+export type Speaker = "mia" | "zakhar" | "terminal" | "sign";
 
 export type DialogueLine = { speaker: Speaker; text: Localized };
 
@@ -22,7 +22,7 @@ type TaskBase = {
 
 export type ChoiceTask = TaskBase & {
   kind: "choice";
-  code: Localized;
+  code?: Localized;
   options: { text: Localized; correct?: boolean; reply: Localized }[];
 };
 
@@ -38,7 +38,7 @@ export type CodeTask = TaskBase & {
   starter: Localized;
   expected?: Localized;
   solution: Localized;
-  needsComment?: boolean;
+  needs?: "comment" | "newline";
 };
 
 export type OrderTask = TaskBase & {
@@ -73,7 +73,7 @@ export type LevelContent = {
   lesson: LessonPart[];
   exercises: Exercise[];
   gauge: Localized;
-  result: { action: Localized; message?: string; dialogue: DialogueLine[] };
+  result: { action: Localized; message?: Localized; dialogue: DialogueLine[] };
 };
 
 export type LevelStage = "scene" | "brief" | "lesson" | "practice" | "result" | "summary";

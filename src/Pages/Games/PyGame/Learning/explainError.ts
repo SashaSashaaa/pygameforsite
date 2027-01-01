@@ -16,6 +16,20 @@ const explanations: { pattern: RegExp; text: (match: RegExpMatchArray) => Locali
     }),
   },
   {
+    pattern: /'[^'"\n]*\p{L}'\p{L}[\s\S]*SyntaxError/u,
+    text: () => ({
+      ua: "Апостроф усередині слова закрив текст завчасно. Візьміть увесь текст у подвійні лапки `\"`.",
+      en: "The apostrophe inside the word ended the text too early. Put the whole text in double quotes `\"`.",
+    }),
+  },
+  {
+    pattern: /"[^"\n]*"\p{L}[^\n]*"[\s\S]*SyntaxError/u,
+    text: () => ({
+      ua: "Лапки всередині закрили текст завчасно. Зовні поставте одинарні лапки `'`.",
+      en: "The quotes inside ended the text too early. Use single quotes `'` on the outside.",
+    }),
+  },
+  {
     pattern: /unterminated string literal/,
     text: () => ({
       ua: "Текст почався з лапок, але не закінчився ними. Додайте такі самі лапки в кінці.",

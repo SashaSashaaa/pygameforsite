@@ -102,6 +102,10 @@ export const text = {
     ua: "Результат правильний. Бракує нотатки: рядка, що починається з #.",
     en: "The result is right. A note is missing: a line that starts with #.",
   },
+  needsNewline: {
+    ua: "Напис правильний. Тепер зробіть його однією командою print: рядки розділяє \\n.",
+    en: "The sign is right. Now do it with one print command: \\n separates the lines.",
+  },
   orderLabel: { ua: "Порядок команд", en: "Order of commands" },
   moveUp: { ua: "Вище", en: "Move up" },
   moveDown: { ua: "Нижче", en: "Move down" },

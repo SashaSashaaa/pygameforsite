@@ -22,6 +22,7 @@ export function checkOutput(output: string, expected?: string): Verdict {
   return { correct: false, message: "wrongOutput" };
 }
 
-export function hasComment(code: string) {
+export function meetsNeed(code: string, need: "comment" | "newline") {
+  if (need === "newline") return /\\n/.test(code);
   return /#[ \t]*\S/.test(code.replace(/"[^"\n]*"|'[^'\n]*'/g, ""));
 }

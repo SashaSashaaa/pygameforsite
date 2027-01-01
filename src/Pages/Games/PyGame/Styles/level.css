@@ -21,7 +21,8 @@
 .dialogue-zakhar h2 { color: #9fd9dc; }
 .dialogue-mia h2 { color: var(--coral); }
 .dialogue-text { flex: 1; min-height: 4.4em; font-size: 1.2rem; line-height: 1.5; }
-.dialogue-terminal .dialogue-text { color: var(--amber); font-family: var(--code); font-size: 1.15rem; }
+.dialogue-terminal .dialogue-text,
+.dialogue-sign .dialogue-text { color: var(--amber); font-family: var(--code); font-size: 1.15rem; }
 .count { margin-left: auto; color: var(--mist); font-variant-numeric: tabular-nums; }
 @keyframes appear-soft { from { opacity: 0; } }
 
@@ -56,9 +57,9 @@
 .console-editor { position: relative; overflow: hidden; border: 2px solid var(--brass); border-radius: 12px; background: var(--abyss); }
 .console-editor:focus-within { border-color: var(--amber); }
 .console-editor pre,
-.console-editor textarea { display: block; width: 100%; margin: 0; padding: 18px; border: 0; font: 500 1.15rem/1.6 var(--code); font-variant-ligatures: none; letter-spacing: 0; tab-size: 4; white-space: pre; }
-.console-editor pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.console-editor textarea { position: relative; overflow: auto; resize: none; background: none; color: transparent; caret-color: var(--amber); }
+.console-editor textarea { display: block; width: 100%; margin: 0; padding: 18px; border: 0; font: 500 1.15rem/1.6 var(--code); font-variant-ligatures: none; letter-spacing: 0; tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.console-editor pre { min-height: calc(4.8em + 36px); pointer-events: none; }
+.console-editor textarea { position: absolute; inset: 0; height: 100%; overflow: hidden; resize: none; background: none; color: transparent; caret-color: var(--amber); }
 .console-editor textarea:focus-visible { outline: none !important; }
 .code-string { color: #ffc680; }
 .code-command { color: #7fe0dc; }
@@ -66,7 +67,7 @@
 .code-comment { color: #8fb0ad; }
 .code-bracket { color: #d8e7e3; }
 
-.console-symbols { display: none; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.console-symbols { display: none; grid-template-columns: repeat(9, 1fr); gap: 5px; }
 .console-symbols button { min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: var(--enamel); color: var(--foam); font: 600 1.15rem var(--code); }
 .console-symbols button:active { background: var(--brass); }
 
@@ -137,7 +138,10 @@
   .workspace-work { padding: 16px; }
   .order li { grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; padding-left: 10px; }
   .order pre { font-size: 0.9rem; }
-  .code-block { padding: 14px; font-size: 1rem; }
+  .code-block { padding: 14px; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code-fill { flex-wrap: wrap; }
+  .console-editor pre,
+  .console-editor textarea { padding: 14px; font-size: 1rem; }
   .signal span { display: none; }
   .anatomy div { grid-template-columns: 88px 1fr; }
 }
