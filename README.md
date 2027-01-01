@@ -18,4 +18,4 @@ npm run dev
 
 Код гри лежить у `src/Pages/Games/PyGame`. Зараз це порожній шаблон: рівнів і вправ ще немає.
 
-Документи: [сюжет](./docs/STORY.md) · [програма рівнів](./docs/CURRICULUM.md)
+Документи: [сюжет](./docs/STORY.md) · [програма рівнів](./docs/CURRICULUM.md) · [технічні рішення](./docs/TECH.md)
