@@ -38,9 +38,16 @@ export type CodeTask = TaskBase & {
   starter: Localized;
   expected?: Localized;
   solution: Localized;
+  needsComment?: boolean;
 };
 
-export type Task = ChoiceTask | FillTask | CodeTask;
+export type OrderTask = TaskBase & {
+  kind: "order";
+  items: { code: Localized; early: Localized }[];
+  start: number[];
+};
+
+export type Task = ChoiceTask | FillTask | CodeTask | OrderTask;
 
 export type Exercise = {
   id: string;
@@ -57,13 +64,16 @@ export type LevelMeta = {
   summary: { skills: Localized[]; change: Localized; next: Localized };
 };
 
+export type SceneProps = { stage: LevelStage; progress: number };
+
 export type LevelContent = {
-  Scene: ComponentType<{ lit: boolean }>;
+  Scene: ComponentType<SceneProps>;
   dialogue: DialogueLine[];
   cards: { happened: Localized; todo: Localized; why: Localized };
   lesson: LessonPart[];
   exercises: Exercise[];
-  result: { message: string; dialogue: DialogueLine[] };
+  gauge: Localized;
+  result: { action: Localized; message?: string; dialogue: DialogueLine[] };
 };
 
 export type LevelStage = "scene" | "brief" | "lesson" | "practice" | "result" | "summary";

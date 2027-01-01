@@ -68,6 +68,7 @@ export const cards: LevelContent["cards"] = {
 };
 
 export const result: LevelContent["result"] = {
+  action: { ua: "Надіслати на станцію", en: "Send to the station" },
   message: "Hello, world",
   dialogue: [
     {

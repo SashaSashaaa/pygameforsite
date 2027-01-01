@@ -1,7 +1,7 @@
 .level { display: flex; flex-direction: column; }
 .level .backdrop::after { background: linear-gradient(0deg, rgb(3 20 25 / 0.9), transparent 55%); transition: background-color 400ms ease; }
 .level-lesson .backdrop::after,
-.level-practice .backdrop::after { background-color: rgb(3 20 25 / 0.7); }
+.level-practice .backdrop::after { background-color: rgb(3 20 25 / 0.62); }
 
 .level-bar { display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 4vw, 48px); }
 .level-name { font: 500 1.15rem var(--display); text-shadow: 0 1px 8px var(--abyss); }
@@ -33,13 +33,15 @@
 .brief section:nth-of-type(3) { border-radius: 0 16px 16px 0; }
 .brief h2 { margin-bottom: 12px; color: var(--amber); font-size: 1.45rem; }
 .brief li + li { margin-top: 10px; }
-.brief .button { grid-column: 1 / -1; justify-self: center; margin-top: 24px; }
+.brief > .button,
+.brief-actions { grid-column: 1 / -1; justify-self: center; margin-top: 24px; }
 
 .workspace { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: start; width: min(100% - 32px, 1240px); margin: clamp(16px, 7vh, 72px) auto 48px; }
 .workspace-text { display: grid; gap: 18px; justify-items: start; }
 .workspace-text h1 { font-size: clamp(2rem, 3.6vw, 3rem); }
 .workspace-text > p { max-width: 54ch; }
 .workspace-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px; border-radius: 16px; background: rgb(8 39 46 / 0.97); }
+.workspace-work > .button { justify-self: start; }
 .workspace-work:empty { display: none; }
 .workspace-next { justify-content: space-between; }
 .workspace-next .button-next:only-child { margin-left: auto; }
@@ -79,13 +81,25 @@
 .code-fill { display: flex; align-items: center; white-space: pre; }
 .code-fill input { flex: none; box-sizing: content-box; padding: 4px 6px; border: 0; border-bottom: 3px solid var(--amber); border-radius: 6px 6px 0 0; background: rgb(255 179 92 / 0.14); color: #7fe0dc; font: inherit; }
 .options { display: grid; gap: 10px; }
-.option { width: 100%; min-height: 52px; padding: 12px 18px; border: 2px solid var(--enamel); border-radius: 10px; background: rgb(3 20 25 / 0.6); color: var(--foam); font: 500 1.05rem var(--code); text-align: left; cursor: pointer; transition: border-color 160ms ease, transform 140ms var(--ease-out); }
+.option { width: 100%; min-height: 52px; padding: 12px 18px; border: 2px solid var(--enamel); border-radius: 10px; background: rgb(3 20 25 / 0.6); color: var(--foam); font: 500 1.05rem var(--code); text-align: left; white-space: pre-line; cursor: pointer; transition: border-color 160ms ease, transform 140ms var(--ease-out); }
 .option:active { transform: scale(0.985); }
 .option:disabled { opacity: 0.55; cursor: default; }
 .option-wrong { border-color: var(--coral); }
 .option-right { border-color: #7fe0dc; background: var(--enamel); }
 @media (hover: hover) and (pointer: fine) { .option:not(:disabled, .option-wrong, .option-right):hover { border-color: var(--brass); } }
 .feedback { color: #ffb3a5; }
+.expected { display: block; width: fit-content; white-space: pre-line; }
+.order { display: grid; gap: 8px; }
+.order li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border: 2px solid var(--enamel); border-radius: 10px; background: rgb(3 20 25 / 0.75); transition: border-color 160ms ease; }
+.order b { color: var(--mist); font: 600 1.1rem var(--display); }
+.order pre { font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.order li > span { display: flex; gap: 4px; }
+.order button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: var(--enamel); color: var(--foam); cursor: pointer; transition: transform 140ms var(--ease-out); }
+.order button:active { transform: scale(0.94); }
+.order button:disabled { opacity: 0.35; cursor: default; }
+.order .order-wrong { border-color: var(--coral); }
+.order-solved li { border-color: #7fe0dc; }
 .feedback:empty { display: none; }
 .feedback code { margin-left: 8px; }
 .code-block + .feedback { margin: 12px 0; }
@@ -121,6 +135,8 @@
   .dialogue-text { grid-column: 1 / -1; min-height: 6em; padding: 16px 16px 0; font-size: 1.15rem; }
   .dialogue-body .row { grid-column: 1 / -1; padding: 12px 16px 16px; }
   .workspace-work { padding: 16px; }
+  .order li { grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; padding-left: 10px; }
+  .order pre { font-size: 0.9rem; }
   .code-block { padding: 14px; font-size: 1rem; }
   .signal span { display: none; }
   .anatomy div { grid-template-columns: 88px 1fr; }

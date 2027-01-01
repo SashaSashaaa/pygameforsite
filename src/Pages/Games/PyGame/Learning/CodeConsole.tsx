@@ -9,7 +9,7 @@ import { runPython, startPython, usePythonStatus } from "./pythonRunner";
 
 const symbols = ["(", ")", '"', "'", ",", "=", ":", "#"];
 
-type Props = { starter: string; onResult?: (result: PythonResult) => void; onEdit?: () => void; children?: ReactNode };
+type Props = { starter: string; onResult?: (result: PythonResult, code: string) => void; onEdit?: () => void; children?: ReactNode };
 
 export default function CodeConsole({ starter, onResult, onEdit, children }: Props) {
   const { ui, say } = useGame();
@@ -42,7 +42,7 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
     if (!alive.current) return;
     setRunning(false);
     setResult(next);
-    onResult?.(next);
+    onResult?.(next, code);
   }
 
   function insert(symbol: string) {
@@ -119,7 +119,18 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
       <div className="console-output" role="status" aria-label={ui("terminal")}>
         {status === "failed" && <p>{ui("pythonFailed")}</p>}
         {!result && status !== "failed" && <p className="console-empty">{ui("terminalEmpty")}</p>}
-        {result?.output && <pre>{result.output}</pre>}
+        {result?.output && (
+          <pre className="console-lines">
+            {result.output
+              .replace(/\n$/, "")
+              .split("\n")
+              .map((line, index) => (
+                <span key={index} style={{ animationDelay: `${Math.min(index, 8) * 160}ms` }}>
+                  {line || "\u00a0"}
+                </span>
+              ))}
+          </pre>
+        )}
         {result?.timedOut && <p>{ui("timedOut")}</p>}
         {result?.error && (
           <>

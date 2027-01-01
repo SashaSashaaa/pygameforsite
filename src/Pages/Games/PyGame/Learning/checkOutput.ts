@@ -8,13 +8,20 @@ const tidy = (value: string) =>
     .map((line) => line.trimEnd())
     .join("\n")
     .trim();
+const sorted = (value: string) => value.toLowerCase().split("\n").sort().join("\n");
 const lettersOnly = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 export function checkOutput(output: string, expected?: string): Verdict {
   const actual = tidy(output);
   if (!actual) return { correct: false, message: "nothingPrinted" };
   if (expected === undefined || actual === tidy(expected)) return { correct: true };
+  if (sorted(actual) === sorted(tidy(expected)) && actual.toLowerCase() !== tidy(expected).toLowerCase())
+    return { correct: false, message: "wrongOrder" };
   if (actual.toLowerCase() === tidy(expected).toLowerCase()) return { correct: false, message: "wrongCase" };
   if (lettersOnly(actual) === lettersOnly(expected)) return { correct: false, message: "wrongMarks" };
   return { correct: false, message: "wrongOutput" };
+}
+
+export function hasComment(code: string) {
+  return /#[ \t]*\S/.test(code.replace(/"[^"\n]*"|'[^'\n]*'/g, ""));
 }

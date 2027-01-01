@@ -43,6 +43,22 @@
 }
 .airlock-on { opacity: 1; }
 
+.airlock-pulse {
+  position: absolute;
+  left: 71.3%;
+  top: 33%;
+  width: 11.4%;
+  height: 17.1%;
+  border: 3px solid #ffc978;
+  border-radius: 50%;
+  opacity: 0;
+  animation: airlock-pulse 1400ms cubic-bezier(0.23, 1, 0.32, 1) 2;
+}
+@keyframes airlock-pulse {
+  from { opacity: 0.9; transform: scale(0.25); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
 @keyframes airlock-wait {
   0% { opacity: 0.75; }
   50% { opacity: 0.1; }

@@ -1,0 +1,66 @@
+.chamber-wheel {
+  position: absolute;
+  left: 45.27%;
+  top: 37.8%;
+  width: 9.2%;
+  height: 13.8%;
+  border-radius: 50%;
+  background-position: 49.86% 43.85%;
+  background-size: 1086.96% 724.64%;
+  transition: transform 2600ms cubic-bezier(0.77, 0, 0.175, 1) 3200ms;
+}
+.chamber-turn { transform: rotate(540deg); }
+
+.chamber-door {
+  position: absolute;
+  left: 20%;
+  top: -2%;
+  width: 60%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 190 105 / 0.62), rgb(255 150 60 / 0.26) 44%, transparent 82%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.77, 0, 0.175, 1) 5200ms;
+}
+.chamber-on { opacity: 1; }
+
+.chamber-water {
+  position: absolute;
+  inset: -4% -4% -12%;
+  background: linear-gradient(rgb(28 128 134 / 0.5), rgb(7 62 72 / 0.66) 45%, rgb(2 26 32 / 0.9));
+  transition: transform 4200ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.chamber-water i {
+  position: absolute;
+  left: -20%;
+  top: -14px;
+  width: 140%;
+  height: 28px;
+  background: radial-gradient(50% 100% at 50% 100%, rgb(150 226 222 / 0.75) 92%, transparent) 0 0 / 120px 28px repeat-x;
+  opacity: 0.55;
+  animation: chamber-wave 5s linear infinite;
+}
+.chamber-water i + i { top: -9px; opacity: 0.35; background-size: 170px 28px; animation-duration: 8s; animation-direction: reverse; }
+.chamber-drained { transform: translateY(104%); }
+
+.chamber-foam { position: absolute; inset: 0; }
+.chamber-foam i {
+  position: absolute;
+  top: 60%;
+  width: 2.2%;
+  aspect-ratio: 1;
+  border: 2px solid rgb(214 246 244 / 0.8);
+  border-radius: 50%;
+  opacity: 0;
+  animation: chamber-foam 1900ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.chamber-corridor { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); transition: opacity 1600ms cubic-bezier(0.77, 0, 0.175, 1), transform 2600ms cubic-bezier(0.23, 1, 0.32, 1); }
+.chamber-corridor.chamber-on { opacity: 1; transform: none; }
+
+@keyframes chamber-wave { to { transform: translateX(120px); } }
+@keyframes chamber-foam {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: translateY(-900%) scale(1.3); }
+}

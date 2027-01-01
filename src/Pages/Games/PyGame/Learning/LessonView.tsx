@@ -13,7 +13,7 @@ export default function LessonView({ part, last, onBack, onNext }: Props) {
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <div className="workspace">
+    <div className="workspace level-panel">
       <section className="workspace-text">
         <h1 ref={heading} tabIndex={-1}>
           {say(part.title)}

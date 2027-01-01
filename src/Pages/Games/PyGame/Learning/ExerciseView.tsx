@@ -8,6 +8,7 @@ import TaskView from "./TaskView";
 function solutionOf(task: Task, say: (value: Localized) => string) {
   if (task.kind === "code") return say(task.solution);
   if (task.kind === "fill") return `${task.before}${task.answer}${say(task.after)}`;
+  if (task.kind === "order") return task.items.map((item) => say(item.code)).join("\n");
   const right = task.options.find((option) => option.correct);
   return right ? say(right.text) : "";
 }
@@ -32,7 +33,7 @@ export default function ExerciseView({ exercise, nextLabel, onSolved, onNext }: 
   }
 
   return (
-    <div className="workspace">
+    <div className="workspace level-panel">
       <section className="workspace-text">
         <h1 ref={heading} tabIndex={-1}>
           {similar ? ui("similar") : say(exercise.title)}

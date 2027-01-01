@@ -16,7 +16,7 @@ export default function ControlCenter({ onOpen, onPlay }: Props) {
 
   return (
     <main className="screen center">
-      <Backdrop image={cockpit} />
+      <Backdrop image={cockpit} water={false} />
       <header className="corner-bar">
         <Link to="/">{ui("leaveGame")}</Link>
         <TopControls />
