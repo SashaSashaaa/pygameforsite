@@ -30,6 +30,20 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
           {ui("calmAbout")}
         </span>
       </label>
+      <label className="setting setting-volume">
+        <b>{ui("volume")}</b>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          value={game.settings.music ? game.settings.volume : 0}
+          onChange={(event) => {
+            const volume = Number(event.target.value);
+            changeSettings(volume ? { music: true, volume } : { music: false });
+          }}
+        />
+      </label>
       <div className="setting-reset">
         {asking ? (
           <>

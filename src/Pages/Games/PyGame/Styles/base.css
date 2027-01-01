@@ -60,6 +60,9 @@
   .button-next:hover { background: #18585f; }
 }
 
+.top-controls { display: flex; gap: 8px; }
+.music-button { display: grid; place-content: center; width: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 10px; background: rgb(3 20 25 / 0.62); color: var(--mist); cursor: pointer; }
+.music-button[aria-pressed="true"] { color: var(--amber); }
 .language-switch { display: flex; padding: 4px; border-radius: 10px; background: rgb(3 20 25 / 0.62); }
 .language-switch button { min-width: 48px; min-height: 40px; border: 0; border-radius: 7px; background: none; color: var(--mist); font-weight: 650; cursor: pointer; }
 .language-switch button[aria-pressed="true"] { background: var(--foam); color: var(--abyss); }

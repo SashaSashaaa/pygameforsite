@@ -3,7 +3,7 @@ import { levels, loadLevel } from "../Levels";
 import { useGame } from "../State/GameContext";
 import type { LevelPosition, LevelStage } from "../types";
 import Dialogue from "../UI/Dialogue";
-import LanguageSwitch from "../UI/LanguageSwitch";
+import TopControls from "../UI/TopControls";
 import RichText from "../UI/RichText";
 import ExerciseView from "./ExerciseView";
 import LessonView from "./LessonView";
@@ -45,7 +45,7 @@ export default function LevelPlayer({ id, onExit }: { id: number; onExit: () => 
             <i key={exercise.id} className={index < signal ? "on" : ""} />
           ))}
         </span>
-        <LanguageSwitch />
+        <TopControls />
       </header>
 
       {stage === "scene" && (

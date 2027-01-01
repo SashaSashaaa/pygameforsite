@@ -5,7 +5,7 @@ const ACCESS_KEY = "pyGame.access.v1";
 const stages: LevelStage[] = ["scene", "brief", "lesson", "practice", "result", "summary"];
 
 export const emptyGame: SavedGame = {
-  settings: { language: "ua", hints: false, calm: false },
+  settings: { language: "ua", hints: false, calm: false, music: true, volume: 40 },
   introSeen: false,
   completed: [],
   positions: {},
@@ -38,6 +38,8 @@ export function loadGame(): SavedGame {
         language: settings.language === "en" ? "en" : "ua",
         hints: settings.hints === true,
         calm: settings.calm === true,
+        music: settings.music !== false,
+        volume: typeof settings.volume === "number" ? Math.min(100, Math.max(0, settings.volume)) : emptyGame.settings.volume,
       },
       introSeen: value.introSeen === true,
       completed: Array.isArray(value.completed) ? value.completed.filter((id): id is number => Number.isInteger(id)) : [],

@@ -3,7 +3,7 @@ import descent from "../assets/descent.webp";
 import { useGame } from "../State/GameContext";
 import { prologue } from "../Story/prologue";
 import Backdrop from "./Backdrop";
-import LanguageSwitch from "./LanguageSwitch";
+import TopControls from "./TopControls";
 
 export default function PrologueScreen({ onDone }: { onDone: () => void }) {
   const { ui, say } = useGame();
@@ -17,7 +17,7 @@ export default function PrologueScreen({ onDone }: { onDone: () => void }) {
         <button type="button" className="button button-quiet" onClick={onDone}>
           {ui("skip")}
         </button>
-        <LanguageSwitch />
+        <TopControls />
       </header>
       <section className="prologue-text">
         <p key={step} aria-live="polite">{say(prologue[step])}</p>

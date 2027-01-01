@@ -109,7 +109,7 @@
   .level-bar { flex-wrap: wrap; gap: 10px; }
   .level-name { order: 3; }
   .signal { order: 4; }
-  .level-bar .language-switch { margin-left: auto; }
+  .level-bar .top-controls { margin-left: auto; }
 }
 @media (max-width: 860px), (pointer: coarse) { .console-symbols { display: grid; } }
 @media (max-width: 640px) {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useGame } from "../State/GameContext";
-import LanguageSwitch from "./LanguageSwitch";
+import TopControls from "./TopControls";
 
 type Props = { title: string; className: string; onBack: () => void; children: ReactNode };
 
@@ -12,7 +12,7 @@ export default function PageFrame({ title, className, onBack, children }: Props)
         <button type="button" className="button button-quiet" onClick={onBack}>
           {ui("back")}
         </button>
-        <LanguageSwitch />
+        <TopControls />
       </header>
       <div className="page-body">
         <h1>{title}</h1>

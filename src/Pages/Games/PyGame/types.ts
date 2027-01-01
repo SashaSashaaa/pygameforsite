@@ -70,7 +70,7 @@ export type LevelStage = "scene" | "brief" | "lesson" | "practice" | "result" | 
 
 export type LevelPosition = { stage: LevelStage; step: number };
 
-export type Settings = { language: Language; hints: boolean; calm: boolean };
+export type Settings = { language: Language; hints: boolean; calm: boolean; music: boolean; volume: number };
 
 export type SavedGame = {
   settings: Settings;

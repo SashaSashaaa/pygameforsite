@@ -6,7 +6,7 @@ import { accessCode, isAccessCode } from "../State/accessCode";
 import { useGame } from "../State/GameContext";
 import { grantAccess } from "../State/savedGame";
 import Backdrop from "./Backdrop";
-import LanguageSwitch from "./LanguageSwitch";
+import TopControls from "./TopControls";
 
 export default function AccessScreen({ onEnter }: { onEnter: () => void }) {
   const { ui } = useGame();
@@ -34,7 +34,7 @@ export default function AccessScreen({ onEnter }: { onEnter: () => void }) {
       <Backdrop image={airlock} />
       <header className="corner-bar">
         <Link to="/">{ui("leaveGame")}</Link>
-        <LanguageSwitch />
+        <TopControls />
       </header>
       <form className="access-form" onSubmit={submit}>
         <h1>{ui("gameTitle")}</h1>

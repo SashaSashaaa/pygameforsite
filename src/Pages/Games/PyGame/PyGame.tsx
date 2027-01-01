@@ -9,6 +9,7 @@ import { GameProvider, useGame } from "./State/GameContext";
 import { hasAccess } from "./State/savedGame";
 import type { Screen } from "./types";
 import AccessScreen from "./UI/AccessScreen";
+import GameMusic from "./UI/GameMusic";
 import ControlCenter from "./UI/ControlCenter";
 import LoadBoundary from "./UI/LoadBoundary";
 import PrologueScreen from "./UI/PrologueScreen";
@@ -37,6 +38,7 @@ function Game() {
 
   return (
     <div className={game.settings.calm ? "py-game calm" : "py-game"}>
+      {screen !== "access" && <GameMusic />}
       <LoadBoundary message={ui("failed")} retry={ui("retry")}>
         <Suspense fallback={<main className="screen waiting">{ui("loading")}</main>}>
           {screen === "access" && <AccessScreen onEnter={() => setScreen(game.introSeen ? "center" : "intro")} />}

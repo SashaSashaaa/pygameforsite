@@ -4,7 +4,7 @@ import { levels } from "../Levels";
 import { useGame } from "../State/GameContext";
 import type { Screen } from "../types";
 import Backdrop from "./Backdrop";
-import LanguageSwitch from "./LanguageSwitch";
+import TopControls from "./TopControls";
 
 type Props = { onOpen: (screen: Screen) => void; onPlay: (level: number) => void };
 
@@ -19,7 +19,7 @@ export default function ControlCenter({ onOpen, onPlay }: Props) {
       <Backdrop image={cockpit} />
       <header className="corner-bar">
         <Link to="/">{ui("leaveGame")}</Link>
-        <LanguageSwitch />
+        <TopControls />
       </header>
       <section className="center-mission">
         <h1>{ui("center")}</h1>
