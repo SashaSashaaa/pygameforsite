@@ -29,7 +29,7 @@ export default function CorridorScene({ stage, progress }: SceneProps) {
             {say(far)}
           </text>
         </g>
-        <g className={finished ? "corridor-plate corridor-on" : "corridor-plate"} transform="matrix(1 -0.13 0 1 1262 262)">
+        <g className={finished ? "corridor-plate corridor-on" : "corridor-plate"} transform="matrix(1 -0.13 0 1 1262 335)">
           <rect width="96" height="54" rx="6" />
           <text x="48" y="38" fontSize="28" textLength="80" lengthAdjust="spacingAndGlyphs">
             {say(near)}
