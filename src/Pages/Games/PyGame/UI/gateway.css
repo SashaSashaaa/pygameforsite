@@ -1,0 +1,16 @@
+.gateway,
+.gateway-depth,
+.gateway-door { position: absolute; inset: 0; }
+
+.gateway { transform-origin: var(--x) var(--y); perspective: 110cqw; perspective-origin: var(--x) var(--y); will-change: transform; }
+.gateway-entered { transform: scale(var(--zoom)); opacity: 0; transition: transform 2300ms cubic-bezier(0.6, 0, 0.5, 1) 1000ms, opacity 600ms ease 2700ms; }
+.gateway-ready .gateway-wall { mask: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), transparent 99%, #000 100%); }
+
+.gateway-door { background-size: 100% 100%; clip-path: ellipse(calc(var(--rx) + 0.1%) calc(var(--ry) + 0.15%) at var(--x) var(--y)); transform-origin: calc(var(--x) - var(--rx)) var(--y); }
+.gateway-ready .gateway-door { will-change: transform; }
+.gateway-entered .gateway-door { transform: rotateY(84deg); transition: transform 3200ms cubic-bezier(0.3, 0, 0.08, 1) 250ms; }
+
+.gateway-depth { visibility: hidden; background: radial-gradient(calc(var(--rx) + 0.2%) calc(var(--ry) + 0.3%) at var(--x) var(--y), transparent 72%, rgb(1 10 13 / 0.85) 99%, transparent 100%); }
+.gateway-ready .gateway-depth { visibility: visible; }
+
+.gateway-entered .live { opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }

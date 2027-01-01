@@ -11,6 +11,8 @@ const content: LevelContent = {
     { kind: "talk", lines: talks.rule },
     { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[0] },
+    { kind: "talk", lines: talks.gate },
+    { kind: "travel", seconds: 3.8 },
     { kind: "talk", lines: talks.chamber },
     { kind: "explore", explore },
     { kind: "talk", lines: talks.plan },

@@ -105,7 +105,7 @@ export type LevelMeta = {
   summary: { skills: Localized[]; commands: { code: Localized; meaning: Localized }[]; change: Localized; next: Localized };
 };
 
-export type SceneProps = { solved: number; done: boolean; arrived: boolean; };
+export type SceneProps = { solved: number; done: boolean; arrived: boolean; place: number };
 
 export type DeviceState = { power: number; lines: string[]; failed: boolean; turn: number };
 

@@ -8,16 +8,16 @@ export const exercises: Exercise[] = [
       kind: "choice",
       prompt: { ua: "Прочитайте програму згори вниз. Що термінал покаже **останнім**?", en: "Read the program from top to bottom. What will the terminal show **last**?" },
       code: {
-        ua: 'print("Надягнути маску")\nprint("Увімкнути ліхтар")\nprint("Зайти в шлюз")',
-        en: 'print("Put on the mask")\nprint("Turn on the torch")\nprint("Enter the airlock")',
+        ua: 'print("Увімкнути мотор")\nprint("Увімкнути прожектор")\nprint("Заплисти в шлюз")',
+        en: 'print("Start the motor")\nprint("Turn on the headlight")\nprint("Enter the airlock")',
       },
       options: [
         {
-          text: { ua: "Надягнути маску", en: "Put on the mask" },
+          text: { ua: "Увімкнути мотор", en: "Start the motor" },
           reply: { ua: "Це перший рядок, тому він з'явиться першим.", en: "This is the first line, so it appears first." },
         },
         {
-          text: { ua: "Зайти в шлюз", en: "Enter the airlock" },
+          text: { ua: "Заплисти в шлюз", en: "Enter the airlock" },
           correct: true,
           reply: { ua: "Так.", en: "Yes." },
         },

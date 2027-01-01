@@ -19,8 +19,24 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "Дуже. Python виконує рядки **згори вниз**, по одному. Спершу спробуй на простому прикладі, а тоді заходь у шлюз.",
-        en: "A lot. Python runs lines **from top to bottom**, one at a time. Try a simple example first, then go into the airlock.",
+        ua: "Дуже. Python виконує рядки **згори вниз**, по одному. Спробуй на простому прикладі, і термінал відчинить **зовнішні двері**.",
+        en: "A lot. Python runs lines **from top to bottom**, one at a time. Try a simple example, and the terminal will open the **outer door**.",
+      },
+    },
+  ],
+  gate: [
+    {
+      speaker: "terminal",
+      text: {
+        ua: "Порядок зрозуміло. Відчиняю зовнішні двері.",
+        en: "Order understood. Opening the outer door.",
+      },
+    },
+    {
+      speaker: "mia",
+      text: {
+        ua: "Захаре, відчиняються! Запливаю всередину просто на «[[Світляку]]».",
+        en: "Zakhar, it is opening! I am sailing right in with the [[Svitliak]].",
       },
     },
   ],
@@ -28,8 +44,8 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Захаре, я в шлюзі! Це кімната між морем і станцією. Вона !!повна води!!.",
-        en: "Zakhar, I am in the airlock! It is a room between the sea and the station. It is !!full of water!!.",
+        ua: "Я в шлюзі! Це кімната між морем і станцією. Двері позаду мене відчинені, тому тут !!повно води!!.",
+        en: "I am in the airlock! It is a room between the sea and the station. The door behind me is open, so it is !!full of water!!.",
       },
     },
     {
@@ -51,8 +67,8 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "!!Стій!!! Вода піде на станцію. Спершу **люк**, щоб море не текло. Тоді **насос**, за ним **тиск**, і аж тоді **двері**.",
-        en: "!!Stop!!! The water will run into the station. First the **hatch**, to keep the sea out. Then the **pump**, after it the **pressure**, and only then the **door**.",
+        ua: "!!Стій!!! Вода піде на станцію. Спершу зачини **люк**, тобто двері позаду, щоб море не текло. Тоді **насос**, за ним **тиск**, і аж тоді **двері**.",
+        en: "!!Stop!!! The water will run into the station. First close the **hatch**, the door behind you, to keep the sea out. Then the **pump**, after it the **pressure**, and only then the **door**.",
       },
     },
   ],
@@ -122,8 +138,8 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Вентиль крутиться сам! Я заходжу.",
-        en: "The wheel is turning by itself! I am going in.",
+        ua: "Сухо! Вилажу зі «[[Світляка]]». Дивись, вентиль крутиться сам! Я заходжу.",
+        en: "It is dry! I am climbing out of the [[Svitliak]]. Look, the wheel is turning by itself! I am going in.",
       },
     },
   ],

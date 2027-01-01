@@ -35,9 +35,9 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
   const signal = exercises.filter(({ index }) => index < step || (index === step && solvedStep === step)).length;
   const unsolved = exercises.find((item) => !game.solved[id]?.includes(item.id));
   const summary = current === null;
-  const travel = steps.findIndex((item) => item.kind === "travel");
+  const place = steps.filter((item, index) => item.kind === "travel" && index <= step).length;
   const search = steps.findIndex((item) => item.kind === "explore" && item.explore.dark);
-  const arrived = summary || (travel >= 0 && step >= travel);
+  const arrived = summary || (place > 0 && place === steps.filter((item) => item.kind === "travel").length);
   const counted = game.completed.includes(id) || !unsolved;
 
   useEffect(startPython, []);
@@ -67,7 +67,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
 
   return (
     <main className={`screen level level-${current?.kind ?? "summary"}${step < search ? " level-dark" : ""}`}>
-      <Scene solved={signal} done={step > exercises[exercises.length - 1].index} arrived={arrived} />
+      <Scene solved={signal} done={step > exercises[exercises.length - 1].index} arrived={arrived} place={place} />
       <header className="level-bar">
         <button type="button" className="button button-quiet" onClick={summary ? () => finish(onExit) : onExit}>
           {ui("back")}

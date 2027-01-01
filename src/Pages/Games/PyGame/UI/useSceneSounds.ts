@@ -5,10 +5,10 @@ const REST = 9_000;
 const SPREAD = 9_000;
 
 type Cue = { sound: SoundName; after: number };
-type Props = { loop: SoundName; often?: SoundName; solved: number; onSolved?: Cue[]; done: boolean; onDone?: Cue[]; arrived?: boolean; onArrived?: Cue[] };
+type Props = { loop: SoundName; often?: SoundName; solved: number; onSolved?: Cue[]; done: boolean; onDone?: Cue[]; place?: number; onPlace?: Cue[][] };
 
-export function useSceneSounds({ loop, often, solved, onSolved, done, onDone, arrived = false, onArrived }: Props) {
-  const before = useRef({ solved, done, arrived });
+export function useSceneSounds({ loop, often, solved, onSolved, done, onDone, place = 0, onPlace }: Props) {
+  const before = useRef({ solved, done, place });
   const timers = useRef<number[]>([]);
 
   useEffect(() => setLoop(loop), [loop]);
@@ -24,10 +24,10 @@ export function useSceneSounds({ loop, often, solved, onSolved, done, onDone, ar
     const cues = [
       ...((solved > before.current.solved && onSolved) || []),
       ...((done && !before.current.done && onDone) || []),
-      ...((arrived && !before.current.arrived && onArrived) || []),
+      ...((place > before.current.place && onPlace?.[place - 1]) || []),
     ];
     timers.current.push(...cues.map(({ sound, after }) => window.setTimeout(playSound, after, sound)));
-    before.current = { solved, done, arrived };
+    before.current = { solved, done, place };
   });
 
   useEffect(() => {
