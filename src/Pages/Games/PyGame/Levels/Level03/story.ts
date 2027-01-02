@@ -35,8 +35,8 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "**Лапки** — це межі напису. Переплутаєш їх, і машина не знає, де він скінчився.",
-        en: "**Quotes** are the edges of the words. Mix them up and the machine cannot tell where they end.",
+        ua: "**Лапки** — це межі напису. Переплутаєш їх, і машина не знає, де він скінчився. Спробуй кілька команд і дивися на табло.",
+        en: "**Quotes** are the edges of the words. Mix them up and the machine cannot tell where they end. Try a few commands and watch the sign.",
       },
     },
   ],
@@ -51,8 +51,8 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "Одна помилка зупиняє всю програму. Знайди її.",
-        en: "One mistake stops the whole program. Find it.",
+        ua: "Одна помилка зупиняє всю програму. Знайди її й полагодь.",
+        en: "One mistake stops the whole program. Find it and fix it.",
       },
     },
   ],

@@ -1,0 +1,18 @@
+.sign { position: relative; padding: 34px 24px 20px; border: 2px solid var(--brass); border-radius: 14px; background: #0b2b31 50% 20% / 170% auto; box-shadow: inset 0 0 0 200px rgb(5 28 34 / 0.5); }
+.sign-hook { position: absolute; top: 0; left: 22%; width: 8px; height: 36px; background: linear-gradient(90deg, #6d5530, #d1a35c 45%, #6d5530); }
+.sign-hook + .sign-hook { left: auto; right: 22%; }
+.sign-face { position: relative; display: grid; align-content: center; min-height: 128px; padding: 12px 20px; border: 5px solid #9b7440; border-radius: 12px; background: #1a0d03; text-align: center; transition: background-color 400ms ease, box-shadow 400ms ease; }
+.sign-lit .sign-face { background: #4a2807; box-shadow: 0 0 34px rgb(255 179 92 / 0.45), inset 0 0 30px rgb(255 179 92 / 0.25); }
+.sign-failed .sign-face { border-color: #a5513f; animation: nudge 360ms var(--ease-out); }
+.sign-face p { color: #ffdc9f; font: 600 1.55rem/1.3 var(--display); letter-spacing: 0.02em; overflow-wrap: anywhere; text-shadow: 0 0 16px rgb(255 179 92 / 0.7); animation: sign-on 420ms steps(3) backwards; }
+.sign-face .sign-note { color: #d9b88a; font: 500 1rem/1.5 var(--body); letter-spacing: 0; text-shadow: none; animation: none; }
+.sign-failed .sign-note { color: #ffa394; }
+.sign-face .sign-noise { color: #ff8672; animation: sign-noise 900ms steps(1) infinite; }
+@keyframes sign-on { 0% { opacity: 0; } 40% { opacity: 0.9; } 70% { opacity: 0.25; } }
+@keyframes sign-noise { 30% { transform: translateX(-4px) skewX(-14deg); opacity: 0.6; } 60% { transform: translateX(5px); opacity: 1; } 80% { opacity: 0.35; } }
+@media (max-width: 640px) {
+  .sign { padding: 26px 12px 12px; }
+  .sign-hook { height: 28px; }
+  .sign-face { min-height: 108px; padding: 8px 12px; }
+  .sign-face p { font-size: 1.25rem; }
+}

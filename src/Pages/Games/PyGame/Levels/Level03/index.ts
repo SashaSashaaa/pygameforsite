@@ -2,17 +2,20 @@ import type { LevelContent } from "../../types";
 import CorridorScene from "./CorridorScene";
 import { exercises } from "./exercises";
 import { lesson } from "./lesson";
+import SignBoard from "./SignBoard";
 import { explore, talks } from "./story";
 
 const content: LevelContent = {
   Scene: CorridorScene,
+  Device: SignBoard,
+  slow: true,
   gauge: { ua: "Табло", en: "Signs" },
   steps: [
     { kind: "talk", lines: talks.corridor },
     { kind: "explore", explore },
     { kind: "talk", lines: talks.code },
-    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[0] },
+    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[2] },
     { kind: "talk", lines: talks.firstSign },
     { kind: "exercise", exercise: exercises[1] },

@@ -5,8 +5,8 @@ export const lesson: LessonPart[] = [
     title: { ua: "✂️ Апостроф усередині", en: "✂️ An apostrophe inside" },
     body: [
       {
-        ua: "Текст можна взяти в одинарні лапки `'` або в подвійні `\"`. Але апостроф у слові — це той самий знак, що й одинарна лапка. Python вирішує, що текст уже закінчився.",
-        en: "Text can go in single quotes `'` or double quotes `\"`. But an apostrophe in a word is the same sign as a single quote. Python decides that the text is over.",
+        ua: "Ви щойно бачили: з одними лапками табло працює, з іншими ні. Ось чому. Текст можна взяти в одинарні лапки `'` або в подвійні `\"`. Але апостроф у слові — це той самий знак, що й одинарна лапка. Python вирішує, що текст уже закінчився.",
+        en: "You have just seen it: the sign works with some quotes and not with others. Here is why. Text can go in single quotes `'` or double quotes `\"`. But an apostrophe in a word is the same sign as a single quote. Python decides that the text is over.",
       },
       {
         ua: "Запустіть код і прочитайте помилку. Потім замініть зовнішні лапки на подвійні.",

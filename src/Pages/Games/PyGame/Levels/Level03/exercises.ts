@@ -6,9 +6,10 @@ export const exercises: Exercise[] = [
     title: { ua: "Яка команда спрацює?", en: "Which command will work?" },
     task: {
       kind: "choice",
+      runs: true,
       prompt: {
-        ua: "На табло має з'явитися `Кімната зв'язку`. Виберіть команду без помилки.",
-        en: "The sign should show `Operator's room`. Choose the command without a mistake.",
+        ua: "На табло має з'явитися `Кімната зв'язку`. Виберіть команду, і вона одразу запуститься. Помилитися не страшно.",
+        en: "The sign should show `Operator's room`. Choose a command and it will run right away. Mistakes are safe.",
       },
       options: [
         {
@@ -37,11 +38,12 @@ export const exercises: Exercise[] = [
       },
     },
     hints: [
-      { ua: "Які лапки збігаються з апострофом?", en: "Which quotes look the same as an apostrophe?" },
+      { ua: "Спробуйте будь-яку команду й подивіться, що скаже табло.", en: "Try any command and see what the sign does." },
       { ua: "На початку й у кінці мають бути однакові лапки.", en: "The quotes at the start and the end must match." },
     ],
     similar: {
       kind: "choice",
+      runs: true,
       prompt: {
         ua: "Тепер потрібен напис `Черговий: Дем'ян`. Яка команда спрацює?",
         en: "Now the sign should show `Today's guard`. Which command will work?",
@@ -68,30 +70,34 @@ export const exercises: Exercise[] = [
     id: "broken",
     title: { ua: "Яке табло зламане?", en: "Which sign is broken?" },
     task: {
-      kind: "bug",
-      prompt: { ua: "Одна з команд зупинить усю програму. Натисніть на рядок із помилкою.", en: "One of these commands stops the whole program. Tap the line with the mistake." },
+      kind: "repair",
+      prompt: { ua: "Запустіть програму. Вона зупиниться через один рядок. Знайдіть його й виправте.", en: "Run the program. One line will stop it. Find that line and fix it." },
       lines: [
         { code: { ua: "print(\"Склад\")", en: "print(\"Store\")" }, reply: { ua: "Дві подвійні лапки, усе парне. Цей рядок працює.", en: "Two double quotes, a proper pair. This line works." } },
         { code: { ua: "print('Пральня')", en: "print('Laundry')" }, reply: { ua: "Одинарні лапки теж годяться, якщо вони з обох боків.", en: "Single quotes are fine too, if they are on both sides." } },
-        { code: { ua: "print(\"Їдальня')", en: "print(\"Canteen')" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(\"Їдальня')", en: "print(\"Canteen')" }, reply: { ua: "Знайшли! Початок і кінець мають різні лапки. Виправте останню.", en: "Found it! The start and the end have different quotes. Fix the last one." } },
         { code: { ua: "print(\"П'ята палуба\")", en: "print(\"Diver's locker\")" }, reply: { ua: "Апостроф усередині подвійних лапок не заважає.", en: "An apostrophe inside double quotes does no harm." } },
       ],
       wrong: 2,
-      explanation: { ua: "Текст почався з подвійної лапки, а закінчився одинарною. Python шукає пару й не знаходить.", en: "The text starts with a double quote and ends with a single one. Python looks for the pair and does not find it." },
+      fixed: { ua: "print(\"Склад\")\nprint('Пральня')\nprint(\"Їдальня\")\nprint(\"П'ята палуба\")", en: "print(\"Store\")\nprint('Laundry')\nprint(\"Canteen\")\nprint(\"Diver's locker\")" },
+      expected: { ua: "Склад\nПральня\nЇдальня\nП'ята палуба", en: "Store\nLaundry\nCanteen\nDiver's locker" },
+      explanation: { ua: "Текст почався з подвійної лапки, а закінчився одинарною. Python шукав пару й не знайшов, тому не показав жодного напису.", en: "The text starts with a double quote and ends with a single one. Python looked for the pair, did not find it, and showed no signs at all." },
     },
     hints: [
       { ua: "Дивіться лише на першу й останню лапку кожного рядка.", en: "Look only at the first and the last quote of every line." },
       { ua: "Лапки на краях мають бути однакові.", en: "The quotes on the edges must be the same." },
     ],
     similar: {
-      kind: "bug",
-      prompt: { ua: "Ще одна програма для табло. Де помилка?", en: "One more program for the signs. Where is the mistake?" },
+      kind: "repair",
+      prompt: { ua: "Ще одна програма для табло. Запустіть, знайдіть помилку й виправте.", en: "One more program for the signs. Run it, find the mistake and fix it." },
       lines: [
         { code: { ua: "print('Кухня')", en: "print('Kitchen')" }, reply: { ua: "Лапки парні, рядок працює.", en: "The quotes match, this line works." } },
-        { code: { ua: "print('М'яке світло')", en: "print('Cook's table')" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print('М'яке світло')", en: "print('Cook's table')" }, reply: { ua: "Знайшли! Апостроф закриває текст завчасно. Поставте зовні подвійні лапки.", en: "Found it! The apostrophe ends the text too early. Put double quotes on the outside." } },
         { code: { ua: "print(\"Вихід\")", en: "print(\"Exit\")" }, reply: { ua: "Лапки парні, рядок працює.", en: "The quotes match, this line works." } },
       ],
       wrong: 1,
+      fixed: { ua: "print('Кухня')\nprint(\"М'яке світло\")\nprint(\"Вихід\")", en: "print('Kitchen')\nprint(\"Cook's table\")\nprint(\"Exit\")" },
+      expected: { ua: "Кухня\nМ'яке світло\nВихід", en: "Kitchen\nCook's table\nExit" },
       explanation: { ua: "Апостроф закрив текст завчасно, бо зовні такі самі лапки.", en: "The apostrophe ended the text too early, because the outer quotes are the same sign." },
     },
   },
@@ -162,7 +168,7 @@ export const exercises: Exercise[] = [
     title: { ua: "Що покаже табло?", en: "What will the sign show?" },
     task: {
       kind: "choice",
-      prompt: { ua: "Прочитайте команду й виберіть, що буде на табло.", en: "Read the command and choose what appears on the sign." },
+      prompt: { ua: "Вгадайте, що буде на табло. Тоді команда запуститься, і ви побачите.", en: "Guess what will appear on the sign. Then the command will run and you will see." },
       code: { ua: 'print("Склад\\nНе шуміти")', en: 'print("Store\\nNo noise")' },
       options: [
         {
