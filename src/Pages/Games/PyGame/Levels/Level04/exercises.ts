@@ -2,6 +2,34 @@ import type { Exercise } from "../../types";
 
 export const exercises: Exercise[] = [
   {
+    id: "save",
+    title: { ua: "Збережіть тиск", en: "Save the pressure" },
+    task: {
+      kind: "mount",
+      prompt: { ua: "Зберіть команду за зразком, але для тиску: число 12 має лягти в банку з наліпкою `pressure` (це «тиск»). Дві деталі зайві.", en: "Build a command like the example, but for the pressure: put the number 12 into the jar labelled `pressure`. Two pieces are extra." },
+      pattern: { ua: "depth = 40", en: "depth = 40" },
+      sockets: [{ ua: "наліпка", en: "label" }, { ua: "поклади", en: "put in" }, { ua: "число", en: "number" }],
+      pieces: [{ ua: "pressure", en: "pressure" }, { ua: " = ", en: " = " }, { ua: "12", en: "12" }],
+      extra: [{ ua: "print", en: "print" }, { ua: '"pressure"', en: '"pressure"' }],
+      start: [2, 4, 1, 3, 0],
+      explanation: { ua: "Тепер число 12 не зникне: воно лежить у банці `pressure`.", en: "Now the number 12 will not vanish: it is kept in the jar `pressure`." },
+    },
+    hints: [
+      { ua: "Почніть із назви. Лапки їй не потрібні.", en: "Start with the name. It does not need quotes." },
+      { ua: "Порядок такий: назва, знак `=`, значення.", en: "The order is: name, the `=` sign, value." },
+    ],
+    similar: {
+      kind: "mount",
+      prompt: { ua: "Тепер збережіть глибину: покладіть 40 у банку `depth`.", en: "Now save the depth: put 40 into the jar `depth`." },
+      pattern: { ua: "pressure = 12", en: "pressure = 12" },
+      sockets: [{ ua: "наліпка", en: "label" }, { ua: "поклади", en: "put in" }, { ua: "число", en: "number" }],
+      pieces: [{ ua: "depth", en: "depth" }, { ua: " = ", en: " = " }, { ua: "40", en: "40" }],
+      extra: [{ ua: '"depth"', en: '"depth"' }],
+      start: [3, 2, 0, 1],
+      explanation: { ua: "Форма та сама: назва, `=`, значення.", en: "The same shape: name, `=`, value." },
+    },
+  },
+  {
     id: "jar",
     title: { ua: "З чого складається змінна", en: "The parts of a variable" },
     task: {
@@ -29,30 +57,6 @@ export const exercises: Exercise[] = [
       ],
       start: [1, 2, 0],
       explanation: { ua: "Один рядок зберігає, другий показує.", en: "One line saves, the other shows." },
-    },
-  },
-  {
-    id: "save",
-    title: { ua: "Збережіть тиск", en: "Save the pressure" },
-    task: {
-      kind: "build",
-      prompt: { ua: "Зберіть команду, яка покладе число 12 у змінну `pressure`. Дві деталі зайві.", en: "Build a command that puts the number 12 into the variable `pressure`. Two pieces are extra." },
-      pieces: [{ ua: "pressure", en: "pressure" }, { ua: " = ", en: " = " }, { ua: "12", en: "12" }],
-      extra: [{ ua: "print", en: "print" }, { ua: '"pressure"', en: '"pressure"' }],
-      start: [2, 4, 1, 3, 0],
-      explanation: { ua: "Тепер число 12 не зникне: воно лежить у змінній `pressure`.", en: "Now the number 12 will not vanish: it is kept in the variable `pressure`." },
-    },
-    hints: [
-      { ua: "Почніть із назви. Лапки їй не потрібні.", en: "Start with the name. It does not need quotes." },
-      { ua: "Порядок такий: назва, знак `=`, значення.", en: "The order is: name, the `=` sign, value." },
-    ],
-    similar: {
-      kind: "build",
-      prompt: { ua: "Тепер збережіть глибину: покладіть 40 у змінну `depth`.", en: "Now save the depth: put 40 into the variable `depth`." },
-      pieces: [{ ua: "depth", en: "depth" }, { ua: " = ", en: " = " }, { ua: "40", en: "40" }],
-      extra: [{ ua: '"depth"', en: '"depth"' }],
-      start: [3, 2, 0, 1],
-      explanation: { ua: "Форма та сама: назва, `=`, значення.", en: "The same shape: name, `=`, value." },
     },
   },
   {
@@ -86,7 +90,7 @@ export const exercises: Exercise[] = [
     title: { ua: "Що тепер у банці?", en: "What is in the jar now?" },
     task: {
       kind: "choice",
-      prompt: { ua: "Прочитайте програму згори вниз. Що покаже термінал?", en: "Read the program from top to bottom. What will the terminal show?" },
+      prompt: { ua: "Вгадайте, що покаже екран. Тоді програма запуститься, і ви побачите, що діється в банці.", en: "Guess what the screen will show. Then the program will run and you will see what happens in the jar." },
       code: { ua: "pressure = 12\npressure = 15\nprint(pressure)", en: "pressure = 12\npressure = 15\nprint(pressure)" },
       options: [
         { text: { ua: "12", en: "12" }, reply: { ua: "Число 12 було в банці, але другий рядок поклав туди 15.", en: "The number 12 was in the jar, but the second line put 15 there." } },
@@ -114,30 +118,32 @@ export const exercises: Exercise[] = [
     id: "early",
     title: { ua: "Чому програма зупинилася?", en: "Why did the program stop?" },
     task: {
-      kind: "bug",
-      prompt: { ua: "Один рядок просить те, чого ще немає. Натисніть на нього.", en: "One line asks for something that is not there yet. Tap it." },
-      lines: [
-        { code: { ua: "pressure = 15", en: "pressure = 15" }, reply: { ua: "Цей рядок зберігає тиск. Усе гаразд.", en: "This line saves the pressure. It is fine." } },
-        { code: { ua: "print(pressure)", en: "print(pressure)" }, reply: { ua: "Тиск уже збережено рядком вище, тож його можна показати.", en: "The pressure was saved on the line above, so it can be shown." } },
-        { code: { ua: "print(temperature)", en: "print(temperature)" }, reply: { ua: "Так.", en: "Yes." } },
-        { code: { ua: "temperature = 7", en: "temperature = 7" }, reply: { ua: "Рядок правильний. Але чи не запізно він стоїть?", en: "The line itself is right. But does it come too late?" } },
+      kind: "order",
+      prompt: { ua: "Запустіть програму й подивіться, на якому рядку вона зупиниться. Тоді переставте рядки, щоб вона дійшла до кінця.", en: "Run the program and see which line stops it. Then move the lines so that it gets to the end." },
+      start: [0, 1, 3, 2],
+      items: [
+        { code: { ua: "pressure = 15", en: "pressure = 15" }, early: { ua: "Цей рядок може стояти першим.", en: "This line can come first." }, after: [] },
+        { code: { ua: "print(pressure)", en: "print(pressure)" }, early: { ua: "Програма просить `pressure`, а такої банки ще немає.", en: "The program asks for `pressure`, but there is no such jar yet." }, after: [0] },
+        { code: { ua: "temperature = 7", en: "temperature = 7" }, early: { ua: "Цей рядок можна виконати й раніше.", en: "This line can run earlier." }, after: [] },
+        { code: { ua: "print(temperature)", en: "print(temperature)" }, early: { ua: "Програма просить `temperature`, а такої банки ще немає. Python зупинився саме тут.", en: "The program asks for `temperature`, but there is no such jar yet. This is where Python stopped." }, after: [2] },
       ],
-      wrong: 2,
-      explanation: { ua: "Програма просить `temperature` раніше, ніж створила її. Спершу зберігаємо, потім показуємо.", en: "The program asks for `temperature` before creating it. First save, then show." },
+      explanation: { ua: "Спершу зберігаємо, потім показуємо. Python не заглядає вперед.", en: "First save, then show. Python does not look ahead." },
     },
     hints: [
-      { ua: "Читайте згори вниз і щоразу питайте: чи це вже збережено?", en: "Read from the top and ask each time: has this been saved yet?" },
-      { ua: "Знайдіть `print`, змінна якого з'являється лише нижче.", en: "Find the `print` whose variable appears only further down." },
+      { ua: "Подивіться на полицю: якої банки бракує, коли програма зупиняється?", en: "Look at the shelf: which jar is missing when the program stops?" },
+      { ua: "Рядок `temperature = 7` має стояти вище за `print(temperature)`.", en: "The line `temperature = 7` has to be above `print(temperature)`." },
     ],
     similar: {
-      kind: "bug",
-      prompt: { ua: "Тут інша помилка: у назві не та літера. Який рядок зупинить програму?", en: "A different mistake here: a wrong letter in a name. Which line stops the program?" },
+      kind: "repair",
+      prompt: { ua: "Тут інша помилка: у назві не та літера. Запустіть, знайдіть рядок і виправте.", en: "A different mistake here: a wrong letter in a name. Run it, find the line and fix it." },
       lines: [
         { code: { ua: "depth = 40", en: "depth = 40" }, reply: { ua: "Змінну створено правильно.", en: "The variable is created correctly." } },
-        { code: { ua: "print(depht)", en: "print(depht)" }, reply: { ua: "Так.", en: "Yes." } },
+        { code: { ua: "print(depht)", en: "print(depht)" }, reply: { ua: "Знайшли! На наліпці написано `depth`. Виправте назву.", en: "Found it! The label says `depth`. Fix the name." } },
         { code: { ua: 'print("Готово")', en: 'print("Done")' }, reply: { ua: "Це звичайний текст у лапках. Він працює.", en: "This is plain text in quotes. It works." } },
       ],
       wrong: 1,
+      fixed: { ua: 'depth = 40\nprint(depth)\nprint("Готово")', en: 'depth = 40\nprint(depth)\nprint("Done")' },
+      expected: { ua: "40\nГотово", en: "40\nDone" },
       explanation: { ua: "Для Python `depht` і `depth` — різні назви.", en: "To Python, `depht` and `depth` are different names." },
     },
   },

@@ -2,18 +2,21 @@ import type { LevelContent } from "../../types";
 import PumpScene from "./PumpScene";
 import { exercises } from "./exercises";
 import { lesson } from "./lesson";
+import JarShelf from "./JarShelf";
 import { explore, talks } from "./story";
 
 const content: LevelContent = {
   Scene: PumpScene,
+  Device: JarShelf,
+  slow: true,
   gauge: { ua: "Пам'ять", en: "Memory" },
   steps: [
     { kind: "talk", lines: talks.room },
     { kind: "explore", explore },
     { kind: "talk", lines: talks.jar },
-    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[0] },
-    { kind: "talk", lines: talks.saveIt },
+    { kind: "talk", lines: talks.saved },
+    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[1] },
     { kind: "talk", lines: talks.word },
     { kind: "lesson", part: lesson[1] },

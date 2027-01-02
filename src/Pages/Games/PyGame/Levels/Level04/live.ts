@@ -43,8 +43,8 @@ const make: MakeLive = (picture) => {
   return {
     view,
     update({ solved, done }, { clock, sinceSolved, sinceDone }) {
-      const kept = [solved > 1, solved > 2, done];
-      const fresh = done ? 2 : solved === 2 ? 0 : solved === 3 ? 1 : -1;
+      const kept = [solved > 0, solved > 2, done];
+      const fresh = done ? 2 : solved === 1 ? 0 : solved === 3 ? 1 : -1;
       const since = done ? sinceDone : sinceSolved;
       water.update(clock, 0.24);
       fish.update(clock);

@@ -5,8 +5,8 @@ export const lesson: LessonPart[] = [
     title: { ua: "🍯 Банка з наліпкою", en: "🍯 A jar with a label" },
     body: [
       {
-        ua: "**Змінна** — це місце в пам'яті, у якого є назва. Як банка: на наліпці назва, всередині значення.",
-        en: "A **variable** is a place in memory with a name. It is like a jar: the name is on the label, the value is inside.",
+        ua: "Ви щойно зробили **змінну**. Це місце в пам'яті, у якого є назва. Як банка: на наліпці назва, всередині значення.",
+        en: "You have just made a **variable**. It is a place in memory with a name. It is like a jar: the name is on the label, the value is inside.",
       },
       {
         ua: "Запустіть код. Потім змініть 40 на інше число й запустіть ще раз.",
@@ -32,7 +32,7 @@ export const lesson: LessonPart[] = [
         en: "In quotes it is just text, and Python shows it letter by letter. Without quotes it is the name of a variable, and Python shows what is **inside**.",
       },
       {
-        ua: "Запустіть код і порівняйте два рядки в терміналі.",
+        ua: "Запустіть код і порівняйте два рядки на екрані.",
         en: "Run the code and compare the two lines in the terminal.",
       },
     ],
@@ -46,8 +46,8 @@ export const lesson: LessonPart[] = [
         en: "A jar holds only **one** value. Put in a new one and the old one is gone.",
       },
       {
-        ua: "Запустіть код: та сама команда `print(depth)` покаже різні числа.",
-        en: "Run the code: the same command `print(depth)` shows different numbers.",
+        ua: "Запустіть код: та сама команда `print(depth)` покаже різні числа. Стежте за банкою: старе число випаде.",
+        en: "Run the code: the same command `print(depth)` shows different numbers. Watch the jar: the old number drops out.",
       },
     ],
     code: { ua: "depth = 40\nprint(depth)\ndepth = 55\nprint(depth)", en: "depth = 40\nprint(depth)\ndepth = 55\nprint(depth)" },

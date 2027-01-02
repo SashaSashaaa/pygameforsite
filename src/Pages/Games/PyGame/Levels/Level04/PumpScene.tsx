@@ -14,7 +14,7 @@ export default function PumpScene({ solved, done }: SceneProps) {
   const { say } = useGame();
   useSceneSounds({ loop: "station", often: "steam", solved, onSolved: [{ sound: "current", after: 350 }], done });
   const gauges = [
-    { x: 618, kept: solved > 1, word: done ? "15" : "12", angle: done ? 38 : 8 },
+    { x: 618, kept: solved > 0, word: done ? "15" : "12", angle: done ? 38 : 8 },
     { x: 711, kept: solved > 2, word: "7", angle: -38 },
     { x: 805, kept: done, word: say(room), angle: 0 },
   ];

@@ -1,0 +1,34 @@
+.jars { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 16px; padding: 16px; border: 2px solid var(--brass); border-radius: 14px; background: #0b2b31 45% 40% / 220% auto; box-shadow: inset 0 0 0 200px rgb(5 28 34 / 0.62); }
+.jars-shelf { display: flex; align-items: end; justify-content: space-evenly; gap: 8px; min-height: 158px; padding-bottom: 8px; border-bottom: 9px solid #8a6434; border-radius: 0 0 5px 5px; }
+.jars-empty { align-self: center; color: var(--mist); }
+
+.jar { display: grid; flex: 0 1 112px; justify-items: center; min-width: 0; animation: jar-in 420ms var(--ease-out) backwards; }
+.jar-lid { width: 62%; height: 12px; border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg, #6d5530, #d1a35c 45%, #6d5530); }
+.jar-glass { position: relative; display: grid; place-items: center; width: 100%; height: 82px; overflow: hidden; border: 3px solid rgb(190 236 236 / 0.75); border-radius: 16px 16px 12px 12px; background: linear-gradient(100deg, rgb(190 236 236 / 0.28), rgb(190 236 236 / 0.06) 32%, rgb(190 236 236 / 0.14)); }
+.jar-glass > * { grid-area: 1 / 1; color: #ffdc9f; font: 700 1.7rem var(--code); text-decoration: none; }
+.jar-glass .jar-long { padding: 0 4px; font-size: 0.95rem; text-align: center; overflow-wrap: anywhere; }
+.jar-glass b { animation: jar-drop 520ms var(--ease-out) backwards; }
+.jar-glass s { opacity: 0; animation: jar-leave 420ms ease-in; }
+.jar code { max-width: 100%; margin-top: 6px; padding: 3px 7px; border-radius: 4px; background: #f0e2c2; color: #2b1a08; font-size: 0.84rem; font-weight: 600; overflow-wrap: anywhere; text-align: center; }
+
+.jars-screen { display: grid; align-content: center; gap: 2px; min-height: 130px; padding: 12px; border: 3px solid #6d5530; border-radius: 14px; background: radial-gradient(rgb(106 56 8 / calc(0.1 + var(--power) * 0.9)), #170b02 90%) #170b02; color: #ffc36b; text-align: center; }
+.jars-screen p { font: 600 1.25rem/1.35 var(--code); overflow-wrap: anywhere; animation: line-in 240ms var(--ease-out); }
+.jars-screen .jars-note { color: #d9b88a; font: 500 0.95rem/1.4 var(--body); }
+.jars-failed { border-color: #c4523f; animation: nudge 360ms var(--ease-out); }
+.jars-failed .jars-note { color: #ffa394; }
+
+@keyframes jar-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes jar-drop { from { opacity: 0; transform: translateY(-64px); } }
+@keyframes jar-leave { from { opacity: 1; } to { opacity: 0; transform: translateY(54px) rotate(24deg); } }
+
+@media (max-width: 640px) {
+  .jars { grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; padding: 10px; }
+  .jars-shelf { min-height: 128px; gap: 4px; }
+  .jar-glass { height: 62px; border-width: 2px; }
+  .jar-glass > * { font-size: 1.3rem; }
+  .jar-glass .jar-long { font-size: 0.72rem; }
+  .jar code { padding: 2px 3px; font-size: 0.62rem; }
+  .jars-screen { min-height: 108px; padding: 6px; }
+  .jars-screen p { font-size: 1rem; }
+  .jars-screen .jars-note { font-size: 0.85rem; }
+}

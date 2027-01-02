@@ -35,17 +35,24 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "У Python є така сама банка. Вона називається **змінна**.",
-        en: "Python has a jar just like that. It is called a **variable**.",
+        ua: "У Python є такі самі банки. Датчик показав тиск: 12. Поклади це число в банку, і пульт його не забуде.",
+        en: "Python has jars just like that. The sensor shows the pressure: 12. Put that number in a jar, and the console will not forget it.",
       },
     },
   ],
-  saveIt: [
+  saved: [
+    {
+      speaker: "mia",
+      text: {
+        ua: "Лежить! Стрілка стала на 12 і не падає.",
+        en: "It is in there! The needle went to 12 and stays put.",
+      },
+    },
     {
       speaker: "zakhar",
       text: {
-        ua: "Бачиш, нічого складного. Тепер збережи тиск. Датчик показав 12.",
-        en: "See, nothing hard. Now save the pressure. The sensor showed 12.",
+        ua: "Бачиш, нічого складного. Програмісти звуть таку банку **змінна**.",
+        en: "See, nothing hard. Programmers call a jar like that a **variable**.",
       },
     },
   ],
@@ -60,8 +67,8 @@ export const talks = {
     {
       speaker: "mia",
       text: {
-        ua: "Перша шкала тримає! А замість температури чомусь слово.",
-        en: "The first gauge holds! But for the temperature it shows a word.",
+        ua: "Тиск пульт пам'ятає. А замість температури чомусь слово.",
+        en: "The console remembers the pressure. But for the temperature it shows a word.",
       },
     },
   ],
