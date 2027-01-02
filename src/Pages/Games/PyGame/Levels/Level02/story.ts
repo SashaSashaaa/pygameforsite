@@ -19,8 +19,8 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "Дуже. Python виконує рядки **згори вниз**, по одному. Спробуй на простому прикладі, і термінал відчинить **зовнішні двері**.",
-        en: "A lot. Python runs lines **from top to bottom**, one at a time. Try a simple example, and the terminal will open the **outer door**.",
+        ua: "Дуже. Ось **схема** шлюзу: спершу проганяй програму на ній, там нічого не зламаєш. Склади, як «[[Світляку]]» заплисти всередину.",
+        en: "A lot. Here is a **model** of the airlock: try your program on it first, you cannot break anything there. Work out how the [[Svitliak]] gets inside.",
       },
     },
   ],
@@ -28,8 +28,8 @@ export const talks = {
     {
       speaker: "terminal",
       text: {
-        ua: "Порядок зрозуміло. Відчиняю зовнішні двері.",
-        en: "Order understood. Opening the outer door.",
+        ua: "Порядок правильний. Відчиняю зовнішній люк.",
+        en: "The order is right. Opening the outer hatch.",
       },
     },
     {
@@ -90,8 +90,8 @@ export const talks = {
     {
       speaker: "zakhar",
       text: {
-        ua: "Молодець, що спитала. Якщо тут побував !!вірус!!, рядки могли помінятися місцями.",
-        en: "Good thing you asked. If a !!virus!! has been here, the lines may have been swapped around.",
+        ua: "Молодець, що спитала. Якщо тут побував !!вірус!!, рядки могли помінятися місцями. Прожени її на схемі.",
+        en: "Good thing you asked. If a !!virus!! has been here, the lines may have been swapped around. Run it on the model.",
       },
     },
   ],

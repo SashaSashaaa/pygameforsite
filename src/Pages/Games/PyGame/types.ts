@@ -27,6 +27,7 @@ export type ChoiceTask = TaskBase & {
   kind: "choice";
   code?: Localized;
   screens?: boolean;
+  runs?: boolean;
   options: { text: Localized; correct?: boolean; reply: Localized }[];
 };
 
@@ -107,7 +108,9 @@ export type LevelMeta = {
 
 export type SceneProps = { solved: number; done: boolean; arrived: boolean; place: number };
 
-export type DeviceState = { power: number; lines: string[]; failed: boolean; turn: number };
+export type DeviceState = { power: number; lines: string[]; failed: boolean; turn: number; place: number; jars: Record<string, string>; before: Record<string, string> };
+
+export type DeviceSetup = { View?: ComponentType<DeviceState>; slow?: boolean; place: number };
 
 export type Explore = { focus?: number; dark?: boolean; spots: { x: number; y: number; icon: string; name: Localized; text: Localized }[] };
 
@@ -121,6 +124,7 @@ export type LevelStep =
 export type LevelContent = {
   Scene: ComponentType<SceneProps>;
   Device?: ComponentType<DeviceState>;
+  slow?: boolean;
   gauge: Localized;
   steps: LevelStep[];
 };

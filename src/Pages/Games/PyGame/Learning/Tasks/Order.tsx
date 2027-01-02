@@ -5,12 +5,18 @@ import RichText from "../../UI/RichText";
 import { playSound } from "../../UI/sound";
 import { useCalm } from "../../UI/useCalm";
 import CodeView from "../CodeView";
+import { useDevice } from "../DeviceFrame";
+import RunButton from "../RunButton";
+import { useProgram } from "../useProgram";
 
 type Props = { task: OrderTask; onSolved: () => void };
 
 export default function Order({ task, onSolved }: Props) {
   const { ui, say } = useGame();
   const calm = useCalm();
+  const device = useDevice();
+  const { status, running, run, at, onHurry } = useProgram();
+  const live = device?.slow && status !== "failed";
   const [order, setOrder] = useState(task.start);
   const [wrong, setWrong] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
@@ -36,6 +42,7 @@ export default function Order({ task, onSolved }: Props) {
     [next[from], next[to]] = [next[to], next[from]];
     setOrder(next);
     setWrong(null);
+    device?.show({ lines: [], failed: false, jars: {} }, true);
   }
 
   function check() {
@@ -52,6 +59,11 @@ export default function Order({ task, onSolved }: Props) {
     }
   }
 
+  function start() {
+    setWrong(null);
+    void run(order.map((item) => say(task.items[item].code)).join("\n"), check);
+  }
+
   return (
     <>
       <ol className={solved ? "order order-solved" : "order"} aria-label={ui("orderLabel")}>
@@ -62,7 +74,7 @@ export default function Order({ task, onSolved }: Props) {
               if (row) rows.current.set(item, row);
               else rows.current.delete(item);
             }}
-            className={wrong === item ? "order-wrong" : ""}
+            className={at?.line === index ? "order-now" : wrong === item ? "order-wrong" : ""}
             style={{ animationDelay: `${index * 160}ms` }}
           >
             <b>{index + 1}</b>
@@ -71,10 +83,10 @@ export default function Order({ task, onSolved }: Props) {
             </pre>
             {!solved && (
               <span>
-                <button type="button" disabled={index === 0} aria-label={`${ui("moveUp")}: ${say(task.items[item].code)}`} onClick={() => move(index, index - 1)}>
+                <button type="button" disabled={running || index === 0} aria-label={`${ui("moveUp")}: ${say(task.items[item].code)}`} onClick={() => move(index, index - 1)}>
                   ▲
                 </button>
-                <button type="button" disabled={index === order.length - 1} aria-label={`${ui("moveDown")}: ${say(task.items[item].code)}`} onClick={() => move(index, index + 1)}>
+                <button type="button" disabled={running || index === order.length - 1} aria-label={`${ui("moveDown")}: ${say(task.items[item].code)}`} onClick={() => move(index, index + 1)}>
                   ▼
                 </button>
               </span>
@@ -85,7 +97,8 @@ export default function Order({ task, onSolved }: Props) {
       <p className="feedback" role="status">
         {wrong !== null && <RichText value={say(task.items[wrong].early)} />}
       </p>
-      {!solved && (
+      {!solved && live && <RunButton running={running} onHurry={onHurry} onRun={start} />}
+      {!solved && !live && (
         <button type="button" className="button button-main" onClick={check}>
           {ui("check")}
         </button>

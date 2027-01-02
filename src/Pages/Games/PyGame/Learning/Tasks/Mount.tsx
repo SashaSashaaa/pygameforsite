@@ -11,7 +11,7 @@ type Props = { task: MountTask; onSolved: () => void };
 
 export default function Mount({ task, onSolved }: Props) {
   const { ui, say } = useGame();
-  const show = useDevice();
+  const device = useDevice();
   const { running, run } = useProgram();
   const [placed, setPlaced] = useState<number[]>([]);
   const [wrong, setWrong] = useState<{ piece: number; turn: number } | null>(null);
@@ -28,7 +28,7 @@ export default function Mount({ task, onSolved }: Props) {
     setPlaced([...placed, piece]);
     setWrong(null);
     playSound("fit");
-    show?.({ power: (placed.length + 1) / task.pieces.length });
+    device?.show({ power: (placed.length + 1) / task.pieces.length });
   }
 
   return (

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
-import type { ComponentType } from "react";
-import type { DeviceState, Exercise, LevelMeta, Localized, Task } from "../types";
+import type { DeviceSetup, Exercise, LevelMeta, Localized, Task } from "../types";
 import CommandList from "../UI/CommandList";
 import RichText from "../UI/RichText";
 import { playSound } from "../UI/sound";
@@ -21,9 +20,9 @@ function solutionOf(task: Task, say: (value: Localized) => string) {
   return right ? say(right.text) : "";
 }
 
-type Props = { exercise: Exercise; Device?: ComponentType<DeviceState>; guide: LevelMeta[]; nextLabel: string; onSolved: () => void; onNext: () => void };
+type Props = { exercise: Exercise; device: DeviceSetup; guide: LevelMeta[]; nextLabel: string; onSolved: () => void; onNext: () => void };
 
-export default function ExerciseView({ exercise, Device, guide, nextLabel, onSolved, onNext }: Props) {
+export default function ExerciseView({ exercise, device, guide, nextLabel, onSolved, onNext }: Props) {
   const { game, ui, say, changeSettings } = useGame();
   const [hintCount, setHintCount] = useState(0);
   const [solutionShown, setSolutionShown] = useState(false);
@@ -98,7 +97,7 @@ export default function ExerciseView({ exercise, Device, guide, nextLabel, onSol
       </section>
       <section className="workspace-work">
         {(!solutionShown || similar) && (
-          <DeviceFrame key={`${similar}-${language}`} Device={Device} asleep={task.kind === "mount"}>
+          <DeviceFrame key={`${similar}-${language}`} device={device} asleep={task.kind === "mount"}>
             <TaskView task={task} onSolved={solve} />
           </DeviceFrame>
         )}

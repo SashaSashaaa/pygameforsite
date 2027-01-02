@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { useGame } from "../State/GameContext";
-import CodeView from "./CodeView";
+import CodeRows from "./CodeRows";
 import { useDevice } from "./DeviceFrame";
 import ProblemNote from "./ProblemNote";
 import type { PythonResult } from "./pythonRunner";
@@ -15,7 +15,7 @@ type Props = { starter: string; onResult?: (result: PythonResult, code: string) 
 export default function CodeConsole({ starter, onResult, onEdit, children }: Props) {
   const { ui } = useGame();
   const device = useDevice();
-  const { status, running, run } = useProgram();
+  const { status, running, run, at, onHurry } = useProgram();
   const [code, setCode] = useState(starter);
   const [result, setResult] = useState<PythonResult | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -26,15 +26,17 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
     onEdit?.();
   }
 
-  const start = () =>
+  function start() {
+    if (window.matchMedia("(pointer: coarse)").matches) field.current?.blur();
     void run(code, (next) => {
       setResult(next);
       onResult?.(next, code);
     });
+  }
 
   function insert(symbol: string) {
     const area = field.current;
-    if (!area) return;
+    if (!area || running) return;
     const { selectionStart, selectionEnd } = area;
     edit(code.slice(0, selectionStart) + symbol + code.slice(selectionEnd));
     requestAnimationFrame(() => {
@@ -47,12 +49,13 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
     <div className="console">
       <div className="console-editor">
         <pre aria-hidden="true">
-          <CodeView code={`${code}\n`} />
+          <CodeRows code={code} at={at} />
         </pre>
         <textarea
           ref={field}
           aria-label={ui("editor")}
           value={code}
+          readOnly={running}
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
@@ -79,8 +82,8 @@ export default function CodeConsole({ starter, onResult, onEdit, children }: Pro
         ))}
       </div>
       <div className="row console-actions">
-        <RunButton running={running} onRun={start} />
-        {code !== starter && starter && (
+        <RunButton running={running} onRun={start} onHurry={onHurry} />
+        {!running && code !== starter && starter && (
           <button type="button" className="button button-quiet" onClick={() => edit(starter)}>
             {ui("restoreCode")}
           </button>

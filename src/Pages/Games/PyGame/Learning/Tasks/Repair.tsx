@@ -16,7 +16,7 @@ const bubbles = [8, 22, 35, 51, 66, 82, 93];
 
 export default function Repair({ task, onSolved }: Props) {
   const { ui, say } = useGame();
-  const { running, run } = useProgram();
+  const { running, run, at, onHurry } = useProgram();
   const [broken, setBroken] = useState<PythonResult | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const code = task.lines.map((line) => say(line.code)).join("\n");
@@ -38,7 +38,7 @@ export default function Repair({ task, onSolved }: Props) {
     <>
       <ol className="bug" aria-label={ui("bugLabel")}>
         {task.lines.map((line, index) => (
-          <li key={index} className={picked !== null && index === task.wrong ? "leak" : undefined}>
+          <li key={index} className={at?.line === index ? "bug-now" : picked !== null && index === task.wrong ? "leak" : undefined}>
             <button
               type="button"
               className={picked === index ? "option-wrong" : ""}
@@ -57,7 +57,7 @@ export default function Repair({ task, onSolved }: Props) {
           </li>
         ))}
       </ol>
-      {!broken && <RunButton running={running} onRun={() => void run(code, (result) => { setBroken(result); playSound("wrong"); })} />}
+      {!broken && <RunButton running={running} onHurry={onHurry} onRun={() => void run(code, (result) => { setBroken(result); playSound("wrong"); })} />}
       {broken && (
         <>
           <p className="repair-ask">{ui("repairAsk")}</p>

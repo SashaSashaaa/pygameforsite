@@ -1,14 +1,13 @@
-import type { ComponentType } from "react";
 import { useEffect, useRef } from "react";
 import { useGame } from "../State/GameContext";
-import type { DeviceState, LessonPart } from "../types";
+import type { DeviceSetup, LessonPart } from "../types";
 import RichText from "../UI/RichText";
 import CodeConsole from "./CodeConsole";
 import DeviceFrame from "./DeviceFrame";
 
-type Props = { part: LessonPart; Device?: ComponentType<DeviceState>; toPractice: boolean; onBack?: () => void; onNext: () => void };
+type Props = { part: LessonPart; device: DeviceSetup; toPractice: boolean; onBack?: () => void; onNext: () => void };
 
-export default function LessonView({ part, Device, toPractice, onBack, onNext }: Props) {
+export default function LessonView({ part, device, toPractice, onBack, onNext }: Props) {
   const { game, ui, say } = useGame();
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -42,7 +41,7 @@ export default function LessonView({ part, Device, toPractice, onBack, onNext }:
         )}
       </section>
       <section className="workspace-work">
-        <DeviceFrame key={game.settings.language} Device={Device}>
+        <DeviceFrame key={game.settings.language} device={device}>
           <CodeConsole starter={say(part.code)} />
         </DeviceFrame>
         <div className="row workspace-next">

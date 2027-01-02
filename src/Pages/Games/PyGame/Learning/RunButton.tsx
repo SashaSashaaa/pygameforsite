@@ -1,7 +1,7 @@
 import { useGame } from "../State/GameContext";
 import { startPython, usePythonStatus } from "./pythonRunner";
 
-export default function RunButton({ running, onRun }: { running: boolean; onRun: () => void }) {
+export default function RunButton({ running, onRun, onHurry }: { running: boolean; onRun: () => void; onHurry?: () => void }) {
   const { ui } = useGame();
   const status = usePythonStatus();
 
@@ -9,6 +9,12 @@ export default function RunButton({ running, onRun }: { running: boolean; onRun:
     return (
       <button type="button" className="button button-main" onClick={startPython}>
         {ui("retry")}
+      </button>
+    );
+  if (onHurry)
+    return (
+      <button type="button" className="button button-quiet" onClick={onHurry}>
+        {ui("showAll")}
       </button>
     );
   return (

@@ -5,12 +5,12 @@ export const lesson: LessonPart[] = [
     title: { ua: "⬇️ Згори вниз", en: "⬇️ From top to bottom" },
     body: [
       {
-        ua: "У програмі може бути багато команд, кожна з нового рядка. Python виконує перший рядок, потім другий, потім третій.",
-        en: "A program can have many commands, each on its own line. Python runs the first line, then the second, then the third.",
+        ua: "Ви вже склали програму: кілька команд, кожна з нового рядка. Python виконує перший рядок, потім другий, потім третій.",
+        en: "You have already put a program together: several commands, each on its own line. Python runs the first line, then the second, then the third.",
       },
       {
-        ua: "Запустіть код і стежте за терміналом. Потім поміняйте рядки місцями й подивіться, що зміниться.",
-        en: "Run the code and watch the terminal. Then swap the lines and see what changes.",
+        ua: "Запустіть код і стежте: підсвічується рядок, який Python виконує зараз. Потім поміняйте рядки місцями й подивіться, що стане з водою.",
+        en: "Run the code and watch: the line Python is running now lights up. Then swap the lines and see what happens to the water.",
       },
     ],
     note: {
@@ -18,8 +18,8 @@ export const lesson: LessonPart[] = [
       en: "Swap the lines and the result changes. Python does not guess what you meant.",
     },
     code: {
-      ua: 'print("Три")\nprint("Два")\nprint("Один")',
-      en: 'print("Three")\nprint("Two")\nprint("One")',
+      ua: 'print("Зачинити люк")\nprint("Відкачати воду")',
+      en: 'print("Close the hatch")\nprint("Pump out the water")',
     },
   },
   {
@@ -30,13 +30,13 @@ export const lesson: LessonPart[] = [
         en: "Python skips everything after a `#` sign. Put it before a command, and the command stays in the code but does not run.",
       },
       {
-        ua: "Запустіть код: сирена мовчить. Потім приберіть `#` і запустіть ще раз.",
-        en: "Run the code: the siren is silent. Then remove the `#` and run it again.",
+        ua: "Запустіть код: рядок із сиреною пропущено, і вона мовчить. Потім приберіть `#` і запустіть ще раз.",
+        en: "Run the code: the siren line is skipped, and it stays silent. Then remove the `#` and run it again.",
       },
     ],
     code: {
-      ua: 'print("Насос працює")\n# print("СИРЕНА!")\nprint("Тиск у нормі")',
-      en: 'print("Pump is running")\n# print("SIREN!")\nprint("Pressure is normal")',
+      ua: 'print("Зачинити люк")\n# print("СИРЕНА!")\nprint("Увімкнути лампу")',
+      en: 'print("Close the hatch")\n# print("SIREN!")\nprint("Turn on the lamp")',
     },
   },
   {
@@ -52,8 +52,8 @@ export const lesson: LessonPart[] = [
       },
     ],
     code: {
-      ua: '# Попереджаємо «Чайку»\nprint("Заходжу в шлюз")',
-      en: '# Warn Chaika\nprint("Entering the airlock")',
+      ua: '# Щоб море не текло\nprint("Зачинити люк")',
+      en: '# To keep the sea out\nprint("Close the hatch")',
     },
   },
 ];

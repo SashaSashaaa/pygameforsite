@@ -105,6 +105,8 @@ export const text = {
   previous: { ua: "Назад", en: "Back" },
   editor: { ua: "Код Python", en: "Python code" },
   run: { ua: "Запустити", en: "Run" },
+  showAll: { ua: "Показати все одразу", en: "Show it all now" },
+  skippedLine: { ua: "пропущено", en: "skipped" },
   running: { ua: "Виконую…", en: "Running…" },
   loadingPython: { ua: "Python завантажується…", en: "Python is loading…" },
   pythonFailed: { ua: "Python не завантажився. Перевірте інтернет.", en: "Python did not load. Check your connection." },

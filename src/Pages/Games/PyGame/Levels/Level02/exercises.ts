@@ -2,52 +2,43 @@ import type { Exercise } from "../../types";
 
 export const exercises: Exercise[] = [
   {
-    id: "read",
-    title: { ua: "Що буде останнім?", en: "What comes last?" },
+    id: "enter",
+    title: { ua: "Як заплисти в шлюз?", en: "How do you get into the airlock?" },
     task: {
-      kind: "choice",
-      prompt: { ua: "Прочитайте програму згори вниз. Що термінал покаже **останнім**?", en: "Read the program from top to bottom. What will the terminal show **last**?" },
-      code: {
-        ua: 'print("Увімкнути мотор")\nprint("Увімкнути прожектор")\nprint("Заплисти в шлюз")',
-        en: 'print("Start the motor")\nprint("Turn on the headlight")\nprint("Enter the airlock")',
+      kind: "order",
+      prompt: {
+        ua: "Розставте команди й запустіть. Схема виконає їх по одній, і ви побачите, що вийде. Правильних порядків тут два.",
+        en: "Arrange the commands and run them. The model carries them out one by one, so you can see what happens. Two different orders work here.",
       },
-      options: [
-        {
-          text: { ua: "Увімкнути мотор", en: "Start the motor" },
-          reply: { ua: "Це перший рядок, тому він з'явиться першим.", en: "This is the first line, so it appears first." },
-        },
-        {
-          text: { ua: "Заплисти в шлюз", en: "Enter the airlock" },
-          correct: true,
-          reply: { ua: "Так.", en: "Yes." },
-        },
-        {
-          text: { ua: "Усе з'явиться одночасно", en: "Everything appears at once" },
-          reply: { ua: "Python не виконує все одразу. Він бере рядок за рядком.", en: "Python does not run everything at once. It takes one line after another." },
-        },
+      start: [2, 0, 1],
+      items: [
+        { code: { ua: 'print("Відчинити люк")', en: 'print("Open the hatch")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Увімкнути прожектор")', en: 'print("Turn on the headlight")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Заплисти в шлюз")', en: 'print("Enter the airlock")' }, early: { ua: "«Світляк» рушив зарано. Подивіться на схемі, що йому завадило.", en: "The Svitliak set off too early. Look at the model to see what stopped it." }, after: [0, 1] },
       ],
-      explanation: { ua: "Нижній рядок виконується останнім.", en: "The bottom line runs last." },
+      explanation: {
+        ua: "Схема взяла верхню команду, потім наступну. Люк і прожектор мають спрацювати до того, як «Світляк» рушить.",
+        en: "The model took the top command, then the next one. The hatch and the headlight have to work before the Svitliak sets off.",
+      },
     },
     hints: [
-      { ua: "Ведіть пальцем по рядках згори вниз.", en: "Move your finger down the lines from the top." },
-      { ua: "Останнім виконується рядок, під яким уже нічого немає.", en: "The last line to run is the one with nothing below it." },
+      { ua: "Запустіть як є й подивіться, на якій команді щось піде не так.", en: "Run it as it is and watch which command goes wrong." },
+      { ua: "«Світляк» має рушити останнім.", en: "The Svitliak should set off last." },
     ],
     similar: {
-      kind: "choice",
-      prompt: { ua: "А що ця програма покаже **першим**?", en: "And what will this program show **first**?" },
-      code: { ua: 'print("Два")\nprint("Один")', en: 'print("Two")\nprint("One")' },
-      options: [
-        {
-          text: { ua: "Один", en: "One" },
-          reply: { ua: "Python не рахує за нас. Він дивиться лише на порядок рядків.", en: "Python does not count for us. It only looks at the order of the lines." },
-        },
-        {
-          text: { ua: "Два", en: "Two" },
-          correct: true,
-          reply: { ua: "Так.", en: "Yes." },
-        },
+      kind: "order",
+      prompt: {
+        ua: "Тепер «Світляк» має запливти, а люк за ним зачинитися.",
+        en: "Now the Svitliak has to get in, and the hatch has to close behind it.",
+      },
+      start: [3, 2, 0, 1],
+      items: [
+        { code: { ua: 'print("Відчинити люк")', en: 'print("Open the hatch")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Увімкнути прожектор")', en: 'print("Turn on the headlight")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Заплисти в шлюз")', en: 'print("Enter the airlock")' }, early: { ua: "«Світляк» рушив зарано. Подивіться на схемі, що йому завадило.", en: "The Svitliak set off too early. Look at the model to see what stopped it." }, after: [0, 1] },
+        { code: { ua: 'print("Зачинити люк")', en: 'print("Close the hatch")' }, early: { ua: "Люк зачинився зарано, і «Світляк» лишився зовні.", en: "The hatch closed too early and the Svitliak was left outside." }, after: [0, 1, 2] },
       ],
-      explanation: { ua: "Верхній рядок завжди перший, що б у ньому не було.", en: "The top line is always first, whatever it says." },
+      explanation: { ua: "Люк зачиняють останнім, коли «Світляк» уже всередині.", en: "The hatch closes last, when the Svitliak is already inside." },
     },
   },
   {
@@ -56,8 +47,8 @@ export const exercises: Exercise[] = [
     task: {
       kind: "order",
       prompt: {
-        ua: "Розставте команди так, щоб вода не потрапила на станцію. Кнопки зі стрілками рухають рядок.",
-        en: "Arrange the commands so that no water gets into the station. The arrow buttons move a line.",
+        ua: "Розставте команди так, щоб вода не потрапила на станцію, і запустіть. Помилилися — подивіться, де вода, і переставте.",
+        en: "Arrange the commands so that no water gets into the station, then run them. If it goes wrong, see where the water is and rearrange.",
       },
       start: [3, 1, 0, 2],
       items: [
@@ -99,62 +90,48 @@ export const exercises: Exercise[] = [
     similar: {
       kind: "order",
       prompt: {
-        ua: "Мія збирається. Поставте команди так, щоб нічого не забути. Правильних варіантів кілька.",
-        en: "Mia is getting ready. Put the commands in order so nothing is left behind. There is more than one right answer.",
+        ua: "Відкачайте воду ще раз і ввімкніть у камері лампу. Правильних порядків тут кілька.",
+        en: "Pump out the water again and turn on the lamp in the chamber. Several orders work here.",
       },
       start: [2, 0, 1],
       items: [
-        {
-          code: { ua: 'print("Взяти ключ")', en: 'print("Take the key")' },
-          early: { ua: "Цю команду можна виконати будь-коли до виходу.", en: "This command can run any time before leaving." },
-          after: [],
-        },
-        {
-          code: { ua: 'print("Взяти ліхтар")', en: 'print("Take the torch")' },
-          early: { ua: "Цю команду можна виконати будь-коли до виходу.", en: "This command can run any time before leaving." },
-          after: [],
-        },
-        {
-          code: { ua: 'print("Вийти з батискафа")', en: 'print("Leave the bathyscaphe")' },
-          early: { ua: "Мія вийшла зарано: ключ або ліхтар лишився всередині.", en: "Mia left too early: the key or the torch is still inside." },
-          after: [0, 1],
-        },
+        { code: { ua: 'print("Увімкнути лампу")', en: 'print("Turn on the lamp")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Зачинити люк")', en: 'print("Close the hatch")' }, early: { ua: "Цю команду можна виконати й раніше, й пізніше.", en: "This command can run earlier or later." }, after: [] },
+        { code: { ua: 'print("Відкачати воду")', en: 'print("Pump out the water")' }, early: { ua: "Насос запущено зарано: люк ще відчинений.", en: "The pump started too early: the hatch is still open." }, after: [1] },
       ],
       explanation: {
-        ua: "Ключ і ліхтар можна взяти в будь-якому порядку. Важливо лише, щоб обидва були до виходу.",
-        en: "The key and the torch can go in either order. They just both have to come before leaving.",
+        ua: "Лампа ні від чого не залежить, тому її місце не важливе. А насос має чекати на люк.",
+        en: "The lamp does not depend on anything, so its place does not matter. But the pump has to wait for the hatch.",
       },
     },
   },
   {
     id: "danger",
-    title: { ua: "Знайдіть небезпечний рядок", en: "Find the dangerous line" },
+    title: { ua: "Вгадайте, що станеться", en: "Guess what will happen" },
     task: {
-      kind: "bug",
-      prompt: { ua: "Хтось переплутав порядок, і станцію затопить. Натисніть на рядок, який стоїть зарано.", en: "Someone mixed up the order and the station will flood. Tap the line that comes too early." },
-      lines: [
-        { code: { ua: "print(\"Зачинити люк\")", en: "print(\"Close the hatch\")" }, reply: { ua: "Люк справді зачиняють першим. Тут усе гаразд.", en: "The hatch does close first. This line is fine." } },
-        { code: { ua: "print(\"Відчинити двері\")", en: "print(\"Open the door\")" }, reply: { ua: "Так.", en: "Yes." } },
-        { code: { ua: "print(\"Відкачати воду\")", en: "print(\"Pump out the water\")" }, reply: { ua: "Насос потрібен. А що сталося ще до нього?", en: "The pump is needed. But what happened before it?" } },
-        { code: { ua: "print(\"Вирівняти тиск\")", en: "print(\"Balance the pressure\")" }, reply: { ua: "Тиск вирівнюють після насоса, тож цей рядок на місці.", en: "The pressure is balanced after the pump, so this line is in place." } },
+      kind: "choice",
+      prompt: { ua: "Ось стара програма. Прочитайте її та виберіть, чим усе закінчиться. Тоді схема її виконає.", en: "Here is the old program. Read it and choose how it will end. Then the model will run it." },
+      code: { ua: 'print("Зачинити люк")\nprint("Відчинити двері")\nprint("Відкачати воду")\nprint("Вирівняти тиск")', en: 'print("Close the hatch")\nprint("Open the door")\nprint("Pump out the water")\nprint("Balance the pressure")' },
+      options: [
+        { text: { ua: "Вода піде геть, і двері відчиняться", en: "The water drains and the door opens" }, reply: { ua: "Порахуйте рядки: двері відчинилися ще до насоса.", en: "Count the lines: the door opened before the pump started." } },
+        { text: { ua: "Вода потече на станцію", en: "Water will run into the station" }, correct: true, reply: { ua: "Так.", en: "Yes." } },
+        { text: { ua: "Нічого: Python помітить небезпеку й зупиниться", en: "Nothing: Python will notice the danger and stop" }, reply: { ua: "Ні, програма дійшла до кінця. Python не знає, що таке вода чи небезпека.", en: "No, the program ran to the end. Python does not know what water or danger is." } },
       ],
-      wrong: 1,
-      explanation: { ua: "Двері відчиняться, коли в камері ще вода. Python не знає, що це небезпечно: він просто виконує другий рядок другим.", en: "The door opens while there is still water in the chamber. Python does not know this is dangerous: it just runs the second line second." },
+      explanation: { ua: "Другий рядок відчинив двері, коли в камері ще була вода. Насос запрацював запізно. Python просто виконує рядок за рядком.", en: "The second line opened the door while there was still water in the chamber. The pump came too late. Python simply runs line after line." },
     },
     hints: [
-      { ua: "Читайте згори вниз і уявляйте, що діється в камері після кожного рядка.", en: "Read from top to bottom and picture the chamber after every line." },
-      { ua: "Після якого рядка вода потече на станцію?", en: "After which line does the water run into the station?" },
+      { ua: "Читайте згори вниз і після кожного рядка питайте себе: де зараз вода?", en: "Read from top to bottom and ask after every line: where is the water now?" },
+      { ua: "Що стоїть вище: двері чи насос?", en: "Which is higher up: the door or the pump?" },
     ],
     similar: {
-      kind: "bug",
-      prompt: { ua: "Ліхтар не засвітився. Який рядок стоїть зарано?", en: "The lamp did not light up. Which line comes too early?" },
-      lines: [
-        { code: { ua: "print(\"Увімкнути світло\")", en: "print(\"Turn on the light\")" }, reply: { ua: "Так.", en: "Yes." } },
-        { code: { ua: "print(\"Вставити батарею\")", en: "print(\"Insert the battery\")" }, reply: { ua: "Батарея потрібна. Але чи не запізно її вставили?", en: "The battery is needed. But did it come too late?" } },
-        { code: { ua: "print(\"Закрити кришку\")", en: "print(\"Close the cover\")" }, reply: { ua: "Кришку закривають після батареї. Тут усе гаразд.", en: "The cover closes after the battery. This line is fine." } },
+      kind: "choice",
+      prompt: { ua: "А ця програма? Чи стане в камері сухо?", en: "What about this one? Will the chamber be dry?" },
+      code: { ua: 'print("Відкачати воду")\nprint("Зачинити люк")', en: 'print("Pump out the water")\nprint("Close the hatch")' },
+      options: [
+        { text: { ua: "Так, обидві команди на місці", en: "Yes, both commands are there" }, reply: { ua: "Команди ті самі, але порядок інший. Насос працював, поки люк був відчинений.", en: "The commands are the same but the order is different. The pump ran while the hatch was open." } },
+        { text: { ua: "Ні, насос запустився зарано", en: "No, the pump started too early" }, correct: true, reply: { ua: "Так.", en: "Yes." } },
       ],
-      wrong: 0,
-      explanation: { ua: "Світло вмикають останнім, коли батарея вже на місці.", en: "The light comes last, when the battery is already in." },
+      explanation: { ua: "Поки люк відчинений, море тече назад. Насос треба вмикати після люка.", en: "While the hatch is open, the sea flows back in. The pump has to come after the hatch." },
     },
   },
   {
@@ -163,8 +140,8 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Двері відчиняються, коли в камері ще вода. Поставте перед цією командою знак `#`. Більше нічого писати не треба.",
-        en: "The door opens while there is still water in the chamber. Put a `#` sign before that command. You do not need to write anything else.",
+        ua: "Запустіть і подивіться, який рядок усе псує. Тоді поставте перед ним знак `#` і запустіть ще раз. Більше нічого писати не треба.",
+        en: "Run it and see which line ruins everything. Then put a `#` sign before it and run again. You do not need to write anything else.",
       },
       starter: {
         ua: 'print("Зачинити люк")\nprint("Відчинити двері")\nprint("Відкачати воду")',
@@ -176,7 +153,7 @@ export const exercises: Exercise[] = [
         en: 'print("Close the hatch")\n# print("Open the door")\nprint("Pump out the water")',
       },
       needs: "comment",
-      explanation: { ua: "Рядок лишився в коді, але Python його більше не виконує.", en: "The line is still in the code, but Python no longer runs it." },
+      explanation: { ua: "Рядок лишився в коді, але Python його пропустив, тому двері не відчинилися.", en: "The line is still in the code, but Python skipped it, so the door stayed shut." },
     },
     hints: [
       { ua: "Який рядок затопить станцію?", en: "Which line floods the station?" },
@@ -187,13 +164,13 @@ export const exercises: Exercise[] = [
       kind: "code",
       prompt: { ua: "Сирена заважає слухати Захара. Вимкніть її знаком `#`.", en: "The siren drowns out Zakhar. Switch it off with `#`." },
       starter: {
-        ua: 'print("СИРЕНА!")\nprint("Захаре, чую вас")',
-        en: 'print("SIREN!")\nprint("Zakhar, I hear you")',
+        ua: 'print("СИРЕНА!")\nprint("Зачинити люк")',
+        en: 'print("SIREN!")\nprint("Close the hatch")',
       },
-      expected: { ua: "Захаре, чую вас", en: "Zakhar, I hear you" },
+      expected: { ua: "Зачинити люк", en: "Close the hatch" },
       solution: {
-        ua: '# print("СИРЕНА!")\nprint("Захаре, чую вас")',
-        en: '# print("SIREN!")\nprint("Zakhar, I hear you")',
+        ua: '# print("СИРЕНА!")\nprint("Зачинити люк")',
+        en: '# print("SIREN!")\nprint("Close the hatch")',
       },
       needs: "comment",
       explanation: { ua: "Сирена мовчить, а команду легко повернути: досить прибрати `#`.", en: "The siren is silent, and the command is easy to bring back: just remove the `#`." },
@@ -205,20 +182,20 @@ export const exercises: Exercise[] = [
     task: {
       kind: "code",
       prompt: {
-        ua: "Допишіть після `#` кілька слів: навіщо ця команда. Сам результат не зміниться.",
-        en: "After the `#`, add a few words: what is this command for? The result will not change.",
+        ua: "Допишіть після `#` кілька слів: навіщо потрібен насос. Запустіть і подивіться, що схема зробить із нотаткою.",
+        en: "After the `#`, add a few words: what is the pump for? Run it and see what the model does with the note.",
       },
-      starter: { ua: '# \nprint("Відкачати воду")', en: '# \nprint("Pump out the water")' },
-      expected: { ua: "Відкачати воду", en: "Pump out the water" },
+      starter: { ua: 'print("Зачинити люк")\n# \nprint("Відкачати воду")', en: 'print("Close the hatch")\n# \nprint("Pump out the water")' },
+      expected: { ua: "Зачинити люк\nВідкачати воду", en: "Close the hatch\nPump out the water" },
       solution: {
-        ua: '# Без цього станцію затопить\nprint("Відкачати воду")',
-        en: '# Without this the station floods\nprint("Pump out the water")',
+        ua: 'print("Зачинити люк")\n# Без цього станцію затопить\nprint("Відкачати воду")',
+        en: 'print("Close the hatch")\n# Without this the station floods\nprint("Pump out the water")',
       },
       needs: "comment",
-      explanation: { ua: "Тепер той, хто читатиме код після вас, зрозуміє, навіщо ця команда.", en: "Now whoever reads the code after you will know what the command is for." },
+      explanation: { ua: "Схема пропустила нотатку. Вона потрібна людям: той, хто читатиме код після вас, зрозуміє, навіщо насос.", en: "The model skipped the note. It is there for people: whoever reads the code after you will know what the pump is for." },
     },
     hints: [
-      { ua: "Поставте курсор у першому рядку, одразу після `# `.", en: "Put the cursor on the first line, right after `# `." },
+      { ua: "Поставте курсор у другому рядку, одразу після `# `.", en: "Put the cursor on the second line, right after `# `." },
       { ua: "Наприклад: «щоб не затопило станцію». Лапки тут не потрібні.", en: "For example: so the station stays dry. No quotes needed here." },
     ],
     similar: {
@@ -265,17 +242,17 @@ export const exercises: Exercise[] = [
     similar: {
       kind: "code",
       prompt: {
-        ua: "Програма для ліхтаря. Допишіть першу команду й увімкніть другу.",
-        en: "A program for the torch. Fill in the first command and switch on the second.",
+        ua: "Програма для лампи в камері. Допишіть першу команду й увімкніть другу.",
+        en: "A program for the lamp in the chamber. Fill in the first command and switch on the second.",
       },
       starter: {
-        ua: '# Вставити батарею\nprint("")\n# Увімкнути світло\n# print("Увімкнути світло")',
-        en: '# Insert the battery\nprint("")\n# Turn on the light\n# print("Turn on the light")',
+        ua: '# Зачинити люк\nprint("")\n# Увімкнути лампу\n# print("Увімкнути лампу")',
+        en: '# Close the hatch\nprint("")\n# Turn on the lamp\n# print("Turn on the lamp")',
       },
-      expected: { ua: "Вставити батарею\nУвімкнути світло", en: "Insert the battery\nTurn on the light" },
+      expected: { ua: "Зачинити люк\nУвімкнути лампу", en: "Close the hatch\nTurn on the lamp" },
       solution: {
-        ua: '# Вставити батарею\nprint("Вставити батарею")\n# Увімкнути світло\nprint("Увімкнути світло")',
-        en: '# Insert the battery\nprint("Insert the battery")\n# Turn on the light\nprint("Turn on the light")',
+        ua: '# Зачинити люк\nprint("Зачинити люк")\n# Увімкнути лампу\nprint("Увімкнути лампу")',
+        en: '# Close the hatch\nprint("Close the hatch")\n# Turn on the lamp\nprint("Turn on the lamp")',
       },
       explanation: { ua: "Працює. Так само готова й програма шлюзу.", en: "It works. The airlock program is ready in the same way." },
     },

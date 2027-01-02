@@ -22,7 +22,7 @@ type Props = {
 };
 
 export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Props) {
-  const { Scene, Device, gauge, steps } = use(loadLevel(id));
+  const { Scene, Device, slow, gauge, steps } = use(loadLevel(id));
   const meta = levels.find((item) => item.id === id)!;
   const { game, ui, say, setPosition, solveExercise, completeLevel } = useGame();
   const calm = useCalm();
@@ -36,6 +36,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
   const unsolved = exercises.find((item) => !game.solved[id]?.includes(item.id));
   const summary = current === null;
   const place = steps.filter((item, index) => item.kind === "travel" && index <= step).length;
+  const device = { View: Device, slow, place };
   const search = steps.findIndex((item) => item.kind === "explore" && item.explore.dark);
   const arrived = summary || (place > 0 && place === steps.filter((item) => item.kind === "travel").length);
   const counted = game.completed.includes(id) || !unsolved;
@@ -104,7 +105,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
         <LessonView
           key={step}
           part={current.part}
-          Device={Device}
+          device={device}
           toPractice={steps[step + 1]?.kind === "exercise"}
           onBack={step > 0 ? () => go(step - 1) : undefined}
           onNext={onNext}
@@ -115,7 +116,7 @@ export default function LevelPlayer({ id, test, onTestMove, onExit, onPlay }: Pr
         <ExerciseView
           key={step}
           exercise={current.exercise}
-          Device={Device}
+          device={device}
           guide={levels.filter((item) => item.id <= id)}
           nextLabel={current.action ? say(current.action) : ui("next")}
           onSolved={() => {

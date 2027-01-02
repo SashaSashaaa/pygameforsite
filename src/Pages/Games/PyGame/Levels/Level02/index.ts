@@ -1,4 +1,5 @@
 import type { LevelContent } from "../../types";
+import AirlockPlan from "./AirlockPlan";
 import ChamberScene from "./ChamberScene";
 import { exercises } from "./exercises";
 import { lesson } from "./lesson";
@@ -6,16 +7,18 @@ import { explore, talks } from "./story";
 
 const content: LevelContent = {
   Scene: ChamberScene,
+  Device: AirlockPlan,
+  slow: true,
   gauge: { ua: "Команди", en: "Commands" },
   steps: [
     { kind: "talk", lines: talks.rule },
-    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[0] },
     { kind: "talk", lines: talks.gate },
     { kind: "travel", seconds: 3.8 },
     { kind: "talk", lines: talks.chamber },
     { kind: "explore", explore },
     { kind: "talk", lines: talks.plan },
+    { kind: "lesson", part: lesson[0] },
     { kind: "exercise", exercise: exercises[1] },
     { kind: "talk", lines: talks.oldProgram },
     { kind: "exercise", exercise: exercises[2] },

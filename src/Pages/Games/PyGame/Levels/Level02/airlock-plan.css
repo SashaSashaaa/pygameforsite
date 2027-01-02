@@ -1,0 +1,54 @@
+.plan { overflow: hidden; border: 2px solid var(--brass); border-radius: 14px; background: #201104; transition: border-color 300ms ease; }
+.plan-trouble { border-color: var(--coral); }
+.plan svg { display: block; width: 100%; height: auto; }
+
+.plan-log { display: grid; align-content: start; gap: 1px; min-height: 122px; padding: 10px 16px 12px; color: #ffc36b; font: 600 1rem/1.4 var(--code); }
+.plan-log p { overflow-wrap: anywhere; animation: line-in 240ms var(--ease-out); }
+.plan-log .plan-note { margin-top: 4px; color: var(--foam); font: 600 1.05rem/1.4 var(--body); }
+.plan-trouble .plan-note { color: #ffa394; }
+.plan-log .plan-wait { color: #d9b88a; font: 500 1rem/1.5 var(--body); }
+
+.plan-names text { fill: #d8efe9; font: 600 15px var(--body); text-anchor: middle; }
+
+.plan-hatch,
+.plan-door { fill: #d09a4c; stroke: #5b3c14; stroke-width: 2; transform-box: fill-box; transform-origin: top; transition: transform 620ms var(--ease-in-out); }
+.plan-hatch-open .plan-hatch,
+.plan-door-open .plan-door { transform: scaleY(0.1); }
+
+.plan-water,
+.plan-flood { transform-box: fill-box; transform-origin: bottom; transition: transform 1000ms var(--ease-in-out); }
+.plan-dry .plan-water { transform: scaleY(0); }
+.plan-flood { transform: scaleY(0); }
+.plan-flooded .plan-flood { transform: scaleY(0.62); transition-delay: 300ms; }
+.plan-flooded .plan-water { transform: scaleY(0.62); transition-delay: 300ms; }
+.plan-flooded.plan-hatch-open .plan-water,
+.plan-flooded.plan-hatch-open .plan-flood { transform: none; }
+.plan-leak .plan-water { animation: plan-leak 800ms ease-in-out; }
+@keyframes plan-leak { 45% { transform: scaleY(0.74); } }
+
+.plan-sub { transform: translate(54px, 92px); transition: transform 900ms var(--ease-in-out); }
+.plan-inside .plan-sub { transform: translate(226px, 92px); }
+.plan-inside.plan-dry .plan-sub { transform: translate(226px, 129px); }
+.plan-trouble:not(.plan-inside, .plan-hatch-open) .plan-sub { animation: plan-bump 620ms ease-in-out; }
+@keyframes plan-bump { 45% { transform: translate(98px, 92px); } 60% { transform: translate(90px, 92px); } }
+.plan-beam { opacity: 0; transition: opacity 300ms ease; }
+.plan-beam-on .plan-beam { opacity: 1; }
+
+.plan-glow { fill: #0c2a30; transition: fill 400ms ease; }
+.plan-lamp circle { fill: #3c4a44; transition: fill 300ms ease; }
+.plan-lamp-on .plan-lamp circle { fill: #fff1c4; }
+.plan-lamp-on .plan-glow { fill: #6b7350; }
+.plan-siren { fill: #57332c; }
+.plan-siren-on .plan-siren { fill: #ff6a52; animation: plan-siren 700ms steps(1) infinite; }
+@keyframes plan-siren { 50% { fill: #57332c; } }
+
+.plan-needle { transform: rotate(-110deg); transition: transform 800ms var(--ease-in-out); }
+.plan-pressure .plan-needle { transform: rotate(0); }
+.plan-fan { transform-box: view-box; transform-origin: 0 0; }
+.plan-pump-on .plan-fan { animation: plan-spin 500ms linear 5; }
+@keyframes plan-spin { to { transform: rotate(360deg); } }
+
+.plan-bubble { fill: none; stroke: #bfeef0; stroke-width: 1.5; opacity: 0.5; animation: plan-rise 5s linear infinite; }
+@keyframes plan-rise { from { transform: none; } to { transform: translateY(-190px); } }
+
+@media (max-width: 640px) { .plan-log { min-height: 112px; padding: 8px 12px 10px; font-size: 0.95rem; } }

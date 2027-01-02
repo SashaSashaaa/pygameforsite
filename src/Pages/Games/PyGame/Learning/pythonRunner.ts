@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 export type PythonStatus = "idle" | "loading" | "ready" | "failed";
-export type PythonResult = { output: string; error?: string; timedOut?: boolean };
+export type PythonStep = { line: number; from: number; jars: Record<string, string> };
+export type PythonResult = { output: string; error?: string; timedOut?: boolean; steps?: PythonStep[]; jars?: Record<string, string> };
 
 const TIME_LIMIT = 5_000;
 
@@ -29,7 +30,7 @@ export function startPython() {
   worker.onmessage = ({ data }) => {
     if (data.type === "ready") setStatus("ready");
     if (data.type === "failed") stop("failed");
-    if (data.type === "result" && pending?.id === data.id) pending?.finish({ output: data.output, error: data.error });
+    if (data.type === "result" && pending?.id === data.id) pending?.finish({ output: data.output, error: data.error, steps: data.steps, jars: data.jars });
   };
   worker.onerror = () => {
     stop("failed");
@@ -37,7 +38,7 @@ export function startPython() {
   };
 }
 
-export function runPython(code: string) {
+export function runPython(code: string, traced = false) {
   return new Promise<PythonResult>((resolve) => {
     if (!worker || status !== "ready" || pending) {
       resolve({ output: "", timedOut: true });
@@ -57,7 +58,7 @@ export function runPython(code: string) {
         resolve(result);
       },
     };
-    worker.postMessage({ id, code });
+    worker.postMessage({ id, code, traced });
   });
 }
 
